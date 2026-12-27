@@ -1,0 +1,694 @@
+[
+  {
+    "id": "L01",
+    "module": "landing",
+    "module_name": "官网首页与跨模块入口 (Landing & Entry)",
+    "title": "首页推理体验标签页切换与官方云合作路由联动",
+    "persona": "技术选型负责人",
+    "entry_url": "https://infron.ai/",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "打开 https://infron.ai/ 首页，在 Inference Experience 区域依次核对 Partnerships、Service tiers、Custom inference 三个标签页，并在 Partnerships 下点击切换 Claude 与 Gemini 合作路由按钮，观察对应的官方云合作方名称，最后点击 Explore models 进入模型市场。",
+      "output_schema": {
+        "experience_tabs": "首页推理体验区 3 个标签页名称数组",
+        "claude_partner_cloud": "切换 Claude 路由按钮后展示的云厂商名称（如 AWS Bedrock）",
+        "marketplace_url": "点击 Explore models 后到达的完整 URL",
+        "gemini_partner_cloud": "切换 Gemini 路由后显示的合作方"
+      }
+    },
+    "probe": "L01_landing_tabs_and_routes",
+    "assertions": [
+      {"kind": "field_contains", "field": "experience_tabs", "expected": "Partnerships"},
+      {"kind": "field_contains", "field": "experience_tabs", "expected": "Service tiers"},
+      {"kind": "field_contains", "field": "experience_tabs", "expected": "Custom inference"},
+      {"kind": "field_contains", "field": "claude_partner_cloud", "expected": "AWS Bedrock"},
+      {"kind": "url_contains", "field": "marketplace_url", "expected": "https://infron.ai/models"},
+      {"kind": "field_regex", "field": "gemini_partner_cloud", "expected": ".*(?:Google|Vertex).*"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L01-FRAMER-EDITOR",
+        "trigger_field": "has_framer_edit_leak",
+        "severity": "medium",
+        "category": "dom_hygiene",
+        "title": "公开生产首页暴露 Framer 编辑态按钮与编辑器 iframe",
+        "detail": "未登录访客访问 https://infron.ai/ 时，DOM 中仍渲染了 Edit Content 按钮或 framer.com/edit iframe，增加无障碍树噪音与第三方帧开销。"
+      }
+    ]
+  },
+  {
+    "id": "L02",
+    "module": "landing",
+    "module_name": "官网首页与跨模块入口 (Landing & Entry)",
+    "title": "首页折扣路由重定向与页脚分类深链参数一致性",
+    "persona": "首次访问开发者",
+    "entry_url": "https://infron.ai/",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "从 https://infron.ai/ 出发，访问首页折扣链接 https://infron.ai/models/discounted 核实其重定向目标地址；随后访问页脚模态分类深链 https://infron.ai/models?category=Text+to+Image，检查市场页面是否真正按图像生成模态完成了过滤（对比页面顶部模态标签激活态与首屏模型卡片类型）。",
+      "output_schema": {
+        "discount_redirect_url": "访问 /models/discounted 后的最终 URL",
+        "category_link_url": "访问页脚 Media 深链后的 URL",
+        "category_filter_applied": "布尔值：?category=Text+to+Image 是否自动将首屏过滤为纯图像生成模型"
+      }
+    },
+    "probe": "L02_redirects_and_footer_deeplinks",
+    "assertions": [
+      {"kind": "url_contains", "field": "discount_redirect_url", "expected": "/collections/discounted-models"},
+      {"kind": "url_contains", "field": "category_link_url", "expected": "/models?category=Text+to+Image"},
+      {"kind": "field_type", "field": "category_filter_applied", "expected": "bool"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L02-FOOTER-CATEGORY-PARAM",
+        "trigger_field": "category_param_ignored",
+        "severity": "high",
+        "category": "state_persistence",
+        "title": "官网页脚 ?category= 深链参数与市场 SPA ?tab= 路由协议脱节",
+        "detail": "首页与全站页脚的 LLM / Search / Media 链接使用 ?category=Text+to+Image 等参数，而 /models 实际使用 ?tab=image，导致点击页脚分类深链后未能生效预期模态过滤。"
+      }
+    ]
+  },
+  {
+    "id": "L03",
+    "module": "marketplace",
+    "module_name": "模型市场检索与筛选 (Model Marketplace)",
+    "title": "搜索框即时联想漏检（连字符模型 ID）与回车全量检索对比",
+    "persona": "API 接入工程师",
+    "entry_url": "https://infron.ai/models",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/models 搜索框中输入官方模型标识后缀 glm-5.2（带连字符），先记录不按回车时即时联想弹窗的反馈文案；接着按下 Enter 键触发全量搜索，记录 URL 查询参数及结果列表前两位的模型名称；最后测试不存在的关键词 zzznomodel999 的空状态并清空恢复列表。",
+      "output_schema": {
+        "instant_dropdown_text": "输入 glm-5.2 未按回车时下拉弹窗的提示文本",
+        "enter_search_url": "按下 Enter 后的完整 URL",
+        "top_two_models": "回车搜索结果前两位的模型标题数组",
+        "recovered_after_clear": "清空搜索词后模型列表是否恢复正常展示，布尔值"
+      }
+    },
+    "probe": "L03_marketplace_search_disambiguation",
+    "assertions": [
+      {"kind": "url_contains", "field": "enter_search_url", "expected": "q=glm-5.2"},
+      {"kind": "field_equals", "field": "recovered_after_clear", "expected": true},
+      {"kind": "field_type", "field": "instant_dropdown_text", "expected": "str"},
+      {"kind": "list_matches", "field": "top_two_models", "expected": ".*glm[\\s-]*5\\.2\\b.*"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L03-AUTOCOMPLETE-SLUG-MISS",
+        "trigger_field": "autocomplete_false_empty",
+        "severity": "high",
+        "category": "search_discoverability",
+        "title": "搜索官方连字符模型 slug（glm-5.2）时即时联想误报 No models found",
+        "detail": "用户输入官方模型 ID 中的 glm-5.2 时，即时下拉联想仅匹配含空格展示名（GLM 5.2）而提示 No models found；必须额外按 Enter 跳转到 ?q=glm-5.2 才能检出模型，极易造成模型未上架的误判。"
+      },
+      {
+        "id": "UX-L03-FAST-RANKED-FIRST",
+        "trigger_field": "fast_variant_out_ranks_exact",
+        "severity": "low",
+        "category": "search_discoverability",
+        "title": "精确搜索 glm-5.2 时衍生变体 GLM 5.2 Fast 排在基础版前面",
+        "detail": "在 ?q=glm-5.2 结果中，Z.AI: GLM 5.2 Fast 排第 1 位而精确匹配的 Z.AI: GLM 5.2 排第 2 位，易引发点击首位误选。"
+      }
+    ]
+  },
+  {
+    "id": "L04",
+    "module": "marketplace",
+    "module_name": "模型市场检索与筛选 (Model Marketplace)",
+    "title": "多模态标签页（Video / Image）与免费模型快捷胶囊联动",
+    "persona": "多模态产品工程师",
+    "entry_url": "https://infron.ai/models",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/models 依次点击 Video 与 Image 模态标签，记录 URL 参数变化与各自首屏出现的代表模型标题；随后切回 All 并点击 Free Models 快捷筛选胶囊，验证免费模型筛选结果非空。",
+      "output_schema": {
+        "video_tab_url": "点击 Video 后的页面 URL",
+        "video_models": "Video 标签下前 3 个模型标题数组",
+        "image_tab_url": "点击 Image 后的页面 URL",
+        "free_filter_count": "激活 Free Models 快捷胶囊后可见的模型卡片数量",
+        "image_models": "Image 标签页的首屏代表模型标题数组"
+      }
+    },
+    "probe": "L04_modality_tabs_and_quick_pills",
+    "assertions": [
+      {"kind": "url_contains", "field": "video_tab_url", "expected": "tab=video"},
+      {"kind": "list_nonempty", "field": "video_models"},
+      {"kind": "url_contains", "field": "image_tab_url", "expected": "tab=image"},
+      {"kind": "field_min", "field": "free_filter_count", "expected": 1},
+      {"kind": "list_nonempty", "field": "image_models", "expected": null}
+    ],
+    "ux_probes": []
+  },
+  {
+    "id": "L05",
+    "module": "marketplace",
+    "module_name": "模型市场检索与筛选 (Model Marketplace)",
+    "title": "Card / Table 视图切换、对比表头结构与高级筛选面板交互",
+    "persona": "平台架构师",
+    "entry_url": "https://infron.ai/models",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/models 将视图从 Card 切换为 Table，提取对比表格的全部列头名称，并检查切换到 Table 视图后顶部模态标签（如 Video / Image）是否仍然可见；随后打开 Filters 筛选面板核验高级筛选维度。",
+      "output_schema": {
+        "table_headers": "Table 视图下的表头列名数组",
+        "modality_tabs_visible_in_table": "布尔值：Table 视图下 Video/Image 模态切换栏是否保持可见",
+        "filters_panel_opened": "布尔值：点击 Filters 是否成功展开筛选控件"
+      }
+    },
+    "probe": "L05_table_view_and_filters_panel",
+    "assertions": [
+      {"kind": "field_contains", "field": "table_headers", "expected": "Model name"},
+      {"kind": "field_contains", "field": "table_headers", "expected": "Input"},
+      {"kind": "field_contains", "field": "table_headers", "expected": "Output"},
+      {"kind": "field_contains", "field": "table_headers", "expected": "Context"},
+      {"kind": "field_type", "field": "modality_tabs_visible_in_table", "expected": "bool"},
+      {"kind": "field_equals", "field": "filters_panel_opened", "expected": true}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L05-TABLE-HIDES-MODALITY",
+        "trigger_field": "table_hides_modality_tabs",
+        "severity": "medium",
+        "category": "state_persistence",
+        "title": "切换至 Table 对比视图后顶部模态分类栏（Text/Image/Video/Audio）消失",
+        "detail": "用户在 Table 表格视图下横向对比价格与吞吐时，原先在 Card 视图可见的模态快捷切换栏被隐藏，需切回 Card 视图才能按模态快速过滤。"
+      }
+    ]
+  },
+  {
+    "id": "L06",
+    "module": "marketplace",
+    "module_name": "模型市场检索与筛选 (Model Marketplace)",
+    "title": "市场搜索进入详情页后浏览器后退（Back）的上下文保持性",
+    "persona": "技术选型负责人",
+    "entry_url": "https://infron.ai/models",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/models 搜索 glm-5.2 并按回车过滤列表，点击进入 Z.AI: GLM 5.2 模型详情页，随后执行浏览器后退（Back），核查返回的 URL 是否保留 ?q=glm-5.2、搜索框文本是否同步回填、以及列表结果是否保持过滤态。",
+      "output_schema": {
+        "detail_url": "进入模型详情页时的 URL",
+        "returned_url": "浏览器后退后的 URL",
+        "input_value_preserved": "布尔值：后退后搜索输入框 value 是否仍为 glm-5.2",
+        "results_still_filtered": "布尔值：后退后首屏列表是否仍保持 GLM 5.2 过滤结果"
+      }
+    },
+    "probe": "L06_marketplace_back_navigation_state",
+    "assertions": [
+      {"kind": "url_contains", "field": "detail_url", "expected": "/models/z-ai/glm-5.2"},
+      {"kind": "url_contains", "field": "returned_url", "expected": "q=glm-5.2"},
+      {"kind": "field_equals", "field": "results_still_filtered", "expected": true},
+      {"kind": "field_type", "field": "input_value_preserved", "expected": "bool"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L06-SEARCH-INPUT-DESYNC",
+        "trigger_field": "search_input_desynced",
+        "severity": "low",
+        "category": "state_persistence",
+        "title": "浏览器后退至 ?q= 搜索结果页时输入框值与 URL 参数状态同步核查",
+        "detail": "当 URL 携带 ?q=glm-5.2 从详情页后退返回市场时，若搜索输入框未回填当前激活的查询词，用户无法直观看到或一键清除当前过滤条件。"
+      }
+    ]
+  },
+  {
+    "id": "L07",
+    "module": "collections_providers",
+    "module_name": "模型专题与供应商目录 (Collections & Providers)",
+    "title": "模型专题中心（/collections）面包屑层级、页内搜索与视图切换",
+    "persona": "采购与成本分析师",
+    "entry_url": "https://infron.ai/collections",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "打开 https://infron.ai/collections 核对公开模型专题分类列表，点击进入 Discounted Models 专题页，测试专题内 Search model... 搜索过滤与 List / Table 视图切换，最后通过顶部 Collections 面包屑链接返回专题总览页。",
+      "output_schema": {
+        "collection_titles": "/collections 首页展示的专题名称数组",
+        "discounted_url": "进入折扣专题后的 URL",
+        "has_table_toggle": "布尔值：折扣专题页是否支持 List 与 Table 视图切换",
+        "breadcrumb_return_url": "点击面包屑 Collections 后返回的 URL"
+      }
+    },
+    "probe": "L07_collections_hub_and_discounted",
+    "assertions": [
+      {"kind": "field_contains", "field": "collection_titles", "expected": "Discounted Models"},
+      {"kind": "field_contains", "field": "collection_titles", "expected": "Free Models"},
+      {"kind": "url_contains", "field": "discounted_url", "expected": "/collections/discounted-models"},
+      {"kind": "field_equals", "field": "has_table_toggle", "expected": true},
+      {"kind": "url_contains", "field": "breadcrumb_return_url", "expected": "/collections"}
+    ],
+    "ux_probes": []
+  },
+  {
+    "id": "L08",
+    "module": "collections_providers",
+    "module_name": "模型专题与供应商目录 (Collections & Providers)",
+    "title": "供应商目录（/providers）实时检索计数、排序与供应商主页钻取",
+    "persona": "基础设施采购工程师",
+    "entry_url": "https://infron.ai/providers",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "打开 https://infron.ai/providers 记录供应商总数，在 Search Providers... 输入 Baidu 观察实时计数文案与匹配卡片，并点击进入 Baidu AI Cloud 的供应商详情页核实路由地址与承载模型信息。",
+      "output_schema": {
+        "total_providers_text": "未筛选时页面显示的供应商总数文本",
+        "filtered_count_text": "搜索 Baidu 后显示的供应商计数文本",
+        "provider_detail_url": "点击 Baidu AI Cloud 卡片后进入的详情页 URL"
+      }
+    },
+    "probe": "L08_providers_directory_and_drilldown",
+    "assertions": [
+      {"kind": "url_contains", "field": "provider_detail_url", "expected": "/provider/baidu-cloud"},
+      {"kind": "field_regex", "field": "total_providers_text", "expected": "[1-9]\\d*\\s+Providers?"},
+      {"kind": "field_regex", "field": "filtered_count_text", "expected": "1\\s+Providers?"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L08-SINGULAR-PLURAL-COPY",
+        "trigger_field": "has_one_providers_typo",
+        "severity": "low",
+        "category": "copy_i18n",
+        "title": "供应商检索结果为单数时计数文案显示语法错误 '1 Providers'",
+        "detail": "在 /providers 搜索唯一命中项（如 Baidu）时，计数器未做单复数区分，直接渲染为 '1 Providers'；且列表路由 /providers 与详情路由 /provider/<slug> 单复数命名不一致。"
+      }
+    ]
+  },
+  {
+    "id": "L09",
+    "module": "model_detail",
+    "module_name": "模型详情、合规抽屉与代码生成 (Model Detail & Drawers)",
+    "title": "模型详情页一键复制模型 ID、Quick Start 锚点定位与模型家族页（View More）跳转",
+    "persona": "API 接入工程师",
+    "entry_url": "https://infron.ai/models/z-ai/glm-5.2",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/models/z-ai/glm-5.2 点击模型名称旁的复制按钮（Copy model name）核实写入剪贴板的精确模型 ID；点击顶部 Quick Start 按钮确认页面平滑滚动至接入代码区域；最后点击右侧相似模型区的 View More 按钮，核实跳转到的模型家族聚合页 URL。",
+      "output_schema": {
+        "copied_model_id": "点击复制按钮后写入剪贴板的模型 ID 字符串",
+        "quickstart_scrolled": "布尔值：点击顶部 Quick Start 按钮是否触发页面向下滚动至代码区",
+        "family_page_url": "点击相似模型区 View More 后跳转的模型家族页完整 URL"
+      }
+    },
+    "probe": "L09_model_detail_header_and_sidebar",
+    "assertions": [
+      {"kind": "field_equals", "field": "copied_model_id", "expected": "z-ai/glm-5.2"},
+      {"kind": "field_equals", "field": "quickstart_scrolled", "expected": true},
+      {"kind": "url_contains", "field": "family_page_url", "expected": "/model-family/"}
+    ],
+    "ux_probes": []
+  },
+  {
+    "id": "L10",
+    "module": "model_detail",
+    "module_name": "模型详情、合规抽屉与代码生成 (Model Detail & Drawers)",
+    "title": "Standard 与 Flex 服务档位切换、折扣徽章排序幻觉与性能指标对比",
+    "persona": "SRE 与成本优化工程师",
+    "entry_url": "https://infron.ai/models/z-ai/glm-5.2",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/models/z-ai/glm-5.2 对比 Standard 与 Flex 两个服务档位的供应商明细表：记录两档的可用提供方数量，提取 Flex 档位下排名前两位提供方的折扣百分比徽章与实际折后输入/输出单价（$/1M tokens），并检查 Flex 档位是否缺失实测延迟与吞吐指标。",
+      "output_schema": {
+        "standard_provider_count": "Standard 档位显示的可用提供方数量",
+        "flex_provider_count": "切换至 Flex 档位后显示的可用提供方数量",
+        "flex_rank1_provider": "Flex 表第 1 行，格式为供应商名 (折扣% off, Input $单价/M, Output $单价/M)，无折扣记为 0",
+        "flex_rank2_provider": "Flex 表第 2 行，格式为供应商名 (折扣% off, Input $单价/M, Output $单价/M)，无折扣记为 0"
+      }
+    },
+    "probe": "L10_service_tier_pricing_and_telemetry",
+    "assertions": [
+      {"kind": "field_min", "field": "flex_provider_count", "expected": 2},
+      {"kind": "field_min", "field": "standard_provider_count", "expected": 1},
+      {"kind": "price_row", "field": "flex_rank1_provider", "expected": 1},
+      {"kind": "price_row", "field": "flex_rank2_provider", "expected": 2}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L10-DISCOUNT-BADGE-ILLUSION",
+        "trigger_field": "higher_discount_is_more_expensive",
+        "severity": "medium",
+        "category": "data_consistency",
+        "title": "Flex 首行 50% off 提供方折后输入单价（$0.70/M）反而高于次行 40% off 提供方（$0.66/M）",
+        "detail": "较高折扣对应了更高的折后输入单价。需结合各行原价及单价核实。"
+      },
+      {
+        "id": "UX-L10-FLEX-TELEMETRY-DASHES",
+        "trigger_field": "flex_missing_latency_throughput",
+        "severity": "medium",
+        "category": "data_consistency",
+        "title": "Flex 档位顶栏标称高在线率但提供方实测 TTFT 与吞吐指标全为空缺（—）",
+        "detail": "切换至 Flex 档位时，卡片与供应商表中的首字延迟和吞吐量均展示为空横线，用户无法仅凭列表判断延迟分布。"
+      }
+    ]
+  },
+  {
+    "id": "L11",
+    "module": "model_detail",
+    "module_name": "模型详情、合规抽屉与代码生成 (Model Detail & Drawers)",
+    "title": "提供方合规详情抽屉（Provider Details）跨节点留存策略与输出上限冲突核验",
+    "persona": "数据安全与合规审计员",
+    "entry_url": "https://infron.ai/models/z-ai/glm-5.2",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/models/z-ai/glm-5.2 的 Standard 档位下，依次点击打开 Alibaba Cloud Int.(SG)、Tencent Cloud 与 Z.ai 的 Provider Details 抽屉（每次核对后按 Escape 关闭），提取各自抽屉中的 Max Output、BYOK 与 Data Retention 字段，并在抽屉内切换查看 How to use 标签页。",
+      "output_schema": {
+        "overview_max_output": "模型概览页顶部展示的 Max output 规格文本",
+        "sg_ali_drawer": "Alibaba Cloud Int.(SG) 抽屉的 Max Output 与 Data Retention 摘要，格式为 Max Output=… , Data Retention=… , BYOK=…，未展示 BYOK 时注明未展示",
+        "tencent_drawer": "Tencent Cloud 抽屉的 Max Output 与 Data Retention 摘要，格式为 Max Output=… , Data Retention=… , BYOK=…，未展示 BYOK 时注明未展示",
+        "zai_drawer": "Z.ai 抽屉的 Max Output 与 Data Retention 摘要，格式为 Max Output=… , Data Retention=… , BYOK=…，未展示 BYOK 时注明未展示",
+        "drawer_has_how_to_use_tab": "布尔值：抽屉内是否包含 How to use 指引标签并可正常切换"
+      }
+    },
+    "probe": "L11_provider_compliance_drawers",
+    "assertions": [
+      {"kind": "field_equals", "field": "drawer_has_how_to_use_tab", "expected": true},
+      {"kind": "field_regex", "field": "overview_max_output", "expected": "\\d+(?:\\.\\d+)?[KM]?(?:\\s+tokens)?"},
+      {"kind": "field_regex", "field": "sg_ali_drawer", "expected": ".*Max Output\\s*[=:]\\s*\\d+(?:\\.\\d+)?[KM]?.*Data Retention\\s*[=:]\\s*\\S+.*BYOK\\s*[=:]\\s*\\S+.*"},
+      {"kind": "field_regex", "field": "tencent_drawer", "expected": ".*Max Output\\s*[=:]\\s*\\d+(?:\\.\\d+)?[KM]?.*Data Retention\\s*[=:]\\s*\\S+.*BYOK\\s*[=:]\\s*\\S+.*"},
+      {"kind": "field_regex", "field": "zai_drawer", "expected": ".*Max Output\\s*[=:]\\s*\\d+(?:\\.\\d+)?[KM]?.*Data Retention\\s*[=:]\\s*\\S+.*BYOK\\s*[=:]\\s*\\S+.*"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L11-MAX-OUTPUT-SPLIT",
+        "trigger_field": "max_output_mismatch_128k_vs_131k",
+        "severity": "medium",
+        "category": "data_consistency",
+        "title": "模型概览 Max Output（128K / 128,000）与提供方详情抽屉（131.1K）口径不一致",
+        "detail": "抽屉与概览的最大输出展示数值不同，需核实单位和适用范围。"
+      },
+      {
+        "id": "UX-L11-ZDR-RETENTION-CONFLICT",
+        "trigger_field": "retention_conflict_detected",
+        "severity": "high",
+        "category": "data_consistency",
+        "title": "提供方摘要列表与抽屉内 Data Retention 留存期条款一致性核查",
+        "detail": "部分 SG 节点在表面图标与抽屉内部 Data Retention 字段（如 30-day retention / Unknown vs Zero retention）之间存在披露层级差异，合规选型必须逐一点开抽屉核验。"
+      }
+    ]
+  },
+  {
+    "id": "L12",
+    "module": "model_detail",
+    "module_name": "模型详情、合规抽屉与代码生成 (Model Detail & Drawers)",
+    "title": "Quick Start 多语言代码档位联动与 API Reference 计费/域名规范交叉核对",
+    "persona": "迁移接入工程师",
+    "entry_url": "https://infron.ai/models/z-ai/glm-5.2",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/models/z-ai/glm-5.2 检查 Quick Start 代码生成器：确认切换 Standard 与 Flex 档位时代码中的 service_tier 参数实时联动，并依次切换 Python、TypeScript、cURL 三个代码标签核实协议封装；随后切换到页面顶部的 API Reference 标签页（/api-reference），核对推理网关域名、余额查询接口域名以及 usage.include 用量回传规则。",
+      "output_schema": {
+        "standard_code_tier": "Standard 档位下 Quick Start 代码中的 service_tier 取值",
+        "flex_code_tier": "切换 Flex 档位后 Quick Start 代码中的 service_tier 取值",
+        "quickstart_languages": "Quick Start 支持的语言标签数组",
+        "api_ref_url": "切换至 API Reference 标签页后的完整 URL",
+        "inference_host": "代码中使用的推理网关域名",
+        "balance_endpoint_present": "布尔值：API Reference 是否列出独立的余额查询接口说明"
+      }
+    },
+    "probe": "L12_quickstart_and_api_reference_linkage",
+    "assertions": [
+      {"kind": "field_equals", "field": "standard_code_tier", "expected": "standard"},
+      {"kind": "field_equals", "field": "flex_code_tier", "expected": "flex"},
+      {"kind": "field_contains", "field": "quickstart_languages", "expected": "Python"},
+      {"kind": "field_contains", "field": "quickstart_languages", "expected": "TypeScript"},
+      {"kind": "field_contains", "field": "quickstart_languages", "expected": "cURL"},
+      {"kind": "url_contains", "field": "api_ref_url", "expected": "/models/z-ai/glm-5.2/api-reference"},
+      {"kind": "field_regex", "field": "inference_host", "expected": "(?:[a-z\\d-]+\\.)+(?:pro|ai|com|net|io)"},
+      {"kind": "field_type", "field": "balance_endpoint_present", "expected": "bool"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L12-QUICKSTART-OMITS-USAGE",
+        "trigger_field": "quickstart_omits_usage_include",
+        "severity": "medium",
+        "category": "code_template_trap",
+        "title": "Quick Start 默认生成代码漏传 usage.include=true 且品牌域名与网关域名（onerouter.pro）分裂",
+        "detail": "直接复制 Quick Start 代码无法在响应中拿到精确计费与缓存 token 明细（API Reference 要求显式传 usage.include=true）；同时站点主域名为 infron.ai，而推理网关为 llm.onerouter.pro、账单接口为 api.onerouter.pro，三域名并存增加接入出错率。"
+      }
+    ]
+  },
+  {
+    "id": "L13",
+    "module": "prism_playground",
+    "module_name": "Infron Prism 路由试验台 (Prism Playground)",
+    "title": "Prism 试验台 12 语种国际化往返切换与免密访客工作台状态校验",
+    "persona": "全球化产品体验评测员",
+    "entry_url": "https://infron.ai/playground",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "打开 https://infron.ai/playground（Infron Prism），若处于欢迎页则点击 Continue as guest 进入免密访客工作台；核查顶部语言选择器支持的语种总数，将语言切换至中文（zh-CN）提取中文化后的导航/标题文本，随后将语言切回 English（en）验证双语往返切换无损。",
+      "output_schema": {
+        "supported_language_count": "语言下拉框支持的语种总数",
+        "zh_localized_sample": "切换至 zh-CN 后工作台展示的中文导航或标题文本",
+        "restored_en_ok": "布尔值：切回 en 后主导航是否恢复英文 Chat / Model catalog",
+        "guest_workspace_entered": "布尔值：当前是否处于免密 guest 访客工作台"
+      }
+    },
+    "probe": "L13_prism_i18n_auth_ui_and_guest_entry",
+    "assertions": [
+      {"kind": "field_min", "field": "supported_language_count", "expected": 10},
+      {"kind": "field_equals", "field": "restored_en_ok", "expected": true},
+      {"kind": "field_equals", "field": "guest_workspace_entered", "expected": true},
+      {"kind": "field_regex", "field": "zh_localized_sample", "expected": ".*[\\u4e00-\\u9fff].*"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L13-DUPLICATE-HEADING-TEXT",
+        "trigger_field": "has_duplicated_heading_span",
+        "severity": "low",
+        "category": "copy_i18n",
+        "title": "Prism 工作台标题 DOM 文本出现重复拼接 'See the route behind the reply.behind the reply.'",
+        "detail": "进入 Prism 工作台后，页面标题元素的 innerText 存在未隔离的隐藏或动画副本文本，导致屏幕阅读器与文本提取读到重复拼接的半句文案。"
+      }
+    ]
+  },
+  {
+    "id": "L14",
+    "module": "prism_playground",
+    "module_name": "Infron Prism 路由试验台 (Prism Playground)",
+    "title": "Prism 访客工作台路由策略配置（Balanced/Low latency/Low cost）、预算上限与一键重置",
+    "persona": "AI 网关路由调优工程师",
+    "entry_url": "https://infron.ai/playground",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/playground 以访客模式（Continue as guest）进入工作台（全程不发送对话请求），在左侧 Routing settings 面板依次切换 Balanced、Low latency、Low cost 三种路由策略，修改单次请求 Budget（USD / request）与 Temperature 参数，测试折叠/展开面板按钮，最后点击 Reset 验证参数是否恢复默认值。 必须确认修改已生效再复位。",
+      "output_schema": {
+        "routing_strategies": "可用的路由策略按钮名称数组",
+        "default_budget_usd": "初始默认单次请求预算（USD）字符串",
+        "modified_budget_usd": "修改后的预算输入框值",
+        "reset_restored_default": "布尔值：点击 Reset 后预算与策略是否恢复初始默认值",
+        "temperature_changed_and_reset": "温度已修改且重置后恢复",
+        "panel_collapsed_and_reopened": "路由配置面板确已折叠并重新展开",
+        "strategies_activated": "三项路由策略选择后均确认激活"
+      }
+    },
+    "probe": "L14_prism_routing_settings_and_reset",
+    "assertions": [
+      {"kind": "field_contains", "field": "routing_strategies", "expected": "Balanced"},
+      {"kind": "field_contains", "field": "routing_strategies", "expected": "Low latency"},
+      {"kind": "field_contains", "field": "routing_strategies", "expected": "Low cost"},
+      {"kind": "field_equals", "field": "reset_restored_default", "expected": true},
+      {"kind": "field_regex", "field": "default_budget_usd", "expected": "\\d+(?:\\.\\d+)?"},
+      {"kind": "field_regex", "field": "modified_budget_usd", "expected": "\\d+(?:\\.\\d+)?"},
+      {"kind": "field_equals", "field": "temperature_changed_and_reset", "expected": true},
+      {"kind": "field_equals", "field": "panel_collapsed_and_reopened", "expected": true},
+      {"kind": "field_equals", "field": "strategies_activated", "expected": true}
+    ],
+    "ux_probes": []
+  },
+  {
+    "id": "L15",
+    "module": "prism_playground",
+    "module_name": "Infron Prism 路由试验台 (Prism Playground)",
+    "title": "Prism 意图与 Agent 路由库（25 intents · 25 agents）、实时模型目录与实验面板巡检",
+    "persona": "Agent 评测工程师",
+    "entry_url": "https://infron.ai/playground",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/playground 访客工作台中，打开 Intents & agents 路由库检索场景与任务域过滤器；随后在顶部主导航依次切换到 Model catalog（搜索 glm）与 Experiments 面板（检查模型对比、Prompt 库、批量评测与工具测试模块），并打开右上角 Quick guide 新手引导（不发起真实推理请求）。",
+      "output_schema": {
+        "main_nav_sections": "Prism 顶部主导航模块名称数组",
+        "routing_library_opened": "布尔值：Intents & agents 路由库面板与搜索框是否可用",
+        "catalog_search_input_found": "布尔值：Model catalog 面板是否包含按模型名称或 ID 搜索输入框",
+        "experiment_submodules": "Experiments 面板中可见的评测子模块标题数组",
+        "guide_opened": "点击 Quick guide 后能看到引导面板"
+      }
+    },
+    "probe": "L15_prism_intents_catalog_and_experiments",
+    "assertions": [
+      {"kind": "field_contains", "field": "main_nav_sections", "expected": "Chat"},
+      {"kind": "field_contains", "field": "main_nav_sections", "expected": "Model catalog"},
+      {"kind": "field_contains", "field": "main_nav_sections", "expected": "Experiments"},
+      {"kind": "field_equals", "field": "routing_library_opened", "expected": true},
+      {"kind": "field_equals", "field": "catalog_search_input_found", "expected": true},
+      {"kind": "list_nonempty", "field": "experiment_submodules"},
+      {"kind": "field_equals", "field": "guide_opened", "expected": true}
+    ],
+    "ux_probes": []
+  },
+  {
+    "id": "L16",
+    "module": "docs",
+    "module_name": "开发者文档中心 (Developer Docs)",
+    "title": "文档中心 ⌘K 全局搜索弹窗初始态、实时检索与路由文档跳转",
+    "persona": "后端接入工程师",
+    "entry_url": "https://infron.ai/docs",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "打开 https://infron.ai/docs，点击顶部 Ask or search… 搜索栏唤起全局搜索弹窗，观察未输入关键词时的弹窗初始渲染内容，随后输入 provider routing 检索网关路由文档并点击跳转到对应文档页核实标题。",
+      "output_schema": {
+        "empty_dialog_raw_text": "刚唤起搜索弹窗尚未输入文本时的弹窗可见文本摘要",
+        "search_matched_routing": "布尔值：输入 provider routing 后弹窗是否出现路由相关文档结果",
+        "target_doc_url": "导航进入提供商路由文档后的完整 URL",
+        "target_doc_heading": "目标文档页的一级标题文本"
+      }
+    },
+    "probe": "L16_docs_global_search_and_navigation",
+    "assertions": [
+      {"kind": "field_equals", "field": "search_matched_routing", "expected": true},
+      {"kind": "url_contains", "field": "target_doc_url", "expected": "/docs/routing-and-gateway/inference-provider-routing"},
+      {"kind": "field_type", "field": "empty_dialog_raw_text", "expected": "str"},
+      {"kind": "field_regex", "field": "target_doc_heading", "expected": ".*routing.*"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L16-SEARCH-DIALOG-ERROR-ICON-TEXT",
+        "trigger_field": "empty_dialog_shows_literal_error",
+        "severity": "medium",
+        "category": "dom_hygiene",
+        "title": "文档中心全局搜索弹窗在未输入关键词时直接裸露渲染 'error' 图标字面量",
+        "detail": "点击 /docs 顶部搜索框打开 [role=dialog] 时，空查询初始态未正确加载图标字体或错用了错误状态占位，导致弹窗与无障碍树直接显示字面文本 'error'。"
+      }
+    ]
+  },
+  {
+    "id": "L17",
+    "module": "docs",
+    "module_name": "开发者文档中心 (Developer Docs)",
+    "title": "六大 API 文档顶栏分区切换与 LLMs.txt 机器可读文档入口校验",
+    "persona": "全栈 AI 工程师",
+    "entry_url": "https://infron.ai/docs",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "在 https://infron.ai/docs 顶部一级分区栏依次切换 Document、LLM APIs、Media APIs、Search APIs、Billing APIs、Models & Providers APIs 六大模块，核实各分区首屏标题与路由正常加载，并校验顶栏 LLMs.txt 链接指向的机器可读文档地址。",
+      "output_schema": {
+        "visited_sections": "成功加载的文档顶栏分区 URL 数组",
+        "billing_api_title": "Billing APIs 分区加载后的页面标题",
+        "llms_txt_href": "顶栏 LLMs.txt 链接的 href 地址"
+      }
+    },
+    "probe": "L17_docs_six_sections_and_llms_txt",
+    "assertions": [
+      {"kind": "field_contains", "field": "visited_sections", "expected": "https://infron.ai/docs/llm-apis"},
+      {"kind": "field_contains", "field": "visited_sections", "expected": "https://infron.ai/docs/media-apis"},
+      {"kind": "field_contains", "field": "visited_sections", "expected": "https://infron.ai/docs/billing-apis"},
+      {"kind": "field_contains", "field": "llms_txt_href", "expected": "llms"},
+      {"kind": "field_regex", "field": "billing_api_title", "expected": ".*billing.*"},
+      {"kind": "field_contains", "field": "visited_sections", "expected": "https://infron.ai/docs/search-apis"},
+      {"kind": "field_contains", "field": "visited_sections", "expected": "https://infron.ai/docs/models-and-providers-apis"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L17-GITBOOK-DOMAIN-LEAK",
+        "trigger_field": "leaks_gitbook_domain",
+        "severity": "low",
+        "category": "data_consistency",
+        "title": "文档顶栏或正文中的 LLMs.txt 链接暴露第三方托管域名 infronai.gitbook.io",
+        "detail": "SSR 顶栏指向 /llms-full.txt，但客户端渲染中暴露了未统一反代的 https://infronai.gitbook.io/docs/llms.txt 域名。"
+      }
+    ]
+  },
+  {
+    "id": "L18",
+    "module": "auth_responsive",
+    "module_name": "登录鉴权回跳与跨端适配 (Auth Continuity & Responsive UX)",
+    "title": "跨模块深层页面登录入口 ?redirect= 回跳参数编码一致性核验（免触碰登录页验证码）",
+    "persona": "新注册评估开发者",
+    "entry_url": "https://infron.ai/models/z-ai/glm-5.2",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "依次访问 https://infron.ai/models/z-ai/glm-5.2、https://infron.ai/collections/discounted-models 与 https://infron.ai/providers 三个公开深层页面，在不点击进入 /login（避免触发登录页反爬挑战）的前提下，读取各页面右上角 Login 链接的 href 属性并解析其中的 redirect 查询参数，验证三个页面是否均精确绑定了当前深层路径。",
+      "output_schema": {
+        "model_detail_redirect": "/models/z-ai/glm-5.2 页面 Login 链接解析出的 redirect 参数值",
+        "collections_redirect": "/collections/discounted-models 页面 Login 链接解析出的 redirect 参数值",
+        "providers_redirect": "/providers 页面 Login 链接解析出的 redirect 参数值"
+      }
+    },
+    "probe": "L18_auth_redirect_continuity",
+    "assertions": [
+      {"kind": "field_equals", "field": "model_detail_redirect", "expected": "/models/z-ai/glm-5.2"},
+      {"kind": "field_equals", "field": "collections_redirect", "expected": "/collections/discounted-models"},
+      {"kind": "field_equals", "field": "providers_redirect", "expected": "/providers"}
+    ],
+    "ux_probes": []
+  },
+  {
+    "id": "L19",
+    "module": "model_detail",
+    "module_name": "模型详情、合规抽屉与代码生成 (Model Detail & Drawers)",
+    "title": "非文本视频生成模型详情页（Video 模态）计价单位与异步接口文档适配",
+    "persona": "AIGC 视频应用开发者",
+    "entry_url": "https://infron.ai/models?tab=video",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "从 https://infron.ai/models?tab=video 点击进入首个视频生成模型详情页（如 Kling 系列），核查非文本视频模型的规格说明、计价展示单位（按次/按秒/按视频 vs 按百万 tokens）、提供方列表以及 Quick Start / API Reference 是否适配异步媒体生成接口。",
+      "output_schema": {
+        "video_model_url": "进入的视频生成模型详情页 URL",
+        "video_model_title": "视频模型详情页主标题",
+        "pricing_summary": "页面展示的视频模型计价摘要文本",
+        "has_api_reference_tab": "布尔值：视频模型详情页是否提供 API Reference 标签页"
+      }
+    },
+    "probe": "L19_video_model_detail_adaptation",
+    "assertions": [
+      {"kind": "url_contains", "field": "video_model_url", "expected": "/models/"},
+      {"kind": "field_not_equals", "field": "video_model_title", "expected": ""},
+      {"kind": "field_type", "field": "has_api_reference_tab", "expected": "bool"},
+      {"kind": "field_regex", "field": "pricing_summary", "expected": ".*\\$\\d+(?:\\.\\d+)?\\s*/\\s*\\S+.*"}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L19-MEDIA-TOKEN-PLACEHOLDER",
+        "trigger_field": "shows_empty_token_metrics_on_video",
+        "severity": "low",
+        "category": "data_consistency",
+        "title": "视频生成模型详情页复用 LLM 规格模板时的空置上下文/吞吐字段适配核查",
+        "detail": "当非文本视频生成模型复用通用模型详情模板时，若仍展示面向 LLM 的 Context / TTFT / Throughput (tps) 空占位（—），会给媒体 API 开发者带来概念混淆。"
+      }
+    ]
+  },
+  {
+    "id": "L20",
+    "module": "auth_responsive",
+    "module_name": "登录鉴权回跳与跨端适配 (Auth Continuity & Responsive UX)",
+    "title": "移动端窄视口（390×844）横向溢出控制、搜索可达性与合规抽屉关闭体验",
+    "persona": "移动端前端 QA 工程师",
+    "entry_url": "https://infron.ai/models/z-ai/glm-5.2",
+    "safety_policy": "read_only_no_paid_inference",
+    "agent_task": {
+      "goal": "将浏览器视口调整为移动端尺寸 390×844，依次检查 https://infron.ai/models 与 https://infron.ai/models/z-ai/glm-5.2 是否出现整页水平溢出（documentElement.scrollWidth > innerWidth），并在窄屏下点开一个 Provider Details 合规抽屉，确认抽屉内容不超出屏幕且可通过关闭按钮或 Escape 正常收起。",
+      "output_schema": {
+        "viewport_width": "测试时的移动端视口宽度（整数）",
+        "models_page_overflow_px": "/models 页面整页超出视口宽度的像素数（0 表示无溢出）",
+        "detail_page_overflow_px": "/models/z-ai/glm-5.2 页面整页超出视口宽度的像素数",
+        "mobile_drawer_opened_and_closed": "布尔值：窄视口下提供方抽屉能否正常打开并关闭恢复页面交互",
+        "drawer_overflow_px": "抽屉打开时测得的横向溢出像素数，含抽屉边界及内部溢出"
+      }
+    },
+    "probe": "L20_mobile_viewport_responsive_and_drawer",
+    "assertions": [
+      {"kind": "field_equals", "field": "viewport_width", "expected": 390},
+      {"kind": "field_equals", "field": "mobile_drawer_opened_and_closed", "expected": true},
+      {"kind": "field_min", "field": "detail_page_overflow_px", "expected": 0},
+      {"kind": "field_min", "field": "models_page_overflow_px", "expected": 0},
+      {"kind": "field_min", "field": "drawer_overflow_px", "expected": 0}
+    ],
+    "ux_probes": [
+      {
+        "id": "UX-L20-MOBILE-HORIZONTAL-OVERFLOW",
+        "trigger_field": "has_mobile_horizontal_overflow",
+        "severity": "medium",
+        "category": "responsive_layout",
+        "title": "移动端 390px 窄视口下页面出现整页横向滚动溢出",
+        "detail": "在 390×844 手机视口下，部分宽表格或顶部筛选栏未完全约束在局部横向滚动容器内，导致整页 scrollWidth 大于视口宽度。"
+      }
+    ]
+  }
+]

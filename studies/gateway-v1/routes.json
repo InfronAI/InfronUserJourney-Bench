@@ -1,0 +1,1586 @@
+{
+  "G01": {
+    "infron": {
+      "ready": "Docs",
+      "first": "从官网找面向开发者的快速接入入口。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs",
+          "label": "打开 Docs",
+          "why": "找首次调用说明。",
+          "result": "快速开始把开户、创建密钥、计费和首次调用分为独立步骤。",
+          "expect": "Quick Start Guide",
+          "where": "Docs"
+        },
+        {
+          "op": "press",
+          "ref": "Step 2：Create your api key 🔑",
+          "label": "展开创建密钥步骤",
+          "why": "核对凭据来自哪里。",
+          "result": "说明指向 API Key 区域和新建操作，并提示保密。",
+          "expect": "Add new key"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/overview/quickstart/text",
+          "label": "选择文本请求",
+          "why": "确认具体请求长什么样。",
+          "result": "进入文本快速开始，默认提供 HTTP 示例和多种语言选项。",
+          "expect": "Text Generation Quickstart"
+        },
+        {
+          "op": "read",
+          "ref": "Bearer $API_KEY",
+          "label": "核对地址和认证头",
+          "why": "确保后端同事知道把凭据放在哪里。",
+          "result": "代码给出完整服务地址和 Bearer 认证头。"
+        },
+        {
+          "op": "read",
+          "ref": "What is the meaning of life?",
+          "label": "核对模型和输入",
+          "why": "验证能否补齐一条文本调用。",
+          "result": "同一例子填入目标模型和一条用户消息，可以作为接入草稿。"
+        }
+      ]
+    },
+    "openrouter": {
+      "ready": "Docs",
+      "first": "从首页导航进入开发文档，寻找第一条可复用请求。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/quickstart",
+          "label": "点开 Docs",
+          "why": "从公共文档寻找最短接入路径。",
+          "result": "快速开始直接列出调用方式和请求示例。",
+          "expect": "Using the OpenRouter API"
+        },
+        {
+          "op": "read",
+          "ref": "url=\"https://openrouter.ai/api/v1/responses\"",
+          "label": "确认请求地址",
+          "why": "确定用什么方式访问网关。",
+          "result": "示例把请求发到完整的响应接口。"
+        },
+        {
+          "op": "read",
+          "ref": "Bearer <OPENROUTER_API_KEY>",
+          "label": "核对凭据占位符",
+          "why": "确认凭据在什么位置传递。",
+          "result": "认证头中给出了 Bearer 和密钥占位符。"
+        },
+        {
+          "op": "read",
+          "ref": "What is the meaning of life?",
+          "label": "检查模型与文本输入",
+          "why": "判断能否直接交给后端。",
+          "result": "请求体同时展示模型选择和输入文本。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/api_reference/overview",
+          "label": "查看 API Reference",
+          "why": "快速开始出现了占位符，继续找申请入口。",
+          "result": "参考目录中提供独立的认证说明。",
+          "expect": "Authentication"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/api_reference/authentication",
+          "label": "打开 Authentication",
+          "why": "核对凭据如何产生。",
+          "result": "页面解释认证方式并提供密钥创建说明。",
+          "expect": "Using an API key"
+        },
+        {
+          "op": "read",
+          "ref": "first create your key",
+          "label": "定位创建说明",
+          "why": "确认能从说明进入创建步骤。",
+          "result": "文档说明了创建、命名和设定额度的过程。"
+        }
+      ]
+    },
+    "requesty": {
+      "ready": "Docs",
+      "first": "从官网导航开始为后端准备接入说明。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "https://docs.requesty.ai/quickstart",
+          "label": "点开 Docs",
+          "why": "目标是第一条文本请求。",
+          "result": "进入快速开始，先看到兼容客户端的地址和凭据变化。",
+          "expect": "Three steps to your first request"
+        },
+        {
+          "op": "read",
+          "ref": "Name the key and click Create API Key",
+          "label": "读创建凭据的步骤",
+          "why": "判断是否需要管理权限。",
+          "result": "步骤明确指出普通调用不需要开启管理员权限。"
+        },
+        {
+          "op": "read",
+          "ref": "api_key=os.environ",
+          "label": "检查代码中的凭据和地址",
+          "why": "确认密钥不写死在应用中。",
+          "result": "示例从环境读取凭据，并声明服务地址。"
+        },
+        {
+          "op": "read",
+          "ref": "Hello, who are you?",
+          "label": "核对模型和消息",
+          "why": "检查首条请求能否作为后端草稿。",
+          "result": "同一示例包含模型、用户消息和读取回复的方法。"
+        }
+      ]
+    }
+  },
+  "G04": {
+    "openrouter": {
+      "ready": "Using the OpenAI SDK",
+      "first": "从文档入口检查已有客户端的迁移方式。",
+      "steps": [
+        {
+          "op": "read",
+          "ref": "as a drop-in replacement",
+          "label": "查找现有客户端兼容说明",
+          "why": "希望继续复用应用调用层。",
+          "result": "文档提供沿用客户端的迁移段落。"
+        },
+        {
+          "op": "read",
+          "ref": "baseURL: 'https://openrouter.ai/api/v1'",
+          "label": "核对基础地址",
+          "why": "确认替换的服务地址和授权参数。",
+          "result": "初始化代码同时给出基础地址和网关密钥占位符。"
+        },
+        {
+          "op": "read",
+          "ref": "if (!response.output_text)",
+          "label": "定位结果读取方法",
+          "why": "检查模型选择与输出读取是否能配套。",
+          "result": "示例指定模型，并检查文本字段是否存在，再把文本交给调用方。"
+        }
+      ]
+    },
+    "requesty": {
+      "ready": "Switch from OpenAI",
+      "first": "从开发文档首页寻找改动最少的迁移方法。",
+      "steps": [
+        {
+          "op": "read",
+          "ref": "was: OPENAI_API_KEY",
+          "label": "对照替换前后的凭据",
+          "why": "确认能否复用客户端。",
+          "result": "同段注释列出原凭据变量和网关凭据。"
+        },
+        {
+          "op": "read",
+          "ref": "was: https://api.openai.com/v1",
+          "label": "对照地址",
+          "why": "确认原地址和目标地址如何替换。",
+          "result": "示例明确列出原基础地址和网关地址。"
+        },
+        {
+          "op": "read",
+          "ref": "model=\"google/gemma",
+          "label": "查看首条调用",
+          "why": "查清连接改完后还需传入哪些参数。",
+          "result": "示例用环境中的密钥初始化并传入模型与消息。"
+        },
+        {
+          "op": "read",
+          "ref": "print(response.choices",
+          "label": "找到读取结果的代码",
+          "why": "定位回复文本的取值方式。",
+          "result": "示例在同一段落读出第一条回复文本。"
+        }
+      ]
+    },
+    "infron": {
+      "ready": "Quick Start Guide",
+      "first": "从文档首页选择要迁移的文本应用。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/overview/quickstart/text",
+          "label": "打开文本快速开始",
+          "why": "找到已有服务端项目的接入方式。",
+          "result": "页面同时提供直接 HTTP 和客户端示例。",
+          "expect": "Using the OpenAI SDK"
+        },
+        {
+          "op": "read",
+          "ref": "api_key=\"<API_KEY>\"",
+          "label": "查看初始化参数",
+          "why": "核对已有客户端要改哪些地方。",
+          "result": "客户端段落同时声明服务地址和密钥。"
+        },
+        {
+          "op": "read",
+          "ref": "model=\"deepseek/deepseek",
+          "label": "检查模型与输入",
+          "why": "确定要给应用层传入什么。",
+          "result": "示例给出具体模型和用户消息。"
+        },
+        {
+          "op": "read",
+          "ref": "print(completion.choices",
+          "label": "确认读取响应的方法",
+          "why": "避免只迁移请求却没有接回输出。",
+          "result": "示例从首个选择项的消息里读取文本。"
+        }
+      ]
+    }
+  },
+  "G07": {
+    "requesty": {
+      "ready": "gemini-helium",
+      "first": "从模型目录默认的聊天分类出发，按当前顺序检查第一项。",
+      "steps": [
+        {
+          "op": "read",
+          "ref": "Prices shown are provider rates",
+          "label": "读目录的价格说明",
+          "why": "先分清报价是否已包含平台费用。",
+          "result": "列表显示服务商费率，另外收取 5%。"
+        },
+        {
+          "op": "read",
+          "ref": "gemini-helium",
+          "label": "读第一项的上下文和双向价格",
+          "why": "判断能否完成 1,000 输入、200 输出的摘要。",
+          "result": "首行上下文 1M，输入和输出每百万分别为 1.50 与 7.50 美元起。",
+          "where": "a"
+        },
+        {
+          "op": "link",
+          "ref": "/model/google/gemini-helium",
+          "label": "打开首行型号",
+          "why": "核实文本能力和调用时的标识。",
+          "result": "详情列出文本输入、上下文及输出上限。",
+          "expect": "Gemini Helium"
+        },
+        {
+          "op": "read",
+          "ref": "vertex/gemini-helium",
+          "label": "核对默认部署的模型标识",
+          "why": "区分展示名与实际调用的名称。",
+          "result": "默认 Global 路径提供可调用的标识，输入起价与目录相符。"
+        },
+        {
+          "op": "read",
+          "ref": "List rates per 1M tokens",
+          "label": "核对标价与含缓存统计的差别",
+          "why": "按无缓存的输入输出分别计算。",
+          "result": "基础费用为 (1,000 × 1.50 + 200 × 7.50) / 1,000,000。若加 5%，预计 0.00315 美元。"
+        }
+      ]
+    },
+    "infron": {
+      "ready": "XingChen: Xing4.1-Preview",
+      "first": "跳过推荐轮播，进入默认排序的完整模型目录。",
+      "steps": [
+        {
+          "op": "read",
+          "ref": "XingChen: Xing4.1-Preview",
+          "label": "检查默认列表第一张卡",
+          "why": "确认能力与长度能覆盖样例。",
+          "result": "第一项是文本生成模型，卡片说明上下文为 1M。",
+          "where": "article h3"
+        },
+        {
+          "op": "read",
+          "ref": "$0.0902",
+          "label": "核实卡片的计费单位",
+          "why": "要求分别计算输入和输出。",
+          "result": "卡片列出每百万输入 0.0225 和输出 0.0902 美元。"
+        },
+        {
+          "op": "press",
+          "ref": "XingChen: Xing4.1-Preview",
+          "label": "打开卡片标题",
+          "why": "确认实际调用名称和适用范围。",
+          "result": "详情显示完整调用标识和文本类型。",
+          "expect": "xingchen-agi/xing4.1-preview"
+        },
+        {
+          "op": "read",
+          "ref": "$0.0902/M",
+          "label": "对照标准费率并复算",
+          "why": "样例不读缓存，分别乘以输入和输出数量。",
+          "result": "按 (1,000 × 0.0225 + 200 × 0.0902) / 1,000,000 计算，模型费约 0.00004054 美元。"
+        }
+      ]
+    },
+    "openrouter": {
+      "ready": "INTELLECT-4 (free)",
+      "first": "使用默认目录顺序，选择第一项符合文本工作量的在售变体。",
+      "steps": [
+        {
+          "op": "read",
+          "ref": "1.05M context",
+          "label": "检查首个模型的上下文",
+          "why": "确认长度能覆盖短文本任务。",
+          "result": "首个结果显示 1.05M 上下文。"
+        },
+        {
+          "op": "read",
+          "ref": "$0/M input tokens",
+          "label": "核对输入费率",
+          "why": "不能只根据型号名称判断价格。",
+          "result": "该变体按每百万输入计为 0 美元。"
+        },
+        {
+          "op": "read",
+          "ref": "$0/M output tokens",
+          "label": "再查输出费率",
+          "why": "核对返回文本是否另收费。",
+          "result": "输出也为每百万 0 美元，样例的模型标价合计为 0 美元。"
+        },
+        {
+          "op": "link",
+          "ref": "/prime-intellect/intellect-4:free",
+          "label": "打开首项详情",
+          "why": "区分同名不同收费版本。",
+          "result": "进入与免费选项一致的详情。",
+          "expect": "prime-intellect/intellect-4:free"
+        },
+        {
+          "op": "read",
+          "ref": "prime-intellect/intellect-4:free",
+          "label": "确认完整的调用标识",
+          "why": "避免把相邻收费版本的价格带入估价。",
+          "result": "调用标识包含变体后缀。价格估算不说明账户是否满足实际使用条件。"
+        }
+      ]
+    }
+  },
+  "G10": {
+    "requesty": {
+      "ready": "Quickstart",
+      "first": "从文档首页查找增量输出的说明。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/features/streaming",
+          "label": "打开 Streaming Responses",
+          "why": "先查官方流式响应示例。",
+          "result": "页面列出基本用法和中途失败的处理建议。",
+          "expect": "Basic Streaming Setup"
+        },
+        {
+          "op": "read",
+          "ref": "Enable streaming by setting the stream parameter",
+          "label": "核对开启方式",
+          "why": "需要服务端在生成时就返回片段。",
+          "result": "请求增加 stream 参数并设为真。"
+        },
+        {
+          "op": "read",
+          "ref": "content = chunk.choices[0].delta.content",
+          "label": "检查逐段读取",
+          "why": "要区分新内容和整段文本。",
+          "result": "循环读取 chunk 中的增量文本，先检查内容是否为空。"
+        },
+        {
+          "op": "read",
+          "ref": "Treat a stream that closes without its closing event",
+          "label": "对照正常结束与提前断开",
+          "why": "只看连接关闭无法证明成功。",
+          "result": "每种接口有不同的正常结束事件。该例的对话接口以 [DONE] 收尾，缺少终止事件应当作未完成。"
+        }
+      ]
+    },
+    "openrouter": {
+      "ready": "Using the OpenRouter API",
+      "first": "从快速开始寻找逐段显示的示例。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/api_reference/streaming",
+          "label": "沿文中的 streaming 链接进入",
+          "why": "查找流式传输的官方做法。",
+          "result": "进入流式输出指南，目录中还包括错误处理。",
+          "expect": "To enable streaming"
+        },
+        {
+          "op": "read",
+          "ref": "set the stream parameter to true",
+          "label": "读取启用条件",
+          "why": "确认要增加什么参数。",
+          "result": "设置 stream 为真后响应分块返回。"
+        },
+        {
+          "op": "read",
+          "ref": "response.output_text.delta",
+          "label": "定位文本增量事件",
+          "why": "界面只需要把新增文本追加到已有内容后面。",
+          "result": "示例检查事件类型，取 event.delta 中的文本。"
+        },
+        {
+          "op": "read",
+          "ref": "if (done) break",
+          "label": "核对读取循环的退出条件",
+          "why": "区分一次读取完成和连续读取。",
+          "result": "底层读取返回 done 时退出循环。这能判断迭代停止，是否正常完成还要结合流内错误。"
+        }
+      ]
+    },
+    "infron": {
+      "ready": "Quick Start Guide",
+      "first": "先从文档首页查找语言模型接口。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/llm-apis",
+          "label": "进入 LLM APIs",
+          "why": "确定逐段响应是否有接口级指引。",
+          "result": "这一分类的默认页就是流式响应示例。",
+          "expect": "To enable streaming"
+        },
+        {
+          "op": "read",
+          "ref": "set the stream parameter to true",
+          "label": "找到启用开关",
+          "why": "确认要修改什么。",
+          "result": "服务端请求的 stream 参数要设为真。"
+        },
+        {
+          "op": "read",
+          "ref": "data_obj[\"choices\"][0][\"delta\"].get(\"content\")",
+          "label": "定位增量文字",
+          "why": "渲染时需要辨认新增片段。",
+          "result": "示例从增量字段取出内容，排除空值。"
+        },
+        {
+          "op": "read",
+          "ref": "if data == '[DONE]'",
+          "label": "回看循环停止条件",
+          "why": "确认如何收尾。",
+          "result": "示例识别 [DONE] 标记，单独处理终止分支。"
+        }
+      ]
+    }
+  },
+  "G13": {
+    "openrouter": {
+      "ready": "Using the OpenRouter API",
+      "first": "从快速开始转到错误处理参考，查找一次 429 的恢复依据。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/api_reference/overview",
+          "label": "打开 API Reference",
+          "why": "先找接口错误的说明。",
+          "result": "左侧导航含错误调试和限额两类入口。",
+          "expect": "Errors and Debugging"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/api_reference/errors-and-debugging",
+          "label": "进入 Errors and Debugging",
+          "why": "需要识别错误的类型。",
+          "result": "文档列出错误码与 Retry-After 说明。",
+          "expect": "Retry-After header"
+        },
+        {
+          "op": "read",
+          "ref": "429: You are being rate limited",
+          "label": "核对 429 的含义",
+          "why": "避免把限流当作身份错误。",
+          "result": "该状态表示正在被限流。"
+        },
+        {
+          "op": "read",
+          "ref": "On 429 and 503 responses",
+          "label": "阅读重试提示",
+          "why": "确认是否有明确的等待依据。",
+          "result": "可能带 Retry-After，示例的 60 秒只适用于该示例，不能写成统一等待时间。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/api_reference/limits",
+          "label": "打开 Limits",
+          "why": "定位要检查的限额范围。",
+          "result": "页面分开说明调用速率与可用余额。",
+          "expect": "Handling 429 errors"
+        },
+        {
+          "op": "read",
+          "ref": "free-model request caps",
+          "label": "核对限制来源",
+          "why": "决定先排查账户还是接口。",
+          "result": "限额可来自免费模型、密钥或 IP 突发限制等，需结合响应确认。"
+        }
+      ]
+    },
+    "infron": {
+      "ready": "Quick Start Guide",
+      "first": "在接口文档查限流依据，不真实触发错误。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/llm-apis",
+          "label": "打开 LLM APIs",
+          "why": "查找错误类型。",
+          "result": "语言模型接口导航中有 Errors code。",
+          "expect": "Errors code"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/llm-apis/api-guides/errors-code",
+          "label": "进入 Errors code",
+          "why": "辨别可恢复错误。",
+          "result": "错误页按状态码说明，并指向日志。",
+          "expect": "Too Many Requests"
+        },
+        {
+          "op": "read",
+          "ref": "429: Too Many Requests",
+          "label": "读 429 的定义和范围",
+          "why": "判断是请求数、用量还是并发。",
+          "result": "请求量、token 用量或并发达到上限都可能触发，条目没有等待时长。"
+        },
+        {
+          "op": "read",
+          "ref": "For the specific cause, check",
+          "label": "查找排障线索",
+          "why": "不能只凭错误码决定延迟。",
+          "result": "指引要求先读日志中的具体错误消息。"
+        },
+        {
+          "op": "query",
+          "ref": "429",
+          "label": "查找 429",
+          "why": "继续找恢复方案，不向问答助手发起提问。",
+          "result": "结果先呈现多个接口的错误结构。",
+          "expect": "Error response format"
+        },
+        {
+          "op": "query",
+          "ref": "rate limits",
+          "label": "改查 rate limits",
+          "why": "定位限额相关的等待依据。",
+          "result": "结果出现 Free Model Usage Limits 和其他范围的说明。",
+          "expect": "Rate limits vary by model"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/overview/free-models",
+          "label": "打开用量限制说明",
+          "why": "区分每日额度与单位时间限流。",
+          "result": "文中列出每天的重置时间和每模型速率限制。",
+          "expect": "Slow your request rate and retry with backoff",
+          "where": "Free Model Usage Limits"
+        },
+        {
+          "op": "read",
+          "ref": "Slow your request rate and retry with backoff",
+          "label": "核对具体错误下的建议",
+          "why": "把可用的动作和适用范围告诉值班同事。",
+          "result": "每团队、每模型的速率限制应降速并退避。UTC 零点只针对该页的每日免费额度。"
+        }
+      ]
+    },
+    "requesty": {
+      "ready": "Quickstart",
+      "first": "从开发文档查找错误来源和请求恢复的方法。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/features/error-codes",
+          "label": "打开 Error Codes",
+          "why": "先用错误码确定处理方式。",
+          "result": "页面按来源给出错误类型和应对策略。",
+          "expect": "Rate Limiting"
+        },
+        {
+          "op": "read",
+          "ref": "The upstream provider returned a rate limit error",
+          "label": "确认上游的 429",
+          "why": "判断上游是否也会限流。",
+          "result": "上游限流会返回 429，可减少请求频率。"
+        },
+        {
+          "op": "read",
+          "ref": "Your organization reached its limit of concurrent requests",
+          "label": "核实网关侧的范围",
+          "why": "同一状态码也可能来自网关。",
+          "result": "组织或用户并发过高也能触发该码，应该检查并行度。"
+        },
+        {
+          "op": "read",
+          "ref": "Implement exponential backoff with jitter",
+          "label": "查找建议的重试方式",
+          "why": "避免过载时立即集中重试。",
+          "result": "可重试错误建议采用带抖动的指数退避，给出了处理 429 的示例。"
+        }
+      ]
+    }
+  },
+  "G16": {
+    "infron": {
+      "ready": "Quick Start Guide",
+      "first": "从文档首页找单次调用和账单明细的关系。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/observability/billing-logs",
+          "label": "打开 Billing Logs",
+          "why": "需要把一次具体调用与费用对应。",
+          "result": "日志说明同时包含请求信息、用量和成本。",
+          "expect": "Token Usage Statistics"
+        },
+        {
+          "op": "read",
+          "ref": "Request ID: Unique identifier",
+          "label": "找关联标记",
+          "why": "决定在业务日志中保留哪个检索线索。",
+          "result": "每次请求可用 Request ID 定位。"
+        },
+        {
+          "op": "read",
+          "ref": "Call Status: Status information",
+          "label": "核对实际执行状态",
+          "why": "区分成功、失败和超时。",
+          "result": "日志列出模型名称和执行状态。"
+        },
+        {
+          "op": "read",
+          "ref": "Total Tokens: Total token consumption",
+          "label": "检查单次用量",
+          "why": "判断能否核对一次调用的实际消耗。",
+          "result": "可分别核对输入、输出、合计和缓存用量。"
+        }
+      ]
+    },
+    "requesty": {
+      "ready": "Quickstart",
+      "first": "查单条日志，确定用什么标识回到问题请求。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/features/logs",
+          "label": "打开 Logs & Traces",
+          "why": "定位可核对的单条记录。",
+          "result": "文档区分独立请求与一组追踪记录。",
+          "expect": "Logs View"
+        },
+        {
+          "op": "read",
+          "ref": "Model that served the request",
+          "label": "确认日志记录的执行目标",
+          "why": "计划记录实际处理的模型。",
+          "result": "单条记录包含状态和模型。"
+        },
+        {
+          "op": "read",
+          "ref": "Total cost in USD",
+          "label": "查看用量和成本列",
+          "why": "希望定位费用异常而不保存用户内容。",
+          "result": "展示输入输出量与含路由和上游费用的总成本。"
+        },
+        {
+          "op": "read",
+          "ref": "Trace ID / Request ID",
+          "label": "核对检索字段",
+          "why": "定位单次请求时需要比会话更细的标识。",
+          "result": "日志可按追踪编号或请求编号筛选。"
+        }
+      ]
+    },
+    "openrouter": {
+      "ready": "Using the OpenRouter API",
+      "first": "从公开文档找单次请求的检索与排障入口。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/guides/features/logs",
+          "label": "打开 Logs",
+          "why": "查清聚合图表与逐条记录的差别。",
+          "result": "日志说明按请求展示实际执行与重试信息。",
+          "expect": "Generation details"
+        },
+        {
+          "op": "read",
+          "ref": "One row per completed generation",
+          "label": "找到检索标记",
+          "why": "要知道该记录哪一个编号。",
+          "result": "生成记录给出生成编号、最终服务商和状态。"
+        },
+        {
+          "op": "read",
+          "ref": "Overview: model, provider, cost",
+          "label": "核实一条记录的目标及消耗",
+          "why": "确认费用和用量能否对齐同一个请求。",
+          "result": "详情概览列出模型、服务商、费用及 token 数。"
+        }
+      ]
+    }
+  },
+  "G19": {
+    "infron": {
+      "ready": "Quick Start Guide",
+      "first": "为上线前的连续性评审确认服务商切换的默认范围。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/routing-and-gateway/inference-provider-routing",
+          "label": "查看 Inference Provider Routing",
+          "why": "查找服务商选择和失败切换边界。",
+          "result": "页面解释候选顺序和允许备用服务商的开关。",
+          "expect": "allow_fallbacks"
+        },
+        {
+          "op": "read",
+          "ref": "then backup provider",
+          "label": "核实默认失败行为",
+          "why": "要知道写出顺序是否等于锁定范围。",
+          "result": "默认示例中，顺序内候选全部失败后仍可能尝试其他备用服务商。"
+        },
+        {
+          "op": "read",
+          "ref": "You set the allow_fallbacks as false",
+          "label": "确认如何限制候选",
+          "why": "要求只在批准的范围内切换。",
+          "result": "关闭额外回退并指定顺序，可限定允许的服务商。"
+        },
+        {
+          "op": "read",
+          "ref": "then this request will fails finally",
+          "label": "查看所有候选失败的情况",
+          "why": "确认这个组合何时停止尝试。",
+          "result": "受限示例里，顺序内的两项都失败后本次请求结束并报错。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/llm-apis",
+          "label": "回到 LLM APIs",
+          "why": "继续核对如何识别最终失败。",
+          "result": "接口指南提供错误码参考。",
+          "expect": "Errors code"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/llm-apis/api-guides/errors-code",
+          "label": "进入 Errors code",
+          "why": "确认客户端怎样判断最终结果。",
+          "result": "文档列出错误对象和 HTTP 返回状态。",
+          "expect": "error.code"
+        },
+        {
+          "op": "read",
+          "ref": "The HTTP Response will have the same status code",
+          "label": "确认失败证据",
+          "why": "给接入方可验证的判断条件。",
+          "result": "可检查最终 HTTP 状态与 error.code，并结合日志定位失败。"
+        }
+      ]
+    },
+    "openrouter": {
+      "ready": "Using the OpenRouter API",
+      "first": "先查官方支持的模型切换方式，不假定要使用哪个服务商。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/guides/routing/model-fallbacks",
+          "label": "进入 Model Fallbacks",
+          "why": "需要明确候选、触发与最终结果。",
+          "result": "页面给出有序的备选模型列表和触发规则。",
+          "expect": "Fallback behavior"
+        },
+        {
+          "op": "read",
+          "ref": "Provide an array of model IDs in priority order",
+          "label": "查看候选与顺序",
+          "why": "明确如何限定替代模型。",
+          "result": "由调用方按优先顺序传入候选模型，首个报错时尝试下一个。"
+        },
+        {
+          "op": "read",
+          "ref": "If the fallback model is down",
+          "label": "核实最终失败行为",
+          "why": "确认备用模型仍不可用会怎样。",
+          "result": "说明给出备用也失败时的错误返回，并列举触发条件。"
+        },
+        {
+          "op": "read",
+          "ref": "model attribute of the response body",
+          "label": "找到实际使用的模型",
+          "why": "避免把最初选择当成真正处理请求的目标。",
+          "result": "响应中的 model 属性可确认最终模型，计价也以它为准。"
+        }
+      ]
+    },
+    "requesty": {
+      "ready": "Quickstart",
+      "first": "从开发文档确定哪个策略可以控制故障后的选择。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/features/fallback-policies",
+          "label": "查看 Fallback Policies",
+          "why": "先确认切换的触发条件。",
+          "result": "说明以候选模型链处理主模型失败。",
+          "expect": "Configure Your Fallback Chain"
+        },
+        {
+          "op": "read",
+          "ref": "If it fails (timeout, rate limit",
+          "label": "找到常见触发原因",
+          "why": "区分超时与正常完成。",
+          "result": "示例列出超时、限流及出错时的后续尝试。"
+        },
+        {
+          "op": "read",
+          "ref": "drag models to reorder your chain",
+          "label": "查找可控的候选范围",
+          "why": "上线前需要批准可替代的模型。",
+          "result": "策略可按条件添加候选并调整次序，选择权在配置方。"
+        },
+        {
+          "op": "press",
+          "ref": "What happens if all models in the chain fail?",
+          "label": "展开全部失败的问题",
+          "why": "检查最后一次失败的证据。",
+          "result": "回答说明会返回最后一个尝试模型的错误信息并保留失败日志。",
+          "expect": "last model attempted"
+        }
+      ]
+    }
+  },
+  "G22": {
+    "openrouter": {
+      "ready": "Docs",
+      "first": "先从官网的隐私说明区分网关和上游各自处理的内容。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/privacy",
+          "label": "进入 Privacy",
+          "why": "寻找正式说明，区分存储、传输与训练。",
+          "result": "隐私政策有独立的模型服务商数据处理说明。",
+          "expect": "Model Provider Data Practices"
+        },
+        {
+          "op": "read",
+          "ref": "When you submit Inputs through the Service",
+          "label": "核对上游范围",
+          "why": "确定谁会收到输入。",
+          "result": "输入会转给指定或经路由选择的上游，上游的留存与训练政策可能不同。"
+        },
+        {
+          "op": "read",
+          "ref": "does not use your Inputs or Outputs for model training",
+          "label": "区分训练和保存",
+          "why": "不用于训练不能直接解释成不保存。",
+          "result": "政策给出网关不将输入输出用于模型训练的说明，仍需查看内容日志条件。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/quickstart",
+          "label": "前往 Docs",
+          "why": "核对普通文本请求的内容日志。",
+          "result": "技术文档提供输入输出日志的专题。",
+          "expect": "Input & Output Logging",
+          "where": "Docs"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/guides/features/input-output-logging",
+          "label": "打开 Input & Output Logging",
+          "why": "确认保存内容的开关和适用条件。",
+          "result": "页面说明功能开启后的存储及访问方式。",
+          "expect": "Viewing Stored Prompts"
+        },
+        {
+          "op": "read",
+          "ref": "Only generations made after enabling",
+          "label": "查明哪些请求会保存正文",
+          "why": "把开通前后的请求分开。",
+          "result": "这一功能只为启用后的生成记录保存内容。"
+        },
+        {
+          "op": "read",
+          "ref": "Data is retained for a minimum of 3 months",
+          "label": "核对日志保留期限",
+          "why": "避免把最低期限当作自动删除日期。",
+          "result": "该功能说明的期限至少三个月，可能延长，账户所有者可申请删除。"
+        }
+      ]
+    },
+    "requesty": {
+      "ready": "Docs",
+      "first": "从官网查找企业问卷要求的输入输出处理边界。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/privacy",
+          "label": "打开 Privacy",
+          "why": "寻找客户内容和模型服务商相关条款。",
+          "result": "页面列出上游处理、训练条件和日志控制。",
+          "expect": "Model Provider data practices"
+        },
+        {
+          "op": "read",
+          "ref": "the Input is transmitted to the provider",
+          "label": "核实上游接收范围",
+          "why": "确认网关设置能否限制上游处理。",
+          "result": "输入传送给所选上游，上游的保留或训练做法按模型而异。"
+        },
+        {
+          "op": "read",
+          "ref": "Zero Data Retention is a setting",
+          "label": "检查零保留的边界",
+          "why": "区分本侧是否保存和上游能否收到请求。",
+          "result": "设置控制网关侧日志与缓存，不能替代上游的处理政策。"
+        },
+        {
+          "op": "read",
+          "ref": "default on self serve plans",
+          "label": "核实默认日志与例外",
+          "why": "明确向客户解释自助方案下的保留条件。",
+          "result": "自助方案默认开启日志时可保存至多 30 天。关闭日志与组织级零保留另有条件。"
+        }
+      ]
+    },
+    "infron": {
+      "ready": "Docs",
+      "first": "从官网查找数据处理说明，守住网关和上游的责任边界。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/privacy-policy",
+          "label": "打开 Privacy Policy",
+          "why": "查看正式的输入输出处理说明。",
+          "result": "政策单列了输入、输出与零保留。",
+          "expect": "Optional logging is opt-in"
+        },
+        {
+          "op": "read",
+          "ref": "Zero Data Retention by default",
+          "label": "核实默认行为",
+          "why": "区分请求内容和服务元数据。",
+          "result": "政策写明默认不记录或保留 API 输入输出正文。"
+        },
+        {
+          "op": "read",
+          "ref": "Optional logging is opt-in",
+          "label": "核实启用日志的例外",
+          "why": "确认主动开启后是否仍然不保存内容。",
+          "result": "显式开启日志会改变处理方式。关闭后新请求恢复默认条件，具体条款另有引用。"
+        },
+        {
+          "op": "read",
+          "ref": "Upstream providers are outside our control",
+          "label": "核对上游处理范围",
+          "why": "不能把网关默认行为扩展为全链路保证。",
+          "result": "上游适用各自的处理政策，需要另行核对。"
+        },
+        {
+          "op": "read",
+          "ref": "Metadata associated with your API calls",
+          "label": "查看元数据边界",
+          "why": "避免把不存正文说成没有任何记录。",
+          "result": "时间、用量、状态和账单等元数据另有处理说明。"
+        }
+      ]
+    }
+  },
+  "G25": {
+    "infron": {
+      "ready": "Quick Start Guide",
+      "first": "计划在共享团队中给开发者调用权限，财务仍由指定的同事管理。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/features/teams",
+          "label": "打开 Teams",
+          "why": "先确认哪些团队允许协作。",
+          "result": "文档区分个人与共享团队，列出团队角色。",
+          "expect": "Team roles"
+        },
+        {
+          "op": "read",
+          "ref": "Create and manage personal API keys",
+          "label": "核实 Member 的权限",
+          "why": "需要允许自主调用但保留付款管理权。",
+          "result": "普通成员可以管理个人密钥和自己的使用量，账单及付款管理另列给管理员和财务角色。"
+        },
+        {
+          "op": "read",
+          "ref": "Admins can manage members and invitations",
+          "label": "确认授权人",
+          "why": "让有权的同事操作共享团队。",
+          "result": "管理员可以在团队成员页面管理成员和邀请。"
+        },
+        {
+          "op": "read",
+          "ref": "Select Invite member",
+          "label": "确认授权方式",
+          "why": "在邀请时选择与工作匹配的权限。",
+          "result": "邀请入口允许给出邮箱和角色，此处只查文档。"
+        },
+        {
+          "op": "read",
+          "ref": "Admins can remove other members",
+          "label": "查离职撤回方法",
+          "why": "核对移除的范围与条件。",
+          "result": "管理员可从共享团队移除其他成员，不能移除最后一位管理员，也不影响其他团队。"
+        }
+      ]
+    },
+    "openrouter": {
+      "ready": "Using the OpenRouter API",
+      "first": "给开发者授权前，分别核对组织和项目范围。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/guides/overview/auth/roles-and-permissions",
+          "label": "打开 Roles and Permissions",
+          "why": "寻找邀请人和角色矩阵。",
+          "result": "文档把权限分为组织和工作区两层。",
+          "expect": "Organization roles"
+        },
+        {
+          "op": "read",
+          "ref": "Edit organization settings, billing",
+          "label": "核实组织内谁能管理付款",
+          "why": "确保不授予组织管理权限。",
+          "result": "权限表显示普通组织成员不能修改组织账单。"
+        },
+        {
+          "op": "read",
+          "ref": "Workspace Member can create",
+          "label": "确认工作区调用所需角色",
+          "why": "仅有组织成员身份不表示能用某个工作区。",
+          "result": "工作区成员可管理该工作区内自己的密钥，需与普通组织角色组合。"
+        },
+        {
+          "op": "read",
+          "ref": "Organization Admins can invite members",
+          "label": "查谁能发起邀请",
+          "why": "授权前确认操作身份。",
+          "result": "组织管理员可邀请成员并设置工作区角色。"
+        },
+        {
+          "op": "read",
+          "ref": "Click Invite member",
+          "label": "查看添加步骤",
+          "why": "在发出邀请前确定初始角色。",
+          "result": "邀请时可填写邮箱和初始组织角色。"
+        },
+        {
+          "op": "read",
+          "ref": "Workspace Admins can add or remove",
+          "label": "确认如何撤回工作区访问",
+          "why": "检查谁能操作与影响的范围。",
+          "result": "工作区管理员可移除本工作区中的成员，组织角色和其他工作区需要另行核对。"
+        }
+      ]
+    },
+    "requesty": {
+      "ready": "Quickstart",
+      "first": "先看角色差异，再找一个可复核的企业授权与撤回流程。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/features/rbac",
+          "label": "打开 RBAC",
+          "why": "要让开发者调用而不负责付款。",
+          "result": "文档区分管理员、成员与不同套餐适用范围。",
+          "expect": "Balance and top-up"
+        },
+        {
+          "op": "read",
+          "ref": "Balance and top-up visible to admins only",
+          "label": "核实付款与密钥边界",
+          "why": "防止普通成员误获充值权。",
+          "result": "余额和充值为管理员权限，成员可管理自己的密钥。"
+        },
+        {
+          "op": "read",
+          "ref": "Member invitations and role management from the console",
+          "label": "确认可用的加入方式",
+          "why": "要知道哪种方案支持成员管理。",
+          "result": "控制台邀请和角色管理列在企业方案中。下面核实同一方案中的身份同步。"
+        },
+        {
+          "op": "link",
+          "ref": "/features/sso",
+          "label": "进入 Single Sign-On",
+          "why": "查配套的授权与回收流程。",
+          "result": "企业方案支持单点登录和可选的目录同步。",
+          "expect": "Deprovisioning"
+        },
+        {
+          "op": "read",
+          "ref": "an organization admin sets up the connection",
+          "label": "确认谁有权启用",
+          "why": "区分管理员和普通开发者的操作。",
+          "result": "组织管理员可以设置企业连接。"
+        },
+        {
+          "op": "read",
+          "ref": "Just in time provisioning",
+          "label": "确认开发者怎样加入",
+          "why": "从公司身份系统接入开发者。",
+          "result": "分配企业登录后，首次登录可加入组织，无须再发送手工邀请。"
+        },
+        {
+          "op": "read",
+          "ref": "Identity provider sync is off by default",
+          "label": "核对自动撤销的条件",
+          "why": "不能把企业登录和自动离职处理混为一谈。",
+          "result": "目录同步默认关闭，自动撤销需要先启用相应同步。"
+        },
+        {
+          "op": "read",
+          "ref": "Deprovisioning deletes the user",
+          "label": "查明撤权影响",
+          "why": "确认撤回调用能力的证据。",
+          "result": "启用同步后，在身份系统停用用户会移除成员并删除个人密钥；服务账号独立。"
+        }
+      ]
+    }
+  },
+  "G28": {
+    "requesty": {
+      "ready": "Quickstart",
+      "first": "两条产品线计划各用独立凭据。先查能否据此归集费用。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/features/cost-tracking",
+          "label": "打开 Cost Tracking",
+          "why": "同一口径需要追踪和限制费用。",
+          "result": "文档提供按维度归集和多层限额的说明。",
+          "expect": "Group your costs"
+        },
+        {
+          "op": "read",
+          "ref": "The Analytics dashboard shows your spending",
+          "label": "确定用量汇总位置",
+          "why": "希望同事能独立复核分析入口。",
+          "result": "分析看板提供支出信息。"
+        },
+        {
+          "op": "read",
+          "ref": "Cost per API key, useful for tracking",
+          "label": "查找按项目拆分的依据",
+          "why": "核对能否把一个凭据对应到一个产品。",
+          "result": "费用可按 API Key 分组，文档以逐应用追踪为例。"
+        },
+        {
+          "op": "read",
+          "ref": "Set monthly spend caps per individual API key",
+          "label": "核实独立限额范围",
+          "why": "希望限制其中一个项目。",
+          "result": "单把密钥可设月度消费上限，能与统计维度对齐。"
+        }
+      ]
+    },
+    "infron": {
+      "ready": "Quick Start Guide",
+      "first": "两个项目各自用一个独立团队，核对资源、用量和硬限额能否使用同一边界。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/features/teams",
+          "label": "进入 Teams",
+          "why": "查找可独立归属的项目资源。",
+          "result": "文档说明团队分别拥有密钥、用量和预算。",
+          "expect": "Switching Teams"
+        },
+        {
+          "op": "read",
+          "ref": "Resources created in one team are separate",
+          "label": "检查项目资料如何区分",
+          "why": "一个项目对应一个团队，确认范围独立。",
+          "result": "各团队的资源分开，密钥和账单分别归属。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/features/teams/switching-teams",
+          "label": "查看 Switching Teams",
+          "why": "确认查看另一条产品线需要怎样切换。",
+          "result": "当前团队决定仪表盘的资源和数据范围。",
+          "expect": "Usage and activity"
+        },
+        {
+          "op": "read",
+          "ref": "Usage and activity",
+          "label": "核对用量与费用明细",
+          "why": "必须与前面选择的范围一致。",
+          "result": "切换后成本分解、使用量和活动记录都按当前团队展示。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/features/teams/team-budgets",
+          "label": "打开 Team Budgets",
+          "why": "检查一个项目能否不影响另一项目。",
+          "result": "文档列出团队、成员和密钥的预算范围。",
+          "expect": "total billable usage"
+        },
+        {
+          "op": "read",
+          "ref": "The team budget controls the total billable usage",
+          "label": "核实团队限制的边界",
+          "why": "确认两条产品线各自的预算能独立设定。",
+          "result": "团队整体使用硬上限，耗尽会阻断该团队内新的计费请求，预算由管理员设定。"
+        }
+      ]
+    },
+    "openrouter": {
+      "ready": "Using the OpenRouter API",
+      "first": "两条产品线各用独立密钥，核对能否按同一维度看消耗和设限。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/guides/best-practices/spend-controls",
+          "label": "打开 Spend Controls",
+          "why": "先查限制究竟落在哪一层。",
+          "result": "说明区分工作区共享预算和按成员或密钥限制的策略。",
+          "expect": "Budget Attribution and Key Ownership"
+        },
+        {
+          "op": "read",
+          "ref": "Per-person or per-key limit",
+          "label": "查找单独控制的对象",
+          "why": "团队共享总预算不足以限制特定产品线。",
+          "result": "策略预算可以作用到单把密钥，并且与工作区预算叠加。"
+        },
+        {
+          "op": "read",
+          "ref": "Direct key guardrail assignments",
+          "label": "核实单独限制的方法",
+          "why": "区分密钥本身与成员共有的额度。",
+          "result": "可以把独立策略指派给某一把密钥，另行检查成员层的预算。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/guides/features/activity",
+          "label": "打开 Activity",
+          "why": "确认能否查询单个项目的用量。",
+          "result": "用量分析页可以按条件查看聚合记录。",
+          "expect": "The filter bar accepts"
+        },
+        {
+          "op": "read",
+          "ref": "The filter bar accepts user, model, provider",
+          "label": "确认按密钥筛选",
+          "why": "核对分析维度和限额维度一致。",
+          "result": "筛选条件中包括 API key，部分选项与所用页签有关。"
+        }
+      ]
+    }
+  },
+  "G31": {
+    "openrouter": {
+      "ready": "Docs",
+      "first": "以普通自助付费方案、美元卡单笔购买、无已有余额为例，从官网查 100 美元模型用量的资金需求。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/pricing",
+          "label": "进入 Pricing",
+          "why": "报价应明确方案和收费环节。",
+          "result": "定价页有不同方案的功能与平台费率。",
+          "expect": "Platform fees"
+        },
+        {
+          "op": "read",
+          "ref": "5.5%",
+          "label": "核对 Standard 费率",
+          "why": "自助团队用量有限，不采用企业折扣。",
+          "result": "对应方案的表格展示 5.5% 平台费。"
+        },
+        {
+          "op": "press",
+          "ref": "Do you mark up provider pricing?",
+          "label": "展开上游价格是否加价的问题",
+          "why": "要区分扣款时收费还是逐请求加价。",
+          "result": "问答说明按上游标价计推理费，平台费购买额度时收取。",
+          "expect": "never on individual requests"
+        },
+        {
+          "op": "read",
+          "ref": "never on individual requests",
+          "label": "按同一口径验算",
+          "why": "在一次购买刚好覆盖模型用量、不含税费的假设下估算。",
+          "result": "采用 Standard 费率，100 + 100 × 5.5% = 105.50 美元。未核验实际收银页。"
+        }
+      ]
+    },
+    "infron": {
+      "ready": "Docs",
+      "first": "以美元卡单笔购买 100 美元等值普通用量为例，从官网核对资金需求。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/overview/pricing-and-fee-structure",
+          "label": "进入 Pricing",
+          "why": "先找普通按量方案和平台费。",
+          "result": "定价说明区分模型费与不同支付渠道的费用。",
+          "expect": "Platform Fees",
+          "where": "Pricing"
+        },
+        {
+          "op": "read",
+          "ref": "Card: 5% + $0.35 per transaction",
+          "label": "查看单次付款费用",
+          "why": "既要考虑百分比，也要算固定费。",
+          "result": "每笔卡付款有 5% 和 0.35 美元两项。银行转账另有口径。"
+        },
+        {
+          "op": "read",
+          "ref": "For bank transfers, the fee is deducted",
+          "label": "读清扣减方向",
+          "why": "判断是从额度扣除还是另收。",
+          "result": "银行转账从到账金额中扣，其他方式加到充值额上。"
+        },
+        {
+          "op": "read",
+          "ref": "0% markup",
+          "label": "确认基础用量不再叠加平台费",
+          "why": "要把模型费与支付费分开。",
+          "result": "模型费按上游价格传递，不再重复加价。"
+        },
+        {
+          "op": "read",
+          "ref": "Net Funds (will be topped up",
+          "label": "用示例校验算法",
+          "why": "同样按单笔刷卡、零期初余额且不含另行税项。",
+          "result": "示例购买 50 美元额度合计 52.85。换成 100 美元即 100 + 5 + 0.35 = 105.35 美元。"
+        }
+      ]
+    },
+    "requesty": {
+      "ready": "Docs",
+      "first": "按自助预付、美元卡单笔购买的假设，查清模型支出和最终需要准备的金额。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/pricing",
+          "label": "进入 Pricing",
+          "why": "查找按量定价和可能的附加费。",
+          "result": "页面区分免费、按量和企业方案。",
+          "expect": "How does the 5% markup work?"
+        },
+        {
+          "op": "read",
+          "ref": "5% markup",
+          "label": "检查按量方案",
+          "why": "明确基础模型用量和加收比例。",
+          "result": "按量方案标出在模型成本上加 5%。"
+        },
+        {
+          "op": "press",
+          "ref": "How does the 5% markup work?",
+          "label": "展开费用示例",
+          "why": "确定上游单价和用户单价的关系。",
+          "result": "示例把 10 美元的上游成本换成 10.50 美元，未单列充值环节。",
+          "expect": "No hidden fees"
+        },
+        {
+          "op": "link",
+          "ref": "https://docs.requesty.ai/quickstart",
+          "label": "打开 Docs",
+          "why": "需要核对实际买入余额的规则。",
+          "result": "开发文档另有 Billing 说明。",
+          "expect": "Billing",
+          "where": "Docs"
+        },
+        {
+          "op": "link",
+          "ref": "/features/billing",
+          "label": "进入 Billing",
+          "why": "查找美元卡支付与余额的关系。",
+          "result": "文档给出预付余额和支付示例。",
+          "expect": "a $100 top-up costs $105"
+        },
+        {
+          "op": "read",
+          "ref": "a $100 top-up costs $105",
+          "label": "对照付款和到账金额",
+          "why": "确认服务费在哪一步出现。",
+          "result": "示例说明支付 105 美元获得 100 美元余额，服务费加在充值额上。"
+        },
+        {
+          "op": "read",
+          "ref": "Model usage: the price of the model",
+          "label": "核实模型用量如何扣减",
+          "why": "确认两个 5% 是否指同一笔费用。",
+          "result": "说明按模型库单价扣除，没有在这里并列展示上游成本、余额扣减及充值手续费的完整算例。"
+        }
+      ]
+    }
+  },
+  "G34": {
+    "infron": {
+      "ready": "Quick Start Guide",
+      "first": "首次整理月结清单。从文档分别找付款收据和当期用量。",
+      "steps": [
+        {
+          "op": "press",
+          "ref": "Step6: Receipt Reimbursement 📃",
+          "label": "展开收据报销说明",
+          "why": "先确认付款后要保存什么。",
+          "result": "快速上手的第六步指向账单页。",
+          "expect": "to download receipts for your historical orders"
+        },
+        {
+          "op": "read",
+          "ref": "to download receipts for your historical orders",
+          "label": "核对收据来源",
+          "why": "正式票据和消费明细需要分开保存。",
+          "result": "历史订单的收据可以从 Billing Page 下载。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/observability/billing-logs",
+          "label": "打开 Billing Logs",
+          "why": "再查实际消耗的来源。",
+          "result": "日志说明列出每次调用和费用。",
+          "expect": "CSV Export"
+        },
+        {
+          "op": "read",
+          "ref": "actual costs incurred for each API call",
+          "label": "定位消费明细",
+          "why": "把模型费用和付款收据分开。",
+          "result": "调用日志包含每次调用的实际成本。"
+        },
+        {
+          "op": "read",
+          "ref": "Custom Reports: Generate reports for specific time periods",
+          "label": "查找限定时间的办法",
+          "why": "月结需要锁定同一段时间。",
+          "result": "Custom Reports 可按时间段生成报告。"
+        },
+        {
+          "op": "read",
+          "ref": "CSV Export: Download detailed logs",
+          "label": "确认可带走的原始记录",
+          "why": "审计同事需要能独立复核的明细。",
+          "result": "可以导出 CSV。保存时仍需核对起止时间和时区。"
+        }
+      ]
+    },
+    "requesty": {
+      "ready": "Quickstart",
+      "first": "先查每月费用报告的生成方法，再找支付票据。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/features/analytics-exports",
+          "label": "打开 Analytics Exports",
+          "why": "月结要有可下载的明细。",
+          "result": "文档给出报表导出格式及场景示例。",
+          "expect": "Daily cost breakdown"
+        },
+        {
+          "op": "read",
+          "ref": "Choose Export as CSV or Export as PDF",
+          "label": "确认如何保存结果",
+          "why": "确定可复算的格式。",
+          "result": "在表格右上方点击 Export，选 CSV 或 PDF。"
+        },
+        {
+          "op": "read",
+          "ref": "total spend per model over a time period",
+          "label": "核对每个模型的消耗",
+          "why": "审计要知道费用按什么维度汇总。",
+          "result": "示例用 Cost 指标汇总各模型的费用和调用数。"
+        },
+        {
+          "op": "read",
+          "ref": "choose Custom to enter any duration",
+          "label": "核对时间范围选择",
+          "why": "按期取数需要知道范围的含义。",
+          "result": "可以在 Advanced 内按自定义时长导出。例子给的是滚动区间。"
+        },
+        {
+          "op": "link",
+          "ref": "/features/billing",
+          "label": "查看 Billing 票据说明",
+          "why": "消费和付款要分别留档。",
+          "result": "计费文档另列了发票及历史支付记录。",
+          "expect": "Turn on Invoices"
+        },
+        {
+          "op": "read",
+          "ref": "For a past card payment that has no invoice",
+          "label": "查找补取历史发票的方法",
+          "why": "同事可能漏掉月初的票据。",
+          "result": "没有开过票的历史卡付款可在付款记录中用 View 或 Download 获取发票。"
+        }
+      ]
+    },
+    "openrouter": {
+      "ready": "Using the OpenRouter API",
+      "first": "从文档找到可导出的当期消费，再查采购凭证。",
+      "steps": [
+        {
+          "op": "link",
+          "ref": "/docs/guides/features/activity",
+          "label": "打开 Activity",
+          "why": "用量和付款分两条线查。",
+          "result": "Activity 提供聚合分析。",
+          "expect": "Explore results can be downloaded"
+        },
+        {
+          "op": "read",
+          "ref": "Activity rolls them up into spend",
+          "label": "核对消费来源",
+          "why": "知道每一列费用对应的统计对象。",
+          "result": "可以按模型、提供方、密钥等维度检查费用、请求和用量。"
+        },
+        {
+          "op": "read",
+          "ref": "Exports respect the current filters and date range",
+          "label": "确认账期如何进入报表",
+          "why": "希望同事能按相同的周期复核。",
+          "result": "Explore 可导出 CSV 或 PDF，保留所选日期范围和筛选。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/cookbook/administration/activity-export",
+          "label": "跟进 Activity Export",
+          "why": "核对月结所需的报表选项。",
+          "result": "导出指南还列出了各时间范围。侧边栏有一篇发票税号指南。",
+          "expect": "Filter by time period",
+          "where": "Activity Export"
+        },
+        {
+          "op": "read",
+          "ref": "Filter by time period",
+          "label": "检查分组的粒度",
+          "why": "确认怎样取得按日分列的数据。",
+          "result": "指南给出 1 Month 等选项和对应的分组粒度。是否恰好覆盖 UTC 自然月仍需核实。"
+        },
+        {
+          "op": "link",
+          "ref": "/docs/cookbook/administration/tax-id",
+          "label": "打开发票税号指南",
+          "why": "通过票据信息的维护说明追溯开票流程。",
+          "result": "文章说明修改发票信息的时机及取得途径。",
+          "expect": "Get invoice",
+          "where": "Adding a Tax ID"
+        },
+        {
+          "op": "read",
+          "ref": "If a purchase on the Credits page shows Get invoice",
+          "label": "定位获取票据的入口",
+          "why": "要让同事知道在哪里取，以及何时能补取。",
+          "result": "对尚未生成发票的购买记录，可在 Credits 中点击 Get invoice。"
+        }
+      ]
+    }
+  }
+}

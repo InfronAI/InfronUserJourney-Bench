@@ -1,0 +1,156 @@
+{
+  "scope": "loopback-only",
+  "when": "2026-12-20T16:44:53+00:00",
+  "code": {
+    "connections.py": "a6288006ea326138dc156f59fd61eda32879a633a9c14764cdbb5337291d7ade",
+    "connection_probe.py": "81a9e9adab80183c14742386c7348f13d4744f32d729a1ec06b1dfd622df6891",
+    "client_probe.py": "ab0b10317b58562789c898e531af298058d4fd2a9ddaf6c7c408f1d052f2f326",
+    "command_probe.py": "57fc0391e53573521b9a2699f32ce5107e8896555a0979b0c03fdd3e2bcfdcb0"
+  },
+  "results": [
+    {
+      "client": "codex",
+      "site": "infron",
+      "version": "codex-cli 0.179.0",
+      "recipe": "872f25fbe5ffb1664809397874d8aee99b581cc572dd6d9e8086f64f2ef7f43f",
+      "endpoint": "/v1/responses",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "codex",
+      "site": "openrouter",
+      "version": "codex-cli 0.179.0",
+      "recipe": "240aa168a48eb2175f4719aea1961fbb1a0783d290a671db53aa42072f38ff1e",
+      "endpoint": "/api/v1/responses",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "codex",
+      "site": "requesty",
+      "version": "codex-cli 0.179.0",
+      "recipe": "c3e73b40a93ffc457874c85cf7ea34fd87f619df283b01a2f186b84877a6b68d",
+      "endpoint": "/v1/responses",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "claude",
+      "site": "infron",
+      "version": "2.1.323 (Claude Code)",
+      "recipe": "9f0f291f4b45c622011693ade6305c55237b0ae46655a0c3474710bc71668684",
+      "endpoint": "/v1/messages",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "claude",
+      "site": "openrouter",
+      "version": "2.1.323 (Claude Code)",
+      "recipe": "23ee3a45f7184c1ce3a2e909ff437b288f3fdfefa754ce8990dae3bcf6714cc8",
+      "endpoint": "/api/v1/messages",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "claude",
+      "site": "requesty",
+      "version": "2.1.323 (Claude Code)",
+      "recipe": "3ce9b3ae73657a8e52e8acbda101b6c242cbc669578686d71103af5092fd087c",
+      "endpoint": "/v1/messages",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "opencode",
+      "site": "infron",
+      "version": "1.19.6",
+      "recipe": "c89a7d2bc06d607ef77a4da54467264142c48968e72578813481dee73e22a27a",
+      "endpoint": "/v1/chat/completions",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "opencode",
+      "site": "openrouter",
+      "version": "1.19.6",
+      "recipe": "7ad3d36968286465ad85f9f5c369e433e095af13b840ea2073f706ba96c0a550",
+      "endpoint": "/api/v1/chat/completions",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "opencode",
+      "site": "requesty",
+      "version": "1.19.6",
+      "recipe": "23427f8b697628bb1ecfe4506a651bec35c9a14102770b426e10904c0723e42e",
+      "endpoint": "/v1/chat/completions",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "python",
+      "site": "infron",
+      "version": "3.74.1",
+      "recipe": "33309983361ad29cc02a90a417707cb1a4f2e1385960abb601eb88f6b6b3202b",
+      "endpoint": "/v1/chat/completions",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "python",
+      "site": "openrouter",
+      "version": "3.74.1",
+      "recipe": "d8d7d7e755d682dbeac6dfc8e40cb328d53aa1ce26ffbc5f750893b206d84fce",
+      "endpoint": "/api/v1/chat/completions",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    },
+    {
+      "client": "python",
+      "site": "requesty",
+      "version": "3.74.1",
+      "recipe": "ec1c8d0b7ab2b7fbaa2a67c160d8926197fdeda9c24a4b91bffff458dc8da38c",
+      "endpoint": "/v1/chat/completions",
+      "model": true,
+      "bearer": true,
+      "requests": 1,
+      "exit": 0,
+      "readback": true
+    }
+  ]
+}

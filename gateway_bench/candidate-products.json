@@ -1,0 +1,71 @@
+{
+  "products": [
+    {
+      "id": "portkey",
+      "name": "Portkey AI Gateway",
+      "segment": "managed",
+      "home": "https://portkey.ai",
+      "docs": "https://portkey.ai/docs",
+      "evidence": [
+        "https://portkey.ai/portkey-ai-info-page",
+        "https://portkey.ai/features/ai-agent-new"
+      ]
+    },
+    {
+      "id": "helicone",
+      "name": "Helicone AI Gateway",
+      "segment": "managed_and_self_hosted",
+      "home": "https://www.helicone.ai",
+      "docs": "https://docs.helicone.ai",
+      "evidence": [
+        "https://www.helicone.ai/",
+        "https://www.helicone.ai/changelog/20250619-ai-gateway-launch"
+      ]
+    },
+    {
+      "id": "cloudflare-ai-gateway",
+      "name": "Cloudflare AI Gateway",
+      "segment": "managed",
+      "home": "https://developers.cloudflare.com/ai-gateway/",
+      "docs": "https://developers.cloudflare.com/ai-gateway/",
+      "evidence": [
+        "https://developers.cloudflare.com/ai-gateway/",
+        "https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/",
+        "https://developers.cloudflare.com/changelog/product/ai-gateway/"
+      ]
+    },
+    {
+      "id": "mlflow-ai-gateway",
+      "name": "MLflow AI Gateway",
+      "segment": "open_source_and_enterprise",
+      "home": "https://mlflow.org/genai/ai-gateway/",
+      "docs": "https://mlflow.org/docs/latest/genai/governance/ai-gateway",
+      "evidence": [
+        "https://mlflow.org/genai/ai-gateway/",
+        "https://mlflow.org/docs/latest/genai/governance/ai-gateway"
+      ]
+    },
+    {
+      "id": "truefoundry",
+      "name": "TrueFoundry AI Gateway",
+      "segment": "managed_and_enterprise",
+      "home": "https://www.truefoundry.com/ai-gateway",
+      "docs": "https://docs.truefoundry.com",
+      "evidence": [
+        "https://www.truefoundry.com/ai-gateway"
+      ]
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM Gateway",
+      "segment": "self_hosted_reference",
+      "home": "https://docs.litellm.ai/docs/simple_proxy",
+      "docs": "https://docs.litellm.ai/docs/simple_proxy",
+      "evidence": [
+        "https://docs.litellm.ai/",
+        "https://docs.litellm.ai/docs/simple_proxy",
+        "https://docs.litellm.ai/docs/compare/litellm-vs-openrouter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "infron": {
+    "name": "Infron",
+    "home": "https://infron.ai/",
+    "docs": "https://infron.ai/docs",
+    "catalog": "https://infron.ai/models",
+    "origins": [
+      "https://infron.ai"
+    ]
+  },
+  "openrouter": {
+    "name": "OpenRouter",
+    "home": "https://openrouter.ai/",
+    "docs": "https://openrouter.ai/docs/quickstart",
+    "catalog": "https://openrouter.ai/models",
+    "origins": [
+      "https://openrouter.ai"
+    ]
+  },
+  "requesty": {
+    "name": "Requesty",
+    "home": "https://www.requesty.ai/",
+    "docs": "https://docs.requesty.ai/quickstart",
+    "catalog": "https://www.requesty.ai/models",
+    "origins": [
+      "https://www.requesty.ai",
+      "https://docs.requesty.ai"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infron-user-journey-bench"
+version = "1.0.0"
+description = "Deterministic product user-journey and FinOps reliability benchmark for LLM agents."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+catalog = ["xlsxwriter>=3.1", "openpyxl>=3.1"]
+lab = [
+    "openai-agents==0.28.0", "openai==3.74.1", "anthropic==2.23.0",
+    "langchain-openai==1.8.11", "langchain-anthropic==1.9.1", "langgraph==1.3.5",
+    "mcp==2.4.0", "jsonschema==4.26.0", "reportlab==5.1.3",
+    "pypdf==7.4.2", "pillow==13.0.0",
+]
+local = [
+    "torch>=2.2",
+    "transformers>=4.45",
+]
+
+[project.scripts]
+journey = "journey.__main__:cli_main"
+infron-live = "live_scenarios.__main__:main"
+infron-bench = "ux_bench.__main__:main"
+gateway-bench = "gateway_bench.__main__:main"
+
+[tool.setuptools]
+packages = ["journey", "live_scenarios", "ux_bench", "gateway_bench"]
+
+[tool.setuptools.package-data]
+gateway_bench = ["*.html", "*.css", "*.json", "*.md", "*.js", "*.mjs", "icons/*", "editor_probe/*"]
+journey = ["*.json", "*.html", "*.css", "*.js", "*.mjs"]
+live_scenarios = ["*.json", "*.css", "*.js", "*.mjs", "icons/*.svg", "icons/*.ico", "icons/*.png", "icons/*.json"]
+ux_bench = ["*.md", "openrouter/*.mjs", "*.json", "*.html", "*.css", "*.js", "*.mjs"]

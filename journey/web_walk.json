@@ -1,0 +1,16 @@
+{
+  "id": "WEB-20261216",
+  "date": "2026-12-16",
+  "actor": "Codex · ego-browser",
+  "status": "UNSCORED",
+  "goal": "在公开模型市场查找 GLM 5.2 普通版，核实 Flex 明细并查阅两种 SDK 的地址。",
+  "events": [
+    {"area":"模型市场","action":"直接打开 /models","view":"本次会话转到登录页。首页链接也返回登录页。"},
+    {"area":"模型详情","action":"打开公开的 GLM 5.2 普通版详情链接","view":"页面显示模型 ID 和 Explore 入口。"},
+    {"area":"模型市场","action":"通过 Explore 返回市场，搜索 glm-5.2","view":"联想列表先出现 Fast，普通版排在第二位。"},
+    {"area":"模型详情","action":"选择 z-ai/glm-5.2","view":"上下文 1M，最大输出 128K，默认选中 Standard。"},
+    {"area":"供应商价格","action":"选择 Flex","view":"档位切换成功，先显示每百万 tokens 的输入均价 $0.68 和输出均价 $2.2553。"},
+    {"area":"供应商价格","action":"再次读取已加载的提供方行","view":"Baidu AI Cloud · SG，输入 $0.70，输出 $2.20。Alibaba Cloud Int.(CN) · CN，输入 $0.66，输出 $2.3106。"},
+    {"area":"API 参考","action":"打开 API Reference 并核对 Base URL 表","view":"OpenAI SDK 使用 https://llm.onerouter.pro/v1，Anthropic SDK 使用 https://llm.onerouter.pro。"}
+  ]
+}

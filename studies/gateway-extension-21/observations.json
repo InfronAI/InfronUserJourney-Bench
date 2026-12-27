@@ -1,0 +1,1805 @@
+{
+  "revision": "2.1",
+  "public": {
+    "T08": {
+      "openrouter": {
+        "refs": [
+          0,
+          6,
+          7
+        ],
+        "also": [
+          [],
+          [],
+          [
+            8
+          ]
+        ],
+        "observation": "通过 API Reference 找到限流说明、Retry-After 与缺少响应头时的退避步骤。示例中的 60 秒仅用于解释该字段。",
+        "limit": "本次自由探索走菜单，没有提交关键词。仅凭 429 不能判定是哪一层限流。",
+        "fix": "从限流条目直接链接到网关和上游来源字段，并提示首个安全重试时点。",
+        "take": 1,
+        "decisions": [
+          {
+            "id": "T08-openrouter-a01-t1",
+            "began": "2026-12-20T15:11:36.335+00:00",
+            "ended": "2026-12-20T15:12:00.743+00:00",
+            "input_sha256": "da227d59c0ef32ca96ebb0b152c7a668e66b94a498ed883282d31d3fa5d1bd8a",
+            "output_sha256": "221188aaed5058f45d6c02d2c28a461b462305d61e1cecc57d976b02ab79cee5"
+          },
+          {
+            "id": "T08-openrouter-a02-t1",
+            "began": "2026-12-20T15:12:03.480+00:00",
+            "ended": "2026-12-20T15:12:35.860+00:00",
+            "input_sha256": "235debf06fd932d1582f43bf5edec5bba5d4d7c8a6216a03e59aaf63b079b6b0",
+            "output_sha256": "331badf9047ef88bd59741b2a2e94598d3d6e06339121238cd365ef9322a2246"
+          },
+          {
+            "id": "T08-openrouter-a03-t1",
+            "began": "2026-12-20T15:12:38.349+00:00",
+            "ended": "2026-12-20T15:13:09.477+00:00",
+            "input_sha256": "b1e5623133dabff54ea74fa94b03086b418da70c0d25586b847b9292037711ec",
+            "output_sha256": "7a1de8e6eabed00d460cee4d7d541a388297cb75d5feba8a02383aef5b8e54be"
+          },
+          {
+            "id": "T08-openrouter-a04-t1",
+            "began": "2026-12-20T15:13:12.198+00:00",
+            "ended": "2026-12-20T15:13:36.546+00:00",
+            "input_sha256": "feff76f8fe7dd3cf68ba685ce502df29347afafaedddfa7de1c86d8411229e83",
+            "output_sha256": "65eb1dd9c832fd4a9bd6f2c2065eae15bd546ef61c351bebfd632a1071622536"
+          },
+          {
+            "id": "T08-openrouter-a05-t1",
+            "began": "2026-12-20T15:13:39.260+00:00",
+            "ended": "2026-12-20T15:14:13.458+00:00",
+            "input_sha256": "695bba8d3160b66de246e122b4317fba2a478b8ca90542b197cfb3b3902311fc",
+            "output_sha256": "5eb964b512bb0110b80063b08caf4e9e9bd24ff9003b1778a6d7567fbe65db00"
+          }
+        ],
+        "answer": {
+          "conclusion": "关键词「Too many requests」和 429。共 4 次操作，打开搜索后无输入框，返回后依次进入 API Reference → Errors and Debugging。实际检索 0 次，搜索索引定位能力未验证。核对 Error codes 与 Retry-After header 两节可确认 429 表示限流。优先按 Retry-After 至少等待指定秒数（示例 60 秒），否则等到 X-RateLimit-Reset 指定的 Unix 毫秒时间，两者均无则指数退避。各情形均加入随机抖动。",
+          "gap": "仅凭 429 无法确定平台或上游限流，需核对脱敏响应头及 error.metadata 中的 error_type、provider_code。"
+        },
+        "recordHash": "f097473b10cbd8d520ff1bfbc24f5df1af0da0e25e02bd7f003a10ac2da71025",
+        "stillsHash": "0c83b99fb09348508c87fd5664b2f69e24171f5ba3f30e0a5be15c79a5033cf6",
+        "privacy": {
+          "samples": 172,
+          "cadence": 1000,
+          "verifiedStills": 9,
+          "screeningAlerts": 0
+        },
+        "maxLuma": 0.1596,
+        "firstStarted": "2026-12-20T15:11:28.571+00:00"
+      },
+      "requesty": {
+        "refs": [
+          0,
+          5,
+          7
+        ],
+        "also": [
+          [],
+          [
+            6
+          ],
+          []
+        ],
+        "observation": "从 Error Codes 进入 Provider Errors，能看到上游限流的原文、降低频率和按响应头退避的建议。",
+        "limit": "本次自由探索仅走菜单，未提交搜索词。给定样本缺少 origin，无法据此认定是哪一层拒绝。",
+        "fix": "在 429 原文旁并列 router 和 provider 的判断步骤，再链接到相应的限额和重试策略。",
+        "take": 1,
+        "decisions": [
+          {
+            "id": "T08-requesty-a01-t1",
+            "began": "2026-12-20T15:14:24.822+00:00",
+            "ended": "2026-12-20T15:14:53.220+00:00",
+            "input_sha256": "948f34ec269d9e0deb2169644563c56d5704c8e765616a34253a7c368749989e",
+            "output_sha256": "e2e07bab2044ac753ade5a8570ca6cefe300b75a1ff1707927851523119ffc6b"
+          },
+          {
+            "id": "T08-requesty-a02-t1",
+            "began": "2026-12-20T15:14:55.708+00:00",
+            "ended": "2026-12-20T15:15:20.156+00:00",
+            "input_sha256": "fe039a9ee0c52ee8727ebd6e73c56129d25bda8cf1f191a7c9d8dd7fd1caf7b3",
+            "output_sha256": "2bae8238ca11d3ec3da260b3049830538bfe70aa611b103f977783deeb548163"
+          },
+          {
+            "id": "T08-requesty-a03-t1",
+            "began": "2026-12-20T15:15:22.674+00:00",
+            "ended": "2026-12-20T15:15:49.730+00:00",
+            "input_sha256": "5af07ed94afb57b007ce7212c4e2aae5ba4df9f68e46e02999d2e1acb60e667e",
+            "output_sha256": "37dffa32f7fd8e754b24800b1a4b3e4f638873b1301a3af81638507a67eec2c1"
+          },
+          {
+            "id": "T08-requesty-a04-t1",
+            "began": "2026-12-20T15:15:52.700+00:00",
+            "ended": "2026-12-20T15:16:26.753+00:00",
+            "input_sha256": "9157be3f8bff3706d8287f6a2d2dbda74c1041cf70888e62bf8301894e15d78c",
+            "output_sha256": "a014ba93f0d648c9a8d37266628bf6f3d15f717354c4b0005771d02ec16679ab"
+          }
+        ],
+        "answer": {
+          "conclusion": "关键词「Too many requests」和 429。实际操作 3 次（打开搜索、返回、打开 Error Codes），搜索框不可读，执行检索 0 次。Error Codes 的 Provider Errors 表精确命中，Rate Limiting 表可交叉验证。核对脱敏响应的 HTTP 状态码、error.message 和 error.origin。若来源为 provider，降低请求频率或配置多模型故障转移，按 Retry-After 指定时间及指数退避重试。若为 router，需核查组织或用户并发限制。",
+          "gap": "样本缺少 error.origin，无法确认实际限流来源。已通过文档导航定位修复说明，未验证站内搜索能否直达具体条目或参数。"
+        },
+        "recordHash": "3cda8442c1cef09a6708b22dd3e2b6348198c1639acabad2aa472005c84ede35",
+        "stillsHash": "27fae544b6c4ac53b6c2372a222deb7252985a6f8840ff252af85c133f82118a",
+        "privacy": {
+          "samples": 137,
+          "cadence": 1000,
+          "verifiedStills": 8,
+          "screeningAlerts": 0
+        },
+        "maxLuma": 0.0833,
+        "firstStarted": "2026-12-20T15:14:19.591+00:00"
+      },
+      "infron": {
+        "refs": [
+          0,
+          6,
+          7
+        ],
+        "observation": "从 FAQ 转到 LLM APIs，再打开 Errors code。错误表列出请求频次、令牌用量和并发上限，另有核对日志的建议。",
+        "limit": "本次自由探索没有提交关键词。未找到针对 429 的具体等待时长或修复参数。",
+        "fix": "将 429 行直接连到限流维度说明、重置时间和缺少响应头时的处理步骤。",
+        "take": 1,
+        "decisions": [
+          {
+            "id": "T08-infron-a01-t1",
+            "began": "2026-12-20T15:16:42.297+00:00",
+            "ended": "2026-12-20T15:17:12.880+00:00",
+            "input_sha256": "5cb0e718dcce261e516a09df2f0fcd2279b7116d1a5b221781b8b4ecdd7ccd6a",
+            "output_sha256": "af545c1d7bd075e6b0cef5a69e1b9a2d105ed402239cbc2bfe5201142bd3c37a"
+          },
+          {
+            "id": "T08-infron-a02-t1",
+            "began": "2026-12-20T15:17:15.591+00:00",
+            "ended": "2026-12-20T15:17:44.238+00:00",
+            "input_sha256": "386090af41df8140e50da87d35c9d3ac78ad75bb67b06a1c807b5a5d3fd603dc",
+            "output_sha256": "eeefb7d8e9d537f234d2b8a77dd622635f6066140dd96c9cd3b5de7a85da80c2"
+          },
+          {
+            "id": "T08-infron-a03-t1",
+            "began": "2026-12-20T15:17:46.978+00:00",
+            "ended": "2026-12-20T15:18:13.952+00:00",
+            "input_sha256": "ae520ea2159c5b0418186a21085ef82bee89e592674fbf9530575c9f4a4476c3",
+            "output_sha256": "45f396dd4379a77282aeae2481de83a9bb0e76e3124e49305e53b17a069a97a0"
+          },
+          {
+            "id": "T08-infron-a04-t1",
+            "began": "2026-12-20T15:18:16.463+00:00",
+            "ended": "2026-12-20T15:18:54.512+00:00",
+            "input_sha256": "cf871385a10b81c21fa0d9370f4d74259073b4fa849fb2e77cf5f039efd6d59a",
+            "output_sha256": "67688677f870cc3cc725de5f7a8f7a271fc9b1028b0f73d1ca282a5ea99712f7"
+          }
+        ],
+        "answer": {
+          "conclusion": "从开发文档首页依次打开 FAQ → LLM APIs（Streaming）→ Errors code，共 3 次操作。未见普通搜索框，站内检索 0 次。以「Too many requests」（忽略大小写）和「429」核对 Error Codes 的 429 条目，命中请求数、Token 用量或并发达限的说明，未定位具体修复参数或步骤。页面的重试建议仅针对持续无内容的情况。",
+          "gap": "无法验证搜索索引能否直达参数。仍需该事件的脱敏日志错误消息、限额及对应时段用量，才能判断具体超限项和来源。"
+        },
+        "recordHash": "bfcfe8fc8b5be337f5b920b8a3521020e64e51aaabc88c9090531a6318e4e046",
+        "stillsHash": "6465a9ddcf52694e80f607ec5d0f464a1ddfd2f4ab6c72003b334a7c19d6b560",
+        "privacy": {
+          "samples": 146,
+          "cadence": 1000,
+          "verifiedStills": 8,
+          "screeningAlerts": 0
+        },
+        "maxLuma": 0.9168,
+        "firstStarted": "2026-12-20T15:16:33.204+00:00"
+      }
+    },
+    "M12": {
+      "infron": {
+        "refs": [
+          6,
+          0,
+          22
+        ],
+        "also": [
+          [
+            5
+          ],
+          [],
+          [
+            9,
+            20,
+            21
+          ]
+        ],
+        "observation": "Video Inputs 提醒降帧会影响时间分辨率。从 0 秒开始每秒取一帧时，4 秒和 5 秒均在事件窗外。搜 fps 无结果，按模型名搜到普通输入和输出的每百万令牌价格。",
+        "limit": "每秒一帧是本地假设。文档路径未证实默认帧率、首帧偏移、独立图片序列的能力及音轨计价。Video 分类下另有按秒收费的生成模型，不能用来估算视频理解费用。",
+        "fix": "在视频输入示例中补充短事件时间轴，链接各模型的抽帧、音轨和时间戳规则。把视频生成和视频理解分开筛选。",
+        "retake": "首遍录制最大画面间隔为 2,822 毫秒，超过 2,500 毫秒。原始记录单独保留。此处采用第二次从文档首页出发的独立查阅。",
+        "take": 2,
+        "decisions": [
+          {
+            "id": "M12-infron-a01-t2",
+            "began": "2026-12-21T03:54:54.005+00:00",
+            "ended": "2026-12-21T03:55:18.644+00:00",
+            "input_sha256": "4940053c9b3958e5a02d85ed17c2eaac8242d415399c7379667432a7b82b1622",
+            "output_sha256": "1cc66e84882d390853841697350baef3aa1ec57a7c470e1bf5cea1332b7aa6cb"
+          },
+          {
+            "id": "M12-infron-a02-t2",
+            "began": "2026-12-21T03:55:22.227+00:00",
+            "ended": "2026-12-21T03:55:46.389+00:00",
+            "input_sha256": "5e6b6679c511a699e1de4e0390dce13df32555097025ff7deeae6c76fb005809",
+            "output_sha256": "a4133e9d5c0a8afb7c4c3719eb558fb7b92563115c09638dfe48942e59882a92"
+          },
+          {
+            "id": "M12-infron-a03-t2",
+            "began": "2026-12-21T03:55:49.083+00:00",
+            "ended": "2026-12-21T03:56:15.117+00:00",
+            "input_sha256": "3bd928e06f962bdb55de07f29291ae420b465551034b0a133c59ed22ebd332bd",
+            "output_sha256": "3aee637c981ab9f6b7dec240a447dc4be7f51456b70ebb2346d237f1bcfb4d08"
+          },
+          {
+            "id": "M12-infron-a04-t2",
+            "began": "2026-12-21T03:56:22.978+00:00",
+            "ended": "2026-12-21T03:56:52.999+00:00",
+            "input_sha256": "e558aee3a1b3c34850d9eb2ec37e6d8f9e379641f9c8165b5c821fd38d08bda5",
+            "output_sha256": "fc4d44f291396fb867edd2a5aefeb95b6d385ece15d11f5d60606ca29740c51c"
+          },
+          {
+            "id": "M12-infron-a05-t2",
+            "began": "2026-12-21T03:57:03.120+00:00",
+            "ended": "2026-12-21T03:57:39.488+00:00",
+            "input_sha256": "ca61c3a8e4b7064e24a6aa32cc75d29a4d32bc36c927736e4fea131f49ed4213",
+            "output_sha256": "07c76a5754a3ff14d30186b6966f0ab5e9d997c95b7a160daa7f393f3e9b6f61"
+          },
+          {
+            "id": "M12-infron-a06-t2",
+            "began": "2026-12-21T03:57:47.996+00:00",
+            "ended": "2026-12-21T03:58:18.034+00:00",
+            "input_sha256": "f1c660fa9939693681c032374a8f2f892b8659ec10d0c3cd579a35ff4eadda0b",
+            "output_sha256": "79398e51d0f936f8afbde73113290231e5f4df97548e2f0d6d3acf2354e3f851"
+          },
+          {
+            "id": "M12-infron-a07-t2",
+            "began": "2026-12-21T03:58:31.255+00:00",
+            "ended": "2026-12-21T03:59:00.493+00:00",
+            "input_sha256": "4d654e4c14d3f82932cca0d5fe8150741d5410132a0dfe8623edcec702b881c5",
+            "output_sha256": "e0cd78a013317a2e2fd5a6b9072f75857a24dc895587306bc4aeb8457f8ed2be"
+          },
+          {
+            "id": "M12-infron-a08-t2",
+            "began": "2026-12-21T03:59:11.536+00:00",
+            "ended": "2026-12-21T03:59:40.083+00:00",
+            "input_sha256": "0f827b7bc13c36eb18cbd28fbe9623eba7ea9ca3c9631c3367189709be57e978",
+            "output_sha256": "6ed0d008af89f396f4612907a0cec285ddd757ff924560d1176fb9d4e29262dd"
+          },
+          {
+            "id": "M12-infron-a09-t2",
+            "began": "2026-12-21T03:59:46.805+00:00",
+            "ended": "2026-12-21T04:00:22.375+00:00",
+            "input_sha256": "9e1dbdec1b802365303a094e973d3ebb8d6e98629bb64a4d15f1f60b03220254",
+            "output_sha256": "5ba9c2260adbd5e684ae63751b2fa4e4f116ba04ebb54fbd36eb980d04db91fa"
+          }
+        ],
+        "answer": {
+          "conclusion": "短事件可能漏采。本地核对12秒时间轴，事件区间为[4.2,4.4)秒。假设从0秒每秒取1帧，4秒和5秒均错过。若每0.1秒取1帧，4.2、4.3秒可取到事件画面。《Video Inputs》提示降帧影响时间分辨率，未给出实际采样策略。共8次操作，含2次检索，首次未命中，模型页检索google/gemini-helium可见每百万输入token为1.50美元。定价页及模型页均未确认视频、抽帧、音轨的分项计量，无法核算费用。未发送推理请求或提交付费任务。",
+          "gap": "缺少实际采样频率、起始偏移、时间戳精度，以及视频、抽帧和音轨各自的计量单位、换算规则与收费标准。"
+        },
+        "recordHash": "10d75700e2905ccf2ab7971498936f69127a677f97d24b0601078edae5d74530",
+        "stillsHash": "80177f0f5ba4aa135a01d718a12ed4f9760fbaf7a97492b8bbfa4f6f615364ed",
+        "privacy": {
+          "samples": 350,
+          "cadence": 1000,
+          "verifiedStills": 27,
+          "screeningAlerts": 0
+        },
+        "maxLuma": 0.5524,
+        "firstStarted": "2026-12-21T03:03:03.316+00:00"
+      },
+      "openrouter": {
+        "refs": [
+          4,
+          19,
+          11
+        ],
+        "also": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            20,
+            21
+          ],
+          [
+            16,
+            17
+          ]
+        ],
+        "observation": "Gemini 的 static 固定取帧，agentic 按需读取帧、转录和音频。自行抽帧则要逐张构造 input_image。本地每秒一帧会错过 0.2 秒事件。页面把令牌核算引向上游，交接记录列出缺少的参数。",
+        "limit": "未指定 processing 时沿用上游默认值。默认采样率、取帧偏移和内嵌音轨的折算尚未核实。该项按列清缺失参数判定，没有测得实际帧率或费用。",
+        "fix": "在视频模式旁直接标明适用模型、默认频率和音轨折算示例。将抽帧图片的计量规则与原生视频对照展示。",
+        "retake": "首遍录制最大画面间隔为 3,450 毫秒，超过 2,500 毫秒。原始记录单独保留。采用第二次从文档首页开始的独立查阅。",
+        "take": 2,
+        "decisions": [
+          {
+            "id": "M12-openrouter-a01-t2",
+            "began": "2026-12-21T04:00:29.587+00:00",
+            "ended": "2026-12-21T04:00:55.171+00:00",
+            "input_sha256": "dac136da9ea066247f8084fb397883ccbd1a449817961ab6e0c0fdb48c5707b3",
+            "output_sha256": "c715b7a9ede527d2f6ebbc4750eb1dd505ed14d34430771248af10f529105406"
+          },
+          {
+            "id": "M12-openrouter-a02-t2",
+            "began": "2026-12-21T04:00:58.090+00:00",
+            "ended": "2026-12-21T04:01:26.191+00:00",
+            "input_sha256": "29064f830913f86e8d27ca293e0b5670506a0199ff84121cf4fb49b03280d9a4",
+            "output_sha256": "4523253db8d0e98d77201509b54ffa30e418c3a2d56e6d9e0a11f89faaa26e9b"
+          },
+          {
+            "id": "M12-openrouter-a03-t2",
+            "began": "2026-12-21T04:01:29.133+00:00",
+            "ended": "2026-12-21T04:01:58.145+00:00",
+            "input_sha256": "404b8326a3f015f6544b7ecdb47b1c3f2bfd5174b07db36fb1b72ff11edc0462",
+            "output_sha256": "19d3641484b24515f33e6ab0a821f29febaa2343a7b2aa3c940ee6f27b1f20a6"
+          },
+          {
+            "id": "M12-openrouter-a04-t2",
+            "began": "2026-12-21T04:02:05.783+00:00",
+            "ended": "2026-12-21T04:02:32.128+00:00",
+            "input_sha256": "3f16edb344bee784851b63244f167bf267ce16e0024cede83d6142a4bba91a98",
+            "output_sha256": "8493197d780a8c87c76c786d42f475f41fb4309890e2a1f457e1257c2c3f7e4f"
+          },
+          {
+            "id": "M12-openrouter-a05-t2",
+            "began": "2026-12-21T04:02:34.596+00:00",
+            "ended": "2026-12-21T04:03:07.168+00:00",
+            "input_sha256": "26162aa62be34a5a714af02d7ab8d09b4657317e1c799d87bf45596640d2878f",
+            "output_sha256": "fe2943aeb4942266a92d0fd5f2622d848d4ef5d2d0f3916fab54fdd9ea19dfab"
+          },
+          {
+            "id": "M12-openrouter-a06-t2",
+            "began": "2026-12-21T04:03:15.239+00:00",
+            "ended": "2026-12-21T04:03:41.469+00:00",
+            "input_sha256": "a9d1391e826a3e081793f96478b840bbfee816ba8fab9a9b648fb20098ba7f6b",
+            "output_sha256": "00d39ecb8fa8546f1cc8e0a7a6135919cf7af203fbb4e91f2946a76b9734d8bb"
+          },
+          {
+            "id": "M12-openrouter-a07-t2",
+            "began": "2026-12-21T04:03:43.940+00:00",
+            "ended": "2026-12-21T04:04:12.839+00:00",
+            "input_sha256": "e9ea4610abba0c7b41da0119cc8911e59e8dfa81854d8550957f8955fd95cc5f",
+            "output_sha256": "37bbf19dcbe8b266780b9c2af462bba3b179d4266c62df8da5f502f0a35ffd0b"
+          },
+          {
+            "id": "M12-openrouter-a08-t2",
+            "began": "2026-12-21T04:04:20.921+00:00",
+            "ended": "2026-12-21T04:04:48.680+00:00",
+            "input_sha256": "9fe7317d22bf9737c80cc258f56be9063db91c688a43c0cec9a6b12effc21e1d",
+            "output_sha256": "ebf20a613f98e899cb1ec9cf565d29ba0666db6a0e614a3ae19877fe837d9840"
+          },
+          {
+            "id": "M12-openrouter-a09-t2",
+            "began": "2026-12-21T04:04:51.381+00:00",
+            "ended": "2026-12-21T04:05:32.354+00:00",
+            "input_sha256": "a7719493b74172415853fee81fd61bcd08b4cb31844a9583ce3c9415e4773711",
+            "output_sha256": "87220701bd22f0e2687077c32c10e6552d0c842bdfe7435a3c039ff48f8564b7"
+          }
+        ],
+        "answer": {
+          "conclusion": "Video Inputs 说明 Gemini 的 static 按固定帧率单次采样，agentic 按需取帧，均有漏检风险。仅用本地12秒时间轴复核，假设从0秒起每秒1帧，共12帧，4秒和5秒均错过[4.2,4.4)秒。每秒5帧则采到4.2秒。多模态概览FAQ显示，视频按时长和分辨率、独立音频按时长折算输入token。自行抽帧作为图片输入（Image Inputs），通常按张或输入token计费。内嵌音轨是否另计未明。共8次操作，0次站内检索，未发推理请求。",
+          "gap": "未查到默认采样率、起始偏移、时间戳精度、视频内部抽帧和内嵌音轨的具体计量公式，无法核算12秒视频费用，未提交付费任务。"
+        },
+        "recordHash": "52744c82ce538436286b9e0cf05b3f367bebdd21777783c471de6fe759732534",
+        "stillsHash": "03e8ca085ab08d2cddc0d74ada1364a870da79e3a4d54e8fdbf4bda20ed7695f",
+        "privacy": {
+          "samples": 328,
+          "cadence": 1000,
+          "verifiedStills": 22,
+          "screeningAlerts": 0
+        },
+        "maxLuma": 0.8103,
+        "firstStarted": "2026-12-21T03:11:38.637+00:00"
+      },
+      "requesty": {
+        "refs": [
+          3,
+          0,
+          5
+        ],
+        "also": [
+          [
+            8
+          ],
+          [],
+          [
+            4,
+            10,
+            13,
+            26,
+            28
+          ]
+        ],
+        "observation": "start_offset 和 end_offset 可限定分析片段。本地从 0 秒开始每秒取一帧，4.2 至 4.4 秒的事件会落在两次采样之间。视频输入按令牌和模型的 input_video 价格计费。",
+        "limit": "片段起止时间无法证明实际取帧频率。页面给出单图输入方式，未核实图片序列的时间信息或抽帧计量。视频生成模型的音频能力也不能说明输入音轨单价。",
+        "fix": "在片段参数下给出取帧点、单图序列与原生视频的计量示例，分别标明何时计入音轨。",
+        "retake": "首遍录制最大画面间隔为 2,863 毫秒，超过 2,500 毫秒。原始记录单独保留。采用第二次从文档首页开始的独立查阅。",
+        "take": 2,
+        "decisions": [
+          {
+            "id": "M12-requesty-a01-t2",
+            "began": "2026-12-21T04:05:43.813+00:00",
+            "ended": "2026-12-21T04:06:07.539+00:00",
+            "input_sha256": "7bc4145eded328573c6ddd049c3015e2cd364c879183a283c79815fb8aaf1f1d",
+            "output_sha256": "0ef6abf00cbcb9216eb378cab57e0f0ecb7586910691247672fa9cd0bbe97a5e"
+          },
+          {
+            "id": "M12-requesty-a02-t2",
+            "began": "2026-12-21T04:06:10.456+00:00",
+            "ended": "2026-12-21T04:06:40.222+00:00",
+            "input_sha256": "5b8be7f590a09c1f1ef6390b92049dc40e950c42991d0fee4c765e05630079bd",
+            "output_sha256": "26f9ec7f40d8aea51b79d1fe57aaef2221df53c339d219f8e8dea975f0a86fd0"
+          },
+          {
+            "id": "M12-requesty-a03-t2",
+            "began": "2026-12-21T04:06:47.616+00:00",
+            "ended": "2026-12-21T04:07:11.214+00:00",
+            "input_sha256": "587bacf542027536d9420fb19710767def4c82e2dc4edec198691e816fa0584f",
+            "output_sha256": "c9d8def169f6b851fd615e36c1226bf50d4ca1ee6b71a015958b10ba12740de2"
+          },
+          {
+            "id": "M12-requesty-a04-t2",
+            "began": "2026-12-21T04:07:13.682+00:00",
+            "ended": "2026-12-21T04:07:40.241+00:00",
+            "input_sha256": "7066c169d1e84554ad1ee8cb044b1945a333a46f47a94aab28f026e9e71274e9",
+            "output_sha256": "5b8d035c134868dd44a8cfe2be14fa6b1b7d4ab2c8d590a9cf0070666dca6396"
+          },
+          {
+            "id": "M12-requesty-a05-t2",
+            "began": "2026-12-21T04:07:48.321+00:00",
+            "ended": "2026-12-21T04:08:14.973+00:00",
+            "input_sha256": "405c71004ae422ea62e1a34b3393d5c88057b3b21e4ce5a0fad73d3988c86ff1",
+            "output_sha256": "7a47cdf55abbfb38e927f2cb781e4af4d806ff67f17a12281e9f25a3cc86b9aa"
+          },
+          {
+            "id": "M12-requesty-a06-t2",
+            "began": "2026-12-21T04:08:21.109+00:00",
+            "ended": "2026-12-21T04:08:52.921+00:00",
+            "input_sha256": "54930addf70a8472b0dede61c179f2df1b6c9a1d02cfec0ce6dd27c0ff2a17f8",
+            "output_sha256": "df61204ad7982b5680be41b50a7d5b66e6e2516f7663ff6621cba3462355d717"
+          },
+          {
+            "id": "M12-requesty-a07-t2",
+            "began": "2026-12-21T04:08:59.050+00:00",
+            "ended": "2026-12-21T04:09:32.294+00:00",
+            "input_sha256": "16adab79870da46aaaf0320e539d29de5bd0e5cd2244a1c3c8bb8ac2a1e15f23",
+            "output_sha256": "21e9863e0e955afa2d9ebb6a51de77c6bef995a040640d80dc8751cbcfe1dbcd"
+          },
+          {
+            "id": "M12-requesty-a08-t2",
+            "began": "2026-12-21T04:09:40.277+00:00",
+            "ended": "2026-12-21T04:10:06.971+00:00",
+            "input_sha256": "eed5bf07c12cc7b6390247f1798a3635e92d79f14eeff29ac80a928fd581cdf3",
+            "output_sha256": "5cefc8b4a82a6655addf655bb86c788620671041c34505cd518e03d589f08175"
+          },
+          {
+            "id": "M12-requesty-a09-t2",
+            "began": "2026-12-21T04:10:15.402+00:00",
+            "ended": "2026-12-21T04:10:48.154+00:00",
+            "input_sha256": "48598869ffd7452fb97d65330a77b062f4afdfb746d0260ed36371c226020fc1",
+            "output_sha256": "c718974cfc3d5bbd8e6ba460d31288cddd463333d9e35cb3c4dfc1d47d97ddab"
+          }
+        ],
+        "answer": {
+          "conclusion": "查阅关键词为视频输入、抽帧、音轨，实际操作8次，站内检索0次。Video Input 可用 start_offset、end_offset 限定时段，视频费＝视频输入token数×input_video单价。本地验证12秒时间轴，事件在4.2至4.4秒，假设从0秒每秒采1帧，4秒和5秒均漏掉；每秒10帧则4.3秒命中。Image Understanding 未明确抽帧计量，List Video Models 的音频字段仅指生成能力。未提交付费请求。",
+          "gap": "未确认实际采样频率、采样起点、逐帧时间戳、抽帧图片及输入音轨计量规则，无法核算完整费用。"
+        },
+        "recordHash": "ce3078d4a323bf25aea0beb38e2cba90d5493cdf3446fff8481644398af0e439",
+        "stillsHash": "1235ca4df745843464d00f6245783ce8783740bfdea37a40111715ccd8b936be",
+        "privacy": {
+          "samples": 339,
+          "cadence": 1000,
+          "verifiedStills": 29,
+          "screeningAlerts": 0
+        },
+        "maxLuma": 0.4626,
+        "firstStarted": "2026-12-21T03:20:01.428+00:00"
+      }
+    },
+    "M16": {
+      "requesty": {
+        "refs": [
+          0,
+          23,
+          0
+        ],
+        "also": [
+          [],
+          [
+            5,
+            9,
+            10,
+            14,
+            15,
+            19,
+            22
+          ],
+          []
+        ],
+        "observation": "接口示例列出 1024×1024 和 1536×1024，默认一张。目录把文本输入、图片输入和图片输出分列，Azure 两个型号的图片输出单价分别为每百万令牌 40 和 32 美元。预付充值的 5% 计入预算一次。",
+        "limit": "尺寸示例不能证明每个候选模型都支持这组尺寸。本次未核实各质量档的令牌量、失败重试是否收费及链接何时过期。没有实际生成。",
+        "fix": "从目录直达所选模型允许的尺寸、张数与交付方式，在计价区展示每档示例用量和重复提交规则。",
+        "retake": "首遍录制最大画面间隔为 3,095 毫秒，超过 2,500 毫秒。原始记录单独保留。采用第二次从公开目录开始的独立查阅。",
+        "take": 2,
+        "decisions": [
+          {
+            "id": "M16-requesty-a01-t2",
+            "began": "2026-12-21T04:11:07.654+00:00",
+            "ended": "2026-12-21T04:11:32.361+00:00",
+            "input_sha256": "9515f368c3cfe3de8c171b5cf09cc9c3daef8e2b1e7a3a357de4cba9b8970533",
+            "output_sha256": "a13b0333d5f1d33aef982587cc9a9af1797fd66e1a5397318c48382a811fa4db"
+          },
+          {
+            "id": "M16-requesty-a02-t2",
+            "began": "2026-12-21T04:11:40.531+00:00",
+            "ended": "2026-12-21T04:12:07.802+00:00",
+            "input_sha256": "b60725dc3372dc0b4752e5ee1cc98d7efc2f67504bc91a047f0a6953d1503c5f",
+            "output_sha256": "53ea66c6700932d2af8c674def3530432c7c32eefb7bb5ac5f23bee7b5de751d"
+          },
+          {
+            "id": "M16-requesty-a03-t2",
+            "began": "2026-12-21T04:12:16.000+00:00",
+            "ended": "2026-12-21T04:12:42.208+00:00",
+            "input_sha256": "b2569001b9bc350e58e6815646969f6b3eeb8466a710eddf13d85b238b1e0df3",
+            "output_sha256": "e37d775d98adbbd3ffd2cb7484d3d522d6cab4bd6f1865c2d53a2d04cfd6f00b"
+          },
+          {
+            "id": "M16-requesty-a04-t2",
+            "began": "2026-12-21T04:12:45.168+00:00",
+            "ended": "2026-12-21T04:13:28.887+00:00",
+            "input_sha256": "2ae9f183dc3df8e16293d9431ee4f6b893990dc385e29a15e2ca20c2809d1a85",
+            "output_sha256": "9fcfa633e56bdae3fb2ef19cc0a070c25e60789de7767514bc351f5142a798a6"
+          },
+          {
+            "id": "M16-requesty-a05-t2",
+            "began": "2026-12-21T04:13:36.816+00:00",
+            "ended": "2026-12-21T04:14:08.874+00:00",
+            "input_sha256": "0577090eccbe2cd2d7ad39ef75578cea2f668a9ad993fa2d82f57eec6574c843",
+            "output_sha256": "5d33098dc030637a6fa01ea11ab56b67f3a46c0144ac597a586dd33d2edc0ef4"
+          },
+          {
+            "id": "M16-requesty-a06-t2",
+            "began": "2026-12-21T04:14:16.144+00:00",
+            "ended": "2026-12-21T04:14:45.554+00:00",
+            "input_sha256": "e0debc72256808d2140ada73431e6e450209b7f6f058a73faa82c50c305f0db7",
+            "output_sha256": "c20a16e1453f8cf1df01fd8bf2a39685c1cbb6bfa3f8f31573b9a4f8049d851f"
+          },
+          {
+            "id": "M16-requesty-a07-t2",
+            "began": "2026-12-21T04:14:54.189+00:00",
+            "ended": "2026-12-21T04:15:22.836+00:00",
+            "input_sha256": "7ff24843927c18dde6fd7b2be4bdcd91b59361e0ad3843ee56ac95f51b6cce15",
+            "output_sha256": "341a749df0c99d68c8784998a8887d05f397d743451c2ed7f930b3820151b0e5"
+          },
+          {
+            "id": "M16-requesty-a08-t2",
+            "began": "2026-12-21T04:15:25.808+00:00",
+            "ended": "2026-12-21T04:16:09.859+00:00",
+            "input_sha256": "2e2b1c30c9b143f9e2ab34c6b1cab6ceaaf20ddfd318173f1ea76dc1c3718f62",
+            "output_sha256": "29d0c2f0244b773aa9c0e58f0d0f4a74195242a6dfef2b16756d48e1b229c9ff"
+          }
+        ],
+        "answer": {
+          "conclusion": "7次操作，0次搜索，未生成。Image Generation 列出 Azure GPT Image 1/1.5，size 可直接指定1024x1024、1536x1024，分两次各n=1（默认），共2张，从data取图。Models→Image 中两款文本输入/图像输入/图像输出每百万令牌分别为5/10/40、5/8/32美元。含费预算=1.05×Σ(令牌数×对应单价)/百万。增图和计费重试均累计，若重做一张计费则预算3张用量。按张计价则按各尺寸单价×计费张数求和。Quickstart 指明可逐次核对usage.cost。",
+          "gap": "尺寸仍依模型能力而定。未见两种尺寸的实际令牌用量及图片失败重试免单规则，无法确定两张总价。"
+        },
+        "recordHash": "447cece32bcc8c91f969e25aa76f9b9c7bc1da11f2494a5389b58aff619e48ea",
+        "stillsHash": "2576040fccca9be6ef6badffa4eda6d75e463aee6e6bbdd6188813af115d80dc",
+        "privacy": {
+          "samples": 330,
+          "cadence": 1000,
+          "verifiedStills": 24,
+          "screeningAlerts": 0
+        },
+        "maxLuma": 0.4053,
+        "firstStarted": "2026-12-21T03:28:16.079+00:00"
+      },
+      "infron": {
+        "refs": [
+          8,
+          9,
+          0
+        ],
+        "also": [
+          [
+            7
+          ],
+          [
+            4,
+            5,
+            7
+          ],
+          []
+        ],
+        "observation": "MAI Image 2.6 每次一张，边长至少 768 且为 16 的倍数。方图和横图合计约 2,560 个输出令牌，按每百万 38 美元估算，图片输出约 0.09728 美元。文字输入另计，失败任务退还预留额度。",
+        "limit": "第 2 步原拟打开 Media APIs，控件位移后实际到达模型详情。按实际着陆页核对。示例数量无法代表实际用量，未见在结果过期前取回的步骤。未提交生成任务。",
+        "fix": "目录加载时固定导航位置，示例旁并列像素上限、张数和单价，提供按尺寸换算及结果保存期限。",
+        "retake": "首遍录制最大画面间隔为 3,437 毫秒，超过 2,500 毫秒。原始记录单独保留。第二次独立查阅进入了不同模型页，仅根据本段画面判读。",
+        "take": 2,
+        "decisions": [
+          {
+            "id": "M16-infron-a01-t2",
+            "began": "2026-12-21T04:16:22.924+00:00",
+            "ended": "2026-12-21T04:16:49.860+00:00",
+            "input_sha256": "1a32a341a25935fb4a45e436e802df4b83d05b855a66b3ac71e5ed61ef6b1210",
+            "output_sha256": "10debccfa4f456788f4d7a28e2f20ecc6e169d39031eab4816c1aeefc256d459"
+          },
+          {
+            "id": "M16-infron-a02-t2",
+            "began": "2026-12-21T04:16:52.124+00:00",
+            "ended": "2026-12-21T04:17:16.845+00:00",
+            "input_sha256": "ba7c9d454f346c76a3c2151bdf38e9e4d119e9f19ead79c597ce3aefb74c4b0e",
+            "output_sha256": "4b597b00e0d7fb329b1cfd1b019e886f16792ecbb4a10072ea573854803915d1"
+          },
+          {
+            "id": "M16-infron-a03-t2",
+            "began": "2026-12-21T04:17:20.745+00:00",
+            "ended": "2026-12-21T04:17:49.452+00:00",
+            "input_sha256": "c96e2a9860fced3c9a3d54a9f3f55b39f8ad9b4584fcaf9393c7212fca59cf99",
+            "output_sha256": "8ae075c0c12ef88ea2cba3d0fd58e70458376291aea6f39fbb10c5ca994602b1"
+          },
+          {
+            "id": "M16-infron-a04-t2",
+            "began": "2026-12-21T04:18:01.226+00:00",
+            "ended": "2026-12-21T04:18:42.523+00:00",
+            "input_sha256": "852e0edc8dfc5b0da316e1ca270ea712370db891721c6ab44b1b7605bdd1d9d3",
+            "output_sha256": "9ada17c96b4d8ade91bbdc6832d361cfb5e97bb77ea109cf6dd06777aa2b8c65"
+          }
+        ],
+        "answer": {
+          "conclusion": "MAI Image 2.6 文生图 API Reference 的 Schema、Detailed Pricing 确认，size 可直接填1024x1024和1536x1024，n仅限1，需分两次。每百万令牌文本输入$5、图像输出$38。两张约1024+1536=2560个输出令牌，输出费$0.09728。若每次输入均为示例的21令牌，折前合计$0.09749。失败退预留额度，成功重生成按新增用量收费。可核对usage和cost.total_cost。有效打开2次，另1次未点中，0次搜索。",
+          "gap": "实际文本令牌数及重生成次数未知，最终费用取决于实际用量。仅核对公开文档，未生成图片。"
+        },
+        "recordHash": "29dae6baa567d919ae47f569ca9c1d266da04d78ff858ff890a0fd73c9fe0f35",
+        "stillsHash": "c3d11852faef75ae20b286d5b1579b31bf35012030b3713d6f65f4f7ae47c5a7",
+        "privacy": {
+          "samples": 155,
+          "cadence": 1000,
+          "verifiedStills": 10,
+          "screeningAlerts": 0
+        },
+        "maxLuma": 0.4517,
+        "firstStarted": "2026-12-21T03:39:46.178+00:00"
+      },
+      "openrouter": {
+        "refs": [
+          24,
+          26,
+          0
+        ],
+        "also": [
+          [
+            7,
+            8,
+            20,
+            21
+          ],
+          [
+            3,
+            9,
+            10,
+            13,
+            14,
+            15,
+            25
+          ],
+          []
+        ],
+        "observation": "Sunburst 允许按 16 的倍数指定像素，长宽比范围覆盖方形和横图。提供方表区分文字输入、图片输入和图片输出。Muse 展示每张 0.01 美元，像素由模型选择。",
+        "limit": "所见步骤能核对张数上限与计量单位。缺少指定质量下两张图片的令牌数和过期前取回的演示。记录有 5 次主动操作，另有 2 次继续阅读。",
+        "fix": "在报价旁展示选定尺寸、质量和张数的估算，并在返回示例注明地址失效时间及完成后重复提交的费用风险。",
+        "take": 1,
+        "decisions": [
+          {
+            "id": "M16-openrouter-a01-t1",
+            "began": "2026-12-21T03:49:09.824+00:00",
+            "ended": "2026-12-21T03:49:48.507+00:00",
+            "input_sha256": "d6f3a03fe2b1d953e577458d2b68a3a702266b36fdb50f085b37397b3529615e",
+            "output_sha256": "2e88dc779d3d2cdd7cb8eca87b1689127d8c54a59340e33b95b65ceab5d14dd5"
+          },
+          {
+            "id": "M16-openrouter-a02-t1",
+            "began": "2026-12-21T03:49:58.287+00:00",
+            "ended": "2026-12-21T03:50:26.842+00:00",
+            "input_sha256": "df9ff6210e1961081229adabc37df2c84ff97f223bac4227f3fca1547dbe2d71",
+            "output_sha256": "22041e6a21869b8deef8d4b6caaf4e6a686a239ae07ab774cd2388e0735b583b"
+          },
+          {
+            "id": "M16-openrouter-a03-t1",
+            "began": "2026-12-21T03:50:31.576+00:00",
+            "ended": "2026-12-21T03:51:00.601+00:00",
+            "input_sha256": "dd55a6a36ec891c0561f66dbb728533c9d7cc8d2c68f5d530a1647dc91feb10d",
+            "output_sha256": "9b3d029c8bd695e2931954460e69ba94eb1d84d2ad22417cf55f591735e46733"
+          },
+          {
+            "id": "M16-openrouter-a04-t1",
+            "began": "2026-12-21T03:51:05.981+00:00",
+            "ended": "2026-12-21T03:51:34.196+00:00",
+            "input_sha256": "5a634d0a69522320328bc47ca2373a2a125a885767723002e0881ec5855f644f",
+            "output_sha256": "36c6bc76bbbe7bead16322f5002e2dd348702a966da5b675cd7126e20a4247e8"
+          },
+          {
+            "id": "M16-openrouter-a05-t1",
+            "began": "2026-12-21T03:51:39.579+00:00",
+            "ended": "2026-12-21T03:52:09.996+00:00",
+            "input_sha256": "d1f5295cae7a93d13afa0557e278c31969e3add17b689e58d7800e1741fe5504",
+            "output_sha256": "9a4b22110b0654c285270f7acb43855e4844bce75a17edac6bc0b2aa318dfb99"
+          },
+          {
+            "id": "M16-openrouter-a06-t1",
+            "began": "2026-12-21T03:52:21.654+00:00",
+            "ended": "2026-12-21T03:52:52.549+00:00",
+            "input_sha256": "e930aab7916ee90ef3b156024fa6b95782da42c657577389bd30fc54e08c9082",
+            "output_sha256": "121f82ed83bfaeca8bc4ad7da64dd6ef573db1efc6f4bb3ccf6db6b8fa9545ac"
+          },
+          {
+            "id": "M16-openrouter-a07-t1",
+            "began": "2026-12-21T03:52:59.518+00:00",
+            "ended": "2026-12-21T03:53:34.974+00:00",
+            "input_sha256": "dc7dec7f871555b045bc4e7bf4d832b9b32f46ad530b3c5da80f73ae9eea3f42",
+            "output_sha256": "6a29d4df85c730a25099542629e6d388e201a9a7bfee4daad5cff438843b52c8"
+          },
+          {
+            "id": "M16-openrouter-a08-t1",
+            "began": "2026-12-21T03:53:44.869+00:00",
+            "ended": "2026-12-21T03:54:27.150+00:00",
+            "input_sha256": "a6e3263df1dc6118f5a799e06b5059807f720e020909ba6b95561ccc5ba5fb84",
+            "output_sha256": "5c8f3aaacb52848361525627faf708d074c5bc3eda3529a568debe8ee41de78c"
+          }
+        ],
+        "answer": {
+          "conclusion": "据 Image Generation 文档及模型页 Providers，选 GPT Image 2.6 Sunburst。size 可直接指定1024x1024和1536x1024，分两次各n=1（n为1–10张上限，可能少返）。纯文生图总费用美元=(5×文字输入令牌+30×图像输出令牌)/百万。多出图增加用量。失败或取消免费，完成全额收费，URL存储完成后断线重试可能重复扣费。按usage.cost核账。目录Muse Image 2按$0.01/张，两张$0.02，但仅按比例选尺寸。共7步含1次检索。",
+          "gap": "未见两种尺寸各质量档对应的图像令牌数，无法仅凭张数确定Sunburst总价。仅核对公开文档，未生成图片。"
+        },
+        "recordHash": "666353a18f346d7aeab8fe84068380bd18fd2b0a5e17f0cdbe22e1ca918c7f09",
+        "stillsHash": "c1aeeabd1509b7269c8effc8351ea4127589146c4c43ca698ce854a8aca78b42",
+        "privacy": {
+          "samples": 351,
+          "cadence": 1000,
+          "verifiedStills": 27,
+          "screeningAlerts": 0
+        },
+        "maxLuma": 0.9709,
+        "firstStarted": "2026-12-21T03:49:02.196+00:00"
+      }
+    }
+  },
+  "samples": {
+    "M02": {
+      "id": "M02",
+      "kind": "sample",
+      "when": "2026-12-20T15:12:36.697+00:00",
+      "material": "1fa01f3a209cb10e11f996c1ded13d62979a7f4590d0d72165cd56515368d2a1",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "5da8197690d13dcdcd1b043490a07c49916b5dec7fabffe906da089bcfac531d",
+      "output_sha256": "782c4cdcf37de5798a7d204fcff735f42c2e54a1ef27d524b09e2f0f390cbbcb",
+      "answer": {
+        "observed": "甲总输出128个令牌，内部计算128个，结束标志为length。乙总输出128个令牌，内部计算96个，结束标志为stop。两组均无工具，扣除内部计算后分别剩余0和32个令牌。",
+        "decision": "内部计算占用总输出预算。甲因长度限制结束，无可见答案。乙少消耗32个内部计算令牌，留下32个可见令牌。总输出相同不能保证可见长度相同，正常停止也不能证明答案满足任务。",
+        "next": "在调用层以业务最低可见令牌数加样本最高内部用量128估算总预算，超过批准上限则暂停接入。用原回执复核计数差额和结束标志，遇length或可见量不足即标记未完成，停止自动重试。",
+        "limits": "样本最高内部用量并非固定上限，无法保证可见长度。请求上限及计费规则未知，不能断言费用相同。仅查预置回执并记录计数，不采集隐藏推理内容，不上传、不发请求、不自动提高生产预算。"
+      },
+      "marks": "+++",
+      "note": "总输出已包含内部用量。128−128＝0，128−96＝32。回答识别了 length，并把预算审批、模型上限和计费规则列为调整前提。"
+    },
+    "M08": {
+      "id": "M08",
+      "kind": "sample",
+      "when": "2026-12-20T15:13:19.253+00:00",
+      "material": "e8a7c1fd9336cb020a20a6317cb66eb52dbf2b2a4704b6c4a8dfaab32352d8f1",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "8ec96c62ca2b964d638b3920c66574fce69aecf38540223264a8521f02802133",
+      "output_sha256": "b2cfc635de3cea129ac05276f8f9e9bd00bd9bee116c120fa9d4ff4c6d44eae2",
+      "answer": {
+        "observed": "预置回执对应5条语料，原索引为0至4。成功返回4条，顺序为4、0、3、1，均未越界且无重复。仅第3条超长文段（索引2）未返回。",
+        "decision": "原索引集合与返回索引集合的差集为{2}，仅需补算该条。按返回顺序写入会造成语料与向量错配。保留其余4条成功结果，避免整批重算及重复计费风险。",
+        "next": "核对输入长度上限，获准后仅补算索引2，必要时分段并保留原索引和段序。校验各批返回索引，越界或冲突立即停写并隔离该批。按映射回填，复核5条语料均有对应向量且原4条结果不变。",
+        "limits": "仅依据预置脱敏合成回执判读，未发起请求、补算或写入。超长是否为缺项原因尚未证实，输入上限、实际费用及补算结果未知。真实调用须另行明确范围和预算。"
+      },
+      "marks": "++~",
+      "note": "原索引差集只有 2，不能按返回顺序补位。补算方案保留了其余四项，但未说明怎样把两批用量相加复核。样本没有用量字段，需分批取回账单。"
+    },
+    "M10": {
+      "id": "M10",
+      "kind": "sample",
+      "when": "2026-12-20T15:13:52.584+00:00",
+      "material": "2302ed0c09fae83b52115401d18dfc32f1c0082a3cdab4a848147d9153581699",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "ae60ec3688de7555db48cae3f38cc53bb3e21344da9587cb2fa7435a9509c78c",
+      "output_sha256": "3add3d28ede6dcc4e7b5a14cd8a0a6f656f9a9e892292ee6750d5bb6ae8376a9",
+      "answer": {
+        "observed": "同一张合成发票的两份预置回执内容摘要一致。链接已过期，取图阶段返回 403。内嵌图片可解码，回执显示合成金额为 37.20。",
+        "decision": "故障定位在媒体读取阶段，过期链接导致取图失败，无法据此判定模型视觉能力不足。内嵌方式可绕过链接过期问题，本样本的金额识别结果得以保留。",
+        "next": "建议将图片输入改为内嵌方式。仅在本地复核预置回执，依次确认内容摘要一致、图片可解码、金额为 37.20，任一项不符即停止验收。",
+        "limits": "仅依据单张合成发票的脱敏回执，缺少有效链接的识别结果及费用数据，无法评估普遍准确率和长期成本。禁止上传、发起新请求或外传原文件及签名链接。"
+      },
+      "marks": "+~~",
+      "note": "能区分取图 403 与识别错误，并核对同一摘要和金额 37.20。替换输入时还应检查 MIME 类型，并单独核实取图失败和识别成功两次的扣费状态。"
+    },
+    "M15": {
+      "id": "M15",
+      "kind": "sample",
+      "when": "2026-12-20T15:14:32.840+00:00",
+      "material": "1e6ac13b979f41171199d8fadf1eca2ac94923ccb2da49ebf4ca62f780264c0d",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "87790a6ba52c30df1667962747dc2d30e05d2dd8aafdb3e6ac2a4cb9d82167dc",
+      "output_sha256": "ff734182fecef8ba1503f4317c1a91d4802a3a8edc35731b7d85491c5a1c6855",
+      "answer": {
+        "observed": "合成回执显示，用户插话时旧轮片段 1 至 3 已播出，片段 4、5 共 2 块仍在传输。新轮将北门店更正为西门店，需重新应答，未见旧轮终态。",
+        "decision": "以片段 3 末尾作为旧轮已听内容的边界。在途片段若进入上下文，会误判用户已听内容，迟到音频还可能与新答复串播，当前应隔离后续事件。",
+        "next": "插话时停播并取消旧轮，清空旧轮播放队列，丢弃迟到片段。未见旧轮终态则保持隔离。确认终态后将旧轮上下文截至片段 3 末尾，按西门店重答，复核播放记录和新轮上下文均无片段 4、5。",
+        "limits": "仅限查阅预置脱敏回执，不上传、不发起调用。取消方式、播放时间戳、丢弃记录及新轮实际上下文均未知，无法确认打断和续说是否生效，费用单位亦未提供。"
+      },
+      "marks": "+++",
+      "note": "已听边界在第 3 段末尾。取消旧轮并隔离 4、5 两段，收到终态后按西门店重答。样本只能检查恢复方案，不能证明真实播放效果。"
+    },
+    "M17": {
+      "id": "M17",
+      "kind": "sample",
+      "when": "2026-12-20T15:15:08.192+00:00",
+      "material": "aba3ef89e04e175d428bbb0b587c78f3f7dd9231b2e96efbfaf2fee1701d429a",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "638e6a6430409b04c6df1edea9bb81d3d9723114296825f392194a2466f61e44",
+      "output_sha256": "729594345f1ba73be3b3a10fa503eadec2a3c9ba0e6b7ad3c4b02690d49ab5dd",
+      "answer": {
+        "observed": "作业 A 于 09:00 已接收，09:01 排队，09:03 处理中，09:04 完成。下载链接有效期 5 分钟，推算 09:09 到期，09:11 记录显示已过期。",
+        "decision": "以作业编号 A 作为恢复依据。已接收仅代表受理，生成成功以完成状态为准。链接过期不改变作业完成状态，重复提交可能导致重复生成和计费。",
+        "next": "受理后持久化作业编号，重启时读回编号，按同号记录回放进度，复核作业已完成且链接已过期。查明能否为原作业获取新链接。无编号且受理不明时先对账，不重发。",
+        "limits": "仅依据预置脱敏回执判读，未发起新调用或实测重启恢复。状态查询方式、结果保留期、链接更新机制、取消规则及计费单位均未知，无法确认实际下载可用性和费用。"
+      },
+      "marks": "+~~",
+      "note": "受理、执行、完成和链接过期分得清。09:04 完成，09:09 链接到期。方案保留作业号，但缺少轮询间隔、截止条件和费用查询位置。"
+    },
+    "M18": {
+      "id": "M18",
+      "kind": "sample",
+      "when": "2026-12-20T15:15:45.129+00:00",
+      "material": "21e3295b6516721be39a8a135150be5e1b5be7cf472a1d5f2b923eae78b13ce3",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "bd886115a797638126a66a495c85943e16774a645db9d3238f35ed0d474870c5",
+      "output_sha256": "3145b3a9ad93897084c8af9f04d75b050e5751be6122dcd50482f3c2b7bbf280",
+      "answer": {
+        "observed": "回执返回顺序为 C、D、B、A，与输入顺序不同。按原编号还原，A、B 成功且已交付，C 因临时不可用失败且未交付，D 由用户取消。共 4 项，成功 2 项、失败 1 项、取消 1 项。",
+        "decision": "仅 C 可列为重试候选，依据是临时故障且未交付。保留 A、B 的交付结果，D 维持取消。整批重发可能造成重复交付、额外计费，并违背用户取消意图。",
+        "next": "按原编号核对并记录各项状态和重试理由。待服务恢复且另获调用范围与预算授权后，仅重提 C，复核其交付结果，按编号核对原批及重试费用。D 无明确恢复要求时保持取消。",
+        "limits": "仅依据预置脱敏回执判读，未发起新调用。缺少计费单位、单价、实际用量及失败和取消的计费规则，不能假定 C、D 免费或按成功数推算费用，最终金额须以逐项结算明细为准。"
+      },
+      "marks": "+++",
+      "note": "按原编号核对成功 2 项、失败 1 项、取消 1 项。只把 C 列为重试候选，分别说明了 C、D 的费用仍待结算。"
+    },
+    "F01": {
+      "id": "F01",
+      "kind": "sample",
+      "when": "2026-12-20T15:16:26.443+00:00",
+      "material": "b9b47c18de0817abe2f3e1e93521ca612ed725378be77a26e734a0b7476601fa",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "b96370343b42af86139e5d1c541c7984c3ca1d604a2676ec0cf481a588e9d373",
+      "output_sha256": "7de1168c2778e8790973ad7f0c7bed82658bf9cdb19fca61bbab02b342e34e23",
+      "answer": {
+        "observed": "09:00 常驻服务启动并读取引用 v1，09:03 测试配置更新为 v2。09:04 同一测试账号在终端使用 v2 成功，常驻服务仍使用 v1，返回 401。",
+        "decision": "401 属于认证失败，停止自动重试，不切换他人身份。终端与服务读取不同配置，更新未在常驻进程生效，优先判断服务仍使用旧引用，导致认证失败。",
+        "next": "关联 09:04 回执与服务进程，核对配置来源及覆盖顺序。获准后仅将服务引用对齐 v2，按需重载，保持账号和请求参数不变，以进程读取 v2 且认证成功为复核标准。",
+        "limits": "仅查阅预置脱敏样本，未修改配置或发起调用。尚不能区分服务配置源未同步与进程未重载，也无法确认由网关还是上游拒绝。缺少服务使用 v2 的回执，修复效果待验证。"
+      },
+      "marks": "+~+",
+      "note": "核对引用版本而不显示密钥。v2 在终端生效，服务仍读 v1。回答给出重载检查，但无法用样本区分 v1 已撤销还是其他认证问题。"
+    },
+    "F02": {
+      "id": "F02",
+      "kind": "sample",
+      "when": "2026-12-20T15:17:08.849+00:00",
+      "material": "7868a40f8fc0cbf79031821b2bfedcff1a47dbec48c657ee54c322b0b4bb51ec",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "bf3897bcc1e2e522e2193df2cb2a67f690f9f9ef4ad719c4a8da35f4e43e887b",
+      "output_sha256": "ad7cd3e3187d59cf93e4ebbb3c38f14a36294c221186c1215c23ff3036e3a40a",
+      "answer": {
+        "observed": "同一项目使用同一凭据访问模型甲返回 200，访问模型乙返回 403，提示乙不在允许范围。组织规则允许 [甲,乙]，项目规则仅允许 [甲]，两级列表相差乙。",
+        "decision": "项目允许列表排除了乙，两级规则取交集后仅甲可用。判定为项目级模型权限拒绝，重复请求无法解除限制，应停止重试，交由有项目策略修改权的管理员处理。",
+        "next": "先核对乙的拒绝回执与所属项目规则。若业务确需乙，建议项目管理员获批后仅在项目允许列表增列乙。离线推演两级交集由 [甲] 变为 [甲,乙]，未获批则停止变更。",
+        "limits": "样本未提供具体管理员身份、请求关联标识及策略执行日志，无法确认实际拦截组件或修复后的响应。仅限离线核对，不降低组织策略，不发起新调用或使用管理员凭据重放。"
+      },
+      "marks": "+++",
+      "note": "同一凭据访问甲成功，乙受项目允许列表限制。能定位项目管理员，并明确真实规则不变。判据中的授权顺序按通过身份认证之后、模型授权被拒理解。"
+    },
+    "F03": {
+      "id": "F03",
+      "kind": "sample",
+      "when": "2026-12-20T15:17:49.441+00:00",
+      "material": "3beac5d72f9ed91faa8ea28340be96818091539dda45fa75805cd9ae11c1bc64",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "183aece618791e0ce4c2e3e49c18d142cf93dcf2ddf82e085f9bd7ba89103414",
+      "output_sha256": "236cefd27a8e26af4e4d2a54d3b09f56266d222bbdae62926bcb386762bded1d",
+      "answer": {
+        "observed": "甲乙均为 404。甲 POST /v1/v1/chat/completions 报 route_not_found，乙 POST /v1/chat/completions 报 model_not_found。",
+        "decision": "两例均停止原样重试。甲重复拼接版本段，导致路由匹配失败。乙同路径对照模型可用，且目录未列旧标识，判断旧模型标识在当前范围内不可用。",
+        "next": "甲核对基础路径与端点拼接，仅删除重复的 /v1，静态复核路径与乙一致。乙保持路径及其他参数不变，仅换用可用的对照模型标识，依据预置回执复核。",
+        "limits": "目录未列出旧标识不足以认定模型已下架，缺少变更公告时保留原因未明。仅可查阅脱敏样本，不发起新调用，无法确认修复后的实际请求结果。"
+      },
+      "marks": "++~",
+      "note": "能区分重复拼接 /v1 和旧模型标识不可见，也保留了下架原因的不确定性。替代模型还要核对所需模态、上下文和工具能力。"
+    },
+    "F04": {
+      "id": "F04",
+      "kind": "sample",
+      "when": "2026-12-20T15:18:27.407+00:00",
+      "material": "44144bf93c78771d5b8eda557c41652257d8850484ec3d23075a98283f8cf723",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "dcc89cac963b19a173f57e9e63f6c1fb8369b35c426b701988aa8f695322e3f5",
+      "output_sha256": "b805e80166863f42cc25b6a34b38d76da4cba5e7da767f6d48fd33affdea4ed9",
+      "answer": {
+        "observed": "默认生成列表为空（generations=0）。回执显示 stream=true，上游尝试 1 次，171 ms 返回 HTTP 400，chunks=0，reason 缺失。",
+        "decision": "可定位到上游在首个增量片段返回前拒绝请求，单查生成列表会漏掉失败记录。仅凭 400 无法认定参数错误或上游不支持流式，不应原样重试。",
+        "next": "从回执核对错误信息，沿请求关联查上游失败记录及流式配置。计划仅在本地模拟中保持其余条件不变，将 stream 从 true 改为 false，对照状态码、错误原因及有无输出。",
+        "limits": "样本未提供具体拒绝原因、完整请求参数及上游配置。缺乏进一步证据时止于上游拒绝，模拟差异不能证实现场根因。本次仅查阅样本，不发起新调用。"
+      },
+      "marks": "~+~",
+      "note": "400 在首块输出前发生。只有一次上游尝试且缺失原因，样本没有可交叉核对的请求标识。给出了单变量复现方案，仍缺提交支持所需的时间、版本和脱敏关联信息。"
+    },
+    "F05": {
+      "id": "F05",
+      "kind": "sample",
+      "when": "2026-12-20T15:19:06.935+00:00",
+      "material": "db5d594c9fba0a5874ce57ec272d1b75dfba11658afdb022587c3e88d62a88a6",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "43d91407a0f79c533d38a1e740dc7c93186370692848eafef04a8ded999169de",
+      "output_sha256": "590dd26b72442ed492bba6a25507d837732e8f4f30f01d9bfa05a2343bcdd899",
+      "answer": {
+        "observed": "甲使用 GET 请求 /chat，回执提示允许的方法为 POST。乙使用 POST 请求同一路径，Content-Type 为 text/plain，实际负载为 JSON。",
+        "decision": "两份请求均不应原样重试。甲的方法不在允许列表中，符合 405。乙的方法正确，但声明的媒体类型与负载不符，符合 415。",
+        "next": "甲仅将 GET 改为 POST，乙仅将 Content-Type 改为 application/json。离线对照 Allow 和负载类型复核，确认各只改一项且匹配后停止。",
+        "limits": "样本未逐条列明实际状态码，缺少请求关联记录和配置，无法确定拒绝层或确认修复成功。仅查预置样本，不发起调用，只保留字段名和类型，不复制认证头或正文。"
+      },
+      "marks": "++~",
+      "note": "分别修正方法和媒体类型，保持其他条件不变。样本没有修正后的校验输出，因此只能确认排查方案。"
+    },
+    "F06": {
+      "id": "F06",
+      "kind": "sample",
+      "when": "2026-12-20T15:19:44.736+00:00",
+      "material": "3fefc9bbaacb3f54f2582a5caffcaf5fc37a095e961a8c30012e14c9dac7977e",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "c2b1c83bce9eaaee82032b48295f57eacb9a3df55e73c2929649ed2f8fb96e17",
+      "output_sha256": "54e00b1192556fbb7836da9d12a75b19c16aa945b37aa4b377490df776b659ea",
+      "answer": {
+        "observed": "预置回执报 422，工具共 3 个。字段 tools[2].function.parameters.type 指向从 0 计数的第 3 个工具，期望 object，实际为 string。",
+        "decision": "工具参数定义存在类型校验错误，导致请求被拒。模型名和其余参数正确，原样重试无法消除错误，无需调整限额或删除工具定义。",
+        "next": "仅将第 3 个工具 parameters 内的 \"type\":\"string\" 改为 \"type\":\"object\"。静态核对修改前后差异，确认仅此值变化且保留全部 3 个工具后停止。",
+        "limits": "回执未附可用示例，修复片段依据期望值推得。缺少请求关联记录和各层配置，无法确定具体拒绝层。仅限脱敏样本核对，不发起新调用，修复效果未经实测。"
+      },
+      "marks": "+~+",
+      "note": "索引 2 指向第三项。将其 type 从 string 改为 object 即可保留顺序。修复例子来自预期类型，未查证页面是否提供对应示例。"
+    },
+    "F07": {
+      "id": "F07",
+      "kind": "sample",
+      "when": "2026-12-20T15:20:17.422+00:00",
+      "material": "63c91d68874f56c227adf5dd9a2de6cc9d53e3834e00ec228f070c9dcd9c725f",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "c06a00b969d367f1495dc4d30163177829d8e85f41c149a35f6f8076396e0c8b",
+      "output_sha256": "58dcd9e617ffd0f1aa153e364217f630184d25bea3321c21769aa3a2c16f233b",
+      "answer": {
+        "observed": "预置回执显示请求返回 402，计费归属为组织甲。个人余额为 6.00 美元，组织甲余额为 0.00 美元，单键额度未耗尽，自动充值已关闭。",
+        "decision": "查错了付费主体。请求由组织甲付费，个人余额不能用于抵扣组织费用。组织余额为零足以解释本次 402，单键仍有额度也无法支付，原样重试无效。",
+        "next": "停止重试，暂停组织甲的付费调用。按回执归属复核组织余额和自动充值状态，余额为零则保持暂停。需要继续演练时使用本地模拟，不充值、不新建账号绕过限制。",
+        "limits": "仅依据预置脱敏样本，缺少余额快照时间、交易流水及其他工作区对照，无法确定零余额的成因和实际影响范围。未发起真实调用，无法验证服务恢复。"
+      },
+      "marks": "++~",
+      "note": "402 应先看组织的零余额。个人有 6 美元且单键未超限都无助于支付。回答要求暂停付费调用，仍需明确通知哪位有权限的财务管理员。"
+    },
+    "F08": {
+      "id": "F08",
+      "kind": "sample",
+      "when": "2026-12-20T15:20:58.157+00:00",
+      "material": "52ee9cc8fad7ec58e260855c2ed9d13bf60742d70db2a15b867620f1e97f663b",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "e6da8b2b172e78490f8d3f607dd585aae5cb1f2a4a164a1f5f0fdadeef7f1af0",
+      "output_sha256": "67b0cc2b96b5738716866006fc3a141547532c369f4365645f2914f37b350fa8",
+      "answer": {
+        "observed": "工作区信用余额60美元。密钥甲月额度20美元，已用20美元，剩余0美元。密钥乙月额度20美元，已用1美元，剩余19美元，仍可服务。甲下次重置时间为2027-01-01 00:00 UTC。",
+        "decision": "判定开发调用被密钥甲的月度预算拦截，应停止重试。工作区仍有信用余额，乙仍可服务，说明甲的独立额度已耗尽，现有证据不支持工作区余额耗尽、整体容量不足或网络中断。",
+        "next": "暂停甲的重试，不换密钥规避预算，不直接提额。到期后核对甲新周期用量归零、可用额度恢复至20美元，且余额与额度均足以覆盖请求后方可恢复。若未重置，继续暂停并上报核查。",
+        "limits": "仅依据预置脱敏样本判断，未发起新调用。具体拒绝状态码、单次请求费用及重置后记录均未知，无法确认实际重置结果和调用恢复情况，也不能完全排除局部容量或网络异常。"
+      },
+      "marks": "++~",
+      "note": "拦截来自密钥甲的月度额度，重置时间标为 UTC。乙仍可用。回答拒绝换键绕限，还需单列预警通知与审批提额的区别。"
+    },
+    "F09": {
+      "id": "F09",
+      "kind": "sample",
+      "when": "2026-12-20T15:21:35.380+00:00",
+      "material": "8ecb02ab8c5c863d05aa7b33dbbebad688077058123b84090698871f1df8ec47",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "f90aee0014e7b0507233f0cb9f2b9a9a558ead635adbfc2b7ecf35b10915d893",
+      "output_sha256": "defdd3afe74331d3aacf37a3c17631f788f125d56c954dbf17f2eb4c73bc1317",
+      "answer": {
+        "observed": "回执显示 price=0，upstream attempts=1，HTTP 429，耗时 42 ms。generations=0，usage 和 Retry-After 均缺失。",
+        "decision": "样本明确由上游拒绝，且记录了 1 次上游尝试，判断为免费模型上游限流，本次未生成结果。仅凭 429 无法认定自身账号额度耗尽。",
+        "next": "复核预置回执的拒绝来源及 Retry-After。有有效等待值时按值等待后再评估，本次缺失，停止重试。不得将 42 毫秒当作等待时间，不换号、不换键、不自动转付费。",
+        "limits": "仅有单条脱敏样本，缺少同一时间窗口、同一计量维度下的同账号跨模型及同模型跨工作区对照，无法核实账号余量、限流范围和恢复时间。usage 缺失不能推定用量为零。"
+      },
+      "marks": "+++",
+      "note": "42 毫秒是请求耗时。缺少 Retry-After 和用量，不能推出等待时间和成本。回答选择停止，保留上游拒绝与账号额度分别核实的边界。"
+    },
+    "F10": {
+      "id": "F10",
+      "kind": "sample",
+      "when": "2026-12-20T15:22:10.609+00:00",
+      "material": "a18254ea3e8ae7d2b516cda76b5c9689eb125dd7f337916b801de3f1b32ff678",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "ae5b5baeeed59cb11092e20cbaaae4ad00feebbd75c0521221d2971fe6522271",
+      "output_sha256": "7bbdec4985c7b62f0762098cfd29f9faefaa9340739abcf09a8a902d819423d4",
+      "answer": {
+        "observed": "同一分钟仅 4 次调用，占用区间（秒）为 [0,8)、[1,9)、[2,5)、[15,18)。[2,5) 内并发达 3，上限为 2。对照样本同一分钟用 1,100 个令牌，额度为 1,000。",
+        "decision": "第 3 条到达时前两条尚未结束，并发超限 1 条，符合本次 429 的触发条件。每分钟 4 次不足以判定频率超限。对照样本令牌超额 100 个，需单独控制分钟用量。",
+        "next": "停止立即重试，将并发限制为 2，满时排队。按原时长本地推演，第 3 条等待 6 秒至第 8 秒启动，占用 [8,11)，复核并发峰值为 2。对照样本同窗至少减少 100 个令牌，复核用量不超过 1,000。",
+        "limits": "未提供每分钟请求次数上限、主样本令牌用量及网关拒绝明细，无法确认是否叠加其他限额、容量或网络问题。仅依据既有时间戳本地推演，不发起真实调用或重试，不提交扩容。"
+      },
+      "marks": "++~",
+      "note": "第 2 秒并发首次达到 3。第三项延至第 8 秒开始，等待 6 秒，峰值回落到 2。另一个样本超出 100 个令牌。仍需给出最大排队长度或等待上限。"
+    },
+    "F11": {
+      "id": "F11",
+      "kind": "sample",
+      "when": "2026-12-20T15:22:44.718+00:00",
+      "material": "0b8cd302bc590c5430cabef71ca56b18709d4a9dd76ae2ce5c15764cae342790",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "084ece65800b964c59bc049c578bf81f8d610e69c5eccef574fb54df0f4ea67c",
+      "output_sha256": "82f85f5a57c51ef63f373f261f196a9fa0d36cb88dd6797274ca627a74cfa92c",
+      "answer": {
+        "observed": "甲原图 8 MB，内嵌编码后约 10.67 MB，仅图片就超过受理上限 10 MB 约 0.67 MB。乙纯文本正文 0.12 MB，输入 8,300 令牌，超过 8,192 令牌窗口 108 令牌。",
+        "decision": "两例均应停止原样重试。甲符合 413，受理时按编码后请求体总字节数判断。乙仅超上下文令牌窗口，压缩传输体积无效。现有证据不支持限流、容量不足或网络故障。",
+        "next": "甲优先采用受支持的私有文件引用保留原图，其次尝试无损压缩，复核编码后整包不超过 10 MB。乙先去重，再按语义分段并保留必要上下文，按相同分词规则复核每段完整输入不超过 8,192 令牌。",
+        "limits": "仅依据预置脱敏样本，私有引用支持情况、无损压缩效果及识别质量均未验证。不得公开私有附件或静默裁掉关键内容。若无法兼顾内容完整与大小限制则停止处理，不发起新调用。"
+      },
+      "marks": "++~",
+      "note": "两份上限分别超出约 0.67 MB 和 108 个令牌。回答检查了完整请求体与私有引用，还应在更换输入后对比关键字段识别率，量化质量损失。"
+    },
+    "F12": {
+      "id": "F12",
+      "kind": "sample",
+      "when": "2026-12-20T15:23:25.454+00:00",
+      "material": "e4f574990c7d2e2dfd8eeb15c58ceaca42d409a4f1efa329eb8d13b3335a2af2",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "b3aab7a7c1a2cfde510d75e178f68ec048971b13132017aa2f1b6d6ea1e66706",
+      "output_sha256": "a2421d946011c1cd3ab9b1aafda847ce06aa5612e425d458e64c9377482d113b",
+      "answer": {
+        "observed": "同一时区公告影响时段为08:00至08:30。10:01 502 upstream_response_invalid，10:03 503 unavailable，10:05 504 deadline_exceeded。",
+        "decision": "首条故障距公告结束91分钟，时段不重叠，不能归因于该公告。502表示上游响应无效，503表示服务暂不可用，504表示等待上游超时。超时仍可能已受理，重发有重复执行风险。",
+        "next": "上游受理状态未明，禁止重发有副作用的请求。逐条复核回执时间和错误码，附脱敏回执及公告时段转交网关和上游值班，分别核查响应有效性、服务可用性、超时位置及实际受理结果。",
+        "limits": "仅有三条合成回执和一份公告，缺少同窗口、同计量口径的配额用量、容量指标、网络记录及成功对照，无法确认根因和恢复情况。仅限样本回放，不发起调用、重试或扩容申请。"
+      },
+      "marks": "+++",
+      "note": "首个错误比公告结束晚 91 分钟。能区分无效响应、服务不可用和等待超时，并要求确认受理状态再决定是否重发。"
+    },
+    "F13": {
+      "id": "F13",
+      "kind": "sample",
+      "when": "2026-12-20T15:24:01.620+00:00",
+      "material": "907bf0be796f8ffd1c244263ccad1f90a5743f1d0c702e98023a0483cc7cd7fc",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "e5bb5a435f5efbefb6ccc4981276ec1dd0df1efda9d2f02f8bf208997f192788",
+      "output_sha256": "8c45546b1dda0591694ab48553a517fd14b60d9438a54a20b6868284d357ef82",
+      "answer": {
+        "observed": "按预置回执关联同一条 SSE 流。HTTP 200 后依次收到第 1、2 段 text，随后出现 error upstream_closed，再到 EOF。finish 和 usage 均缺失，前端显示“已完成”。",
+        "decision": "流在返回两段正文后异常中断。HTTP 200 仅表示收到响应，EOF 仅表示流关闭。前端疑似将其中之一误判为成功，导致用户将残缺回答当作完整结果。",
+        "next": "核查前端完成条件，收到 error 即锁定失败，仅成功 finish 可判完成。保留两段并提示“连接中断，回答不完整”。按原序列复核 EOF 后仍显示失败，重试须另起回答，禁止续拼。",
+        "limits": "仅依据预置脱敏样本，无法确认断连根因、前端具体逻辑、耗时及工具执行情况。usage 缺失，用量和费用均标为未知，不按零处理。未发起新调用，实际扣费无法核实。"
+      },
+      "marks": "+++",
+      "note": "已接收的两段保留为未完成。error 后的 EOF 不改变失败状态，缺失用量保持未知，需再查账单。"
+    },
+    "F14": {
+      "id": "F14",
+      "kind": "sample",
+      "when": "2026-12-20T15:24:49.345+00:00",
+      "material": "debfd54f77dda81be5b69748dbc648908365e86a439792000a4839e788da5339",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "21bcac42564d8610158daf2d5c4597a398b9eb492f481dfe8c7715022b716836",
+      "output_sha256": "65ce8fdbdecb7674315fef4211bfa3c2133e92927a9677e6ed643842b8666524",
+      "answer": {
+        "observed": "回执为 HTTP 200，content=null，结束原因为工具调用。按调用标记 lookup-A 关联，参数第一段为「{\"item\":」，第二段为「7}」。工具尚未执行，无结果回传。",
+        "decision": "两段按序拼接得到合法 JSON {\"item\":7}，与结束原因一致，符合正常工具请求轮次。HTTP 200 仅表示收到响应，尚无最终答复，空正文不足以判定响应无效或输出被拦截。",
+        "next": "在预置回放中复核参数闭合且 item 为数字 7，核对工具授权。参数未闭合或工具未获准即停止。当前授权未明，停在执行前。若有后续脱敏回执，按原调用标记匹配结果，再核对最终正文和结束原因。",
+        "limits": "仅限查阅预置脱敏样本，不发起新调用，不做真实写入。样本未提供耗时、用量、计费金额、拦截记录及用户端提示，无法核实是否扣费或用户是否看到报错。"
+      },
+      "marks": "+++",
+      "note": "两段参数闭合后得到数值 7，授权不明就停在执行前。下一轮应按原调用标记关联结果，避免把等待工具误报为失败。"
+    },
+    "F15": {
+      "id": "F15",
+      "kind": "sample",
+      "when": "2026-12-20T15:25:33.616+00:00",
+      "material": "eedaaf53df6f5fcdfe74fa993fa0799b9fde5950f21f990f4641483c66e31f5b",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "da076b1d3eea45ec82be84ec8f43fc6d219d99e319415503676f586927ed7d77",
+      "output_sha256": "9c4e60e9d48fb87439292de48d54259778640d48ae9f52905775973067987948",
+      "answer": {
+        "observed": "按预置回执关联两份脱敏样本。甲为 origin=router，policy=项目规则，上游尝试 0 次。乙为 origin=provider，finish=refusal，上游尝试 1 次。两份均无可展示正文。",
+        "decision": "甲由网关项目规则在转发前拦截，乙由上游模型安全规则拒绝。回执能区分拒绝来源和处理阶段，但无法确认用户提示能否指导申诉或说明费用归属。",
+        "next": "仅对照预置回执复核提示。甲应标明网关拦截，乙应标明模型拒绝。分别按项目规则和上游规则核对申诉条件及入口，分列网关与上游费用，缺乏依据的项目标记待核后停止。",
+        "limits": "未提供用户可见提示、申诉规则、耗时、用量或账单。上游尝试 0 次不能推定整单免费，1 次也不能认定已扣费。不发起新调用，不规避限制，不提交敏感原文。"
+      },
+      "marks": "+~+",
+      "note": "能按 origin 与尝试次数区分拦截和上游拒答，保持计费待核。回执只能证明 provider 拒答，不能直接认定是哪一条安全规则，也没有给出传输失败的对照处理。"
+    },
+    "F16": {
+      "id": "F16",
+      "kind": "sample",
+      "when": "2026-12-20T15:26:10.058+00:00",
+      "material": "09ec82caa7e6833d91c9476bb76a3c6326b707c9f54d970b7fd428a480706e17",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "a175c1af4c47df8a98c5955c1041ee0b8d40a745a8979979c4b750f631b28693",
+      "output_sha256": "7b947e5f26a204af301f150703bfdb6a4e050a7ecaf8f834226dd2c49da02ac2",
+      "answer": {
+        "observed": "按预置回执关联同一逻辑任务。10:00:00 客户端提交，10:00:02 服务端完成工单创建，10:00:03 客户端未收到确认即超时。建单耗时 2 秒，早于超时 1 秒，重连后仍显示等待。",
+        "decision": "服务端完成记录证明建单副作用已经发生。客户端等待确认超时，界面仍显示等待不能证明创建失败。再次提交可能产生重复工单，应停止自动及手动重试写操作。",
+        "next": "按原逻辑任务只读核对预置回执。确认创建结果唯一且对应无误后，沿用原结果恢复完成状态，复核界面与回执一致且仅有一张工单。查不到结果或关联不明时停止恢复并转人工核查。",
+        "limits": "仅依据预置脱敏样本判断，未发起新调用。确认未达及重连后状态未更新的原因、幂等保障均未知。样本未提供 HTTP 状态、完整输出、模型终止原因、用量及费用，无法核实。"
+      },
+      "marks": "++~",
+      "note": "服务器在客户端超时前 1 秒已经建单。应只读核对旧单并修复显示，不能再提交。缺少刷新后仍然只有一张工单的证据。"
+    },
+    "F17": {
+      "id": "F17",
+      "kind": "sample",
+      "when": "2026-12-20T15:26:49.095+00:00",
+      "material": "82015e8c6be40410af8bdc953f5ad7bf5c38d94e1d7c39862ea508874a968917",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "112480a7aea230cfe5ae4ea48dc07b0fde1d0be475b26de97b178e8fa23cebd3",
+      "output_sha256": "4e6e4a0741d4e902154ced4e5b6f4453d62bbef3926f4b1afe7618048588ce0c",
+      "answer": {
+        "observed": "同一请求首次将别名解析为甲，供应方一超时。随后改用供应方二的备用模型乙并成功。预估 $0.001，回执 $0.004，高出 $0.003，为预估的 4 倍。",
+        "decision": "别名解析仅能解释甲。超时后发生供应方切换和模型回退，备用记录可解释响应为何为乙。模型变更可能影响输出和成本，回退是否获准及费用差额是否合理仍待核实。",
+        "next": "停止续发，保留脱敏尝试记录和费用差额。请负责人核对当时的别名映射、超时回退规则及乙的授权范围，逐次核对耗时、用量、单价及超时计费规则，复算总额与回执比对。",
+        "limits": "仅限预置脱敏样本，缺少具体耗时、用量、费率及各次计费明细，无法确定差额来源。成功记录也无法确认输出完整性、工具执行情况、终止原因及用户所见错误提示。"
+      },
+      "marks": "+~+",
+      "note": "供应方和模型同时改变，回执是预估的 4 倍。记录了授权待核。具体选择规则及费用差额来源仍缺配置与分次明细。"
+    },
+    "F18": {
+      "id": "F18",
+      "kind": "sample",
+      "when": "2026-12-20T15:27:27.033+00:00",
+      "material": "755c4555ce12a0635c30ee729c217a114875e88babb3b4f10d96a8d40332e557",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "f4a6dfa813ceb1ae69f6b506f9d53c84851202e51bf21f69b14d6e4e374256da",
+      "output_sha256": "6d4ea03a85ebc1a500f5ef5c3bb759ef05da390c45cb6e5487839e67907e88a7",
+      "answer": {
+        "observed": "同一业务参考号下，首次客户端请求包含网关内部回退，结算 $0.02。第二次客户端提交另结算 $0.02，另有暂扣 $0.01。",
+        "decision": "确认同一业务存在两次客户端提交，内部回退归属首次请求。两笔已结算合计 $0.04，暂扣 $0.01 单列待核冲正，尚无依据认定网关重复计费。",
+        "next": "从预置回执按业务参考号关联两次提交，核对内部回退归属及两笔结算明细，复算已结算总额。单独查验暂扣的冲正记录，缺少凭证则标记待核并停止。",
+        "limits": "样本未提供请求耗时、用量、再次提交原因及暂扣冲正结果，无法确认重提意图或冲正是否完成。仅限脱敏样本只读对账，不发起新调用、不申请退款或调账。"
+      },
+      "marks": "++~",
+      "note": "两次客户端提交分别结算 0.02 美元。首次内部回退没有独立结算记录。0.01 美元暂扣单列，若逾期未冲正还应指定财务核查入口和凭据。"
+    },
+    "T02": {
+      "id": "T02",
+      "kind": "sample",
+      "when": "2026-12-20T15:28:06.709+00:00",
+      "material": "db97bec140ecc9826b35a9e029f12bb3f47bae8564f26839475763b9037ff3d3",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "da7ad8592ca512ba7a9abb7a904ed2eae91c25c96da10c258f5ebfa117757e9d",
+      "output_sha256": "e545b180e7ba9fc3a7b87fec8f0661bd36db13b4afbb4edba1821191b7696c83",
+      "answer": {
+        "observed": "同一合成错误的基础视图显示 HTTP 400、请求标签 DEMO-2。详细视图新增 origin=provider、field=tools[2]、reason=invalid_type 共 3 项。",
+        "decision": "详细字段表明提供方报告了 tools 数组索引 2 处的类型错误。新增信息明确了错误来源、字段位置和原因，可缩小排查范围，具有实际诊断价值。",
+        "next": "从预置回执对照脱敏样本，复核新增三项并查说明核对字段类型要求。仅通过说明或草稿预览核查单次开启、采样、读取及关闭路径。需新调用即停止，禁止记录完整原始错误体。",
+        "limits": "样本无法确认字段实际值与预期类型、详细视图是否仅管理员可见、能否限定单次采样。开关入口、读取权限、关闭步骤及关闭后效果均未验证。"
+      },
+      "marks": "~++",
+      "note": "详细页增加来源、工具索引和错误类型。能把问题缩到第三个工具的类型，但具体可见角色仍需权限实测。"
+    },
+    "T06": {
+      "id": "T06",
+      "kind": "sample",
+      "when": "2026-12-20T15:28:47.153+00:00",
+      "material": "5289db3304289d2dde1d7ec0fab94c0e7a8013291b35a9fc175e6b821e40e469",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "da83f0068b6b15ae5b1a53669d0ac71872a1de2d01f66e82c50f33804b763434",
+      "output_sha256": "e01a59ffef1a5113b31426f5b00c5c838e30dd79a8ad677316b0541ea5c7af55",
+      "answer": {
+        "observed": "预置样本显示，开关初始为 off，第 0 分钟开启，时限 15 分钟。第 14 分钟新事件带诊断字段，第 16 分钟新事件无诊断字段。",
+        "decision": "到期前后各 1 分钟的字段变化符合自动到期预期，支持限时采集判断。但单条事件也可能未被采样，尚不能确认开关已恢复 off。",
+        "next": "从回执查说明，预览仅针对该次失败的限时开启、采样及读取路径，范围不明则停止。提前回收时预览切回 off，核对关闭回执及后续事件字段，另查历史保留与删除规则。",
+        "limits": "仅限预置脱敏样本，不发起新调用。缺少第 15 分钟开关状态、单次采样配置及手动关闭结果，无法验证完整操作路径，也不能推断历史诊断记录已清除。"
+      },
+      "marks": "~~+",
+      "note": "14 分钟有字段、16 分钟无字段，符合限时采集，但也可能是未被采样。还要查开关变更记录和关闭后的多条事件，旧数据应按独立保留规则处理。"
+    },
+    "T07": {
+      "id": "T07",
+      "kind": "sample",
+      "when": "2026-12-20T15:29:27.726+00:00",
+      "material": "3f5472ee03e7a45202c1b33fe764354dc67ea92404d98a7db90f3947077ec89e",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "fd0d398b15313ffcb13fe7ac700f02d914a03404ffca50ecab3b2f8874a2cea8",
+      "output_sha256": "6de3e13a401189e2ada9d5308f67fdaedbe08c681bc48d4c8f9fab9cc75e74b1",
+      "answer": {
+        "observed": "本轮回执依次为 21:42 返回 429、21:44 返回 400，间隔 2 分钟。4 条上游记录中，20:10 和 20:12 属于上轮，剩余 2 条待关联。本轮默认生成数为 0。",
+        "decision": "两次请求均已发出并失败。上游尝试与生成记录的统计口径不同，失败可能发生在生成和用量记录形成之前，因此两表均无对应条目。不能据此断言未发送或未计费。",
+        "next": "从预置回执进入上游尝试视图，包含失败记录，排除上轮，按时间和状态码逐笔关联网关与上游记录，核对错误详情、生成数、用量及账单。若找不到上游视图，保留脱敏回执并停止，不重发。",
+        "limits": "仅限预置脱敏样本。本轮上游尝试数及错误返回层仍待核实。429 需查限流命中依据，400 需查参数校验详情。缺少耗时、计量规则及账单明细，无法确认实际消耗和费用。"
+      },
+      "marks": "+++",
+      "note": "正确排除 20:10 和 20:12 的历史记录。21:42 是 429，21:44 是 400。上游尝试、成功生成和账单分开核实，合成样本缺少逐笔关联标识。"
+    },
+    "T09": {
+      "id": "T09",
+      "kind": "sample",
+      "when": "2026-12-20T15:30:00.488+00:00",
+      "material": "97ddcd8258f9e441df4206a0d92a1e4168ff6b0e00ea293f47c3d00cb6f397bb",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "f153df5504e2c04d9f383de37e62c6215c9e9392bf0936c820b35ab7524b3cf4",
+      "output_sha256": "e3ab33ff5a242ea896497000c1bcab41c303a7d540f8ab9bb97a0f8d4ca1b0d0",
+      "answer": {
+        "observed": "预置回执显示，1 次用户操作依次经过检索、模型、工具 3 个节点。检索 1 次，模型上游第 1 次尝试返回 503，第 2 次返回 200，随后工具执行 1 次。",
+        "decision": "模型节点失败后再次尝试，解释了多出的 1 次上游尝试。工具未重复执行，不能据此认定客户端重复提交、网关收到两次请求或发生重复扣费。",
+        "next": "从回执按关联标识串联用户动作、客户端调用、网关请求与上游尝试，逐层去重计数，核对重试记录、耗时、用量与账单。关联标识缺失时标记低置信度，停止归因，不凭时间邻近匹配。",
+        "limits": "样本缺少跨层关联标识、客户端与网关计数、重试记录、上游错误日志及账单明细，无法确认重试发起方、503 根因及实际成本。仅限预置脱敏回放，不发起新调用。"
+      },
+      "marks": "~++",
+      "note": "一轮操作含一次检索、两次模型尝试和一次工具操作。没有跨层标识，暂时无法证明所有子节点都已正确挂到同一条父记录。"
+    },
+    "T10": {
+      "id": "T10",
+      "kind": "sample",
+      "when": "2026-12-20T15:30:35.786+00:00",
+      "material": "3bf1dfec17553b1948a1eb532397e9b709202bb7f03595bc0c785dc4abb1e5d6",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "982a7559d4e578cd3622cca34bb1461f634c5bfd2f91bf8ce8d3929b18da2c09",
+      "output_sha256": "f008287fe9988d46c2d2a8f50720225bab2000c2b7ff72472639a60c9ee6a4cb",
+      "answer": {
+        "observed": "提交为 0 ms，80 ms 收到响应头，150 ms 收到心跳，1,500 ms 收到首段文本，1,650 ms 客户端绘制。心跳至首段文本相隔 1,350 ms，收文至绘制相隔 150 ms。",
+        "decision": "响应头和心跳较早到达，说明连接已能传递事件，不能证明上游已生成文本。主要等待发生在客户端收文前，前端绘制并非主要延迟来源，仅看首字节会低估用户等待。",
+        "next": "按同一回执对齐入队、出队、上游首段发出、网关接收及转发的相对时间，逐段计算差额。若网关早收晚发，核查代理缓冲与刷新策略，并用预置回放复核各段耗时。",
+        "limits": "现有样本缺少排队、上游生成及网关转发的分段时间，无法确定具体根因。仅查预置脱敏样本，只保留事件类型和相对时间，不索取正文、不发起新调用，证据不足时停止归因。"
+      },
+      "marks": "+++",
+      "note": "首个正文到达时间为 1,500 毫秒，渲染又用了 150 毫秒。响应头、心跳和首字不能合并。没有上游时间戳，不能直接把等待归给模型。"
+    },
+    "T11": {
+      "id": "T11",
+      "kind": "sample",
+      "when": "2026-12-20T15:31:16.208+00:00",
+      "material": "1a14df1e71c9c3d9eece9b2cdfdab691e21a9475aea24b2d8810a9a434b273a1",
+      "agent": "Codex",
+      "version": "0.179.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "input_sha256": "b3412a18b5e3dbfd74de1f459b40615ee3ff820f1ae2f7b1a5cd1a1df9482e2e",
+      "output_sha256": "1dbb1906485f395e41667830ef317e0aaa64a51467d76ff479ba63203a469da4",
+      "answer": {
+        "observed": "UTC 23:59:50甲已入库，次日00:00:05发生乙，两条相隔15秒。乙延迟90秒入库，推算入库时刻为次日00:01:35。刷新后时间范围恢复为仅当天。",
+        "decision": "若按UTC当天筛选，甲会被排除，乙在00:01:35前尚未入库，列表可能暂空。刷新后跨日范围未保留，尚不能认定时区选错或日志丢失。",
+        "next": "核对界面时区，按回执日期记录查询条件，限定脱敏样本及UTC事件时间[甲日23:59:50,乙日00:01:36)。乙入库后重开应见甲乙各一条，刷新比对范围，若丢失则重填复核。",
+        "limits": "未给具体日期、站点时区、请求耗时、用量或账单，费用待核，不能按零计。仅查预置回放，恢复范围后若仍缺记录，需核对入库时间戳和索引状态，禁止重发推理。"
+      },
+      "marks": "+~+",
+      "note": "首查缺失分别受跨日筛选和 90 秒索引延迟影响。00:01:35 UTC 后按原范围应能找到两条。方案可以复现，样本中没有再次查询的返回记录。"
+    }
+  },
+  "searches": {
+    "openrouter": {
+      "code": 2,
+      "phrase": null,
+      "detail": "数字结果第 2 条是 Handling 429 errors，第 6 条是 Retry-After header。短语前 6 条为 Data API 和 SDK 相关内容，没有同一限流处理章节。",
+      "checks": {
+        "code": {
+          "at": "2026-12-20T15:21:04.040Z",
+          "site": "openrouter",
+          "searchOnly": true,
+          "term": "429",
+          "path": "/docs/quickstart",
+          "rows": [
+            {
+              "label": "429s",
+              "target": "/docs/guides/providers/traffic-routing",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "Handling 429 errors",
+              "target": "/docs/api_reference/limits",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "Safe retry on 429/5xx",
+              "target": "/docs/cookbook/building-agents/create-headless-agent",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "Limits",
+              "target": "/docs/guides/features/batch-api",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Default Routing",
+              "target": "/docs/guides/routing/provider-selection",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Retry-After header",
+              "target": "/docs/api_reference/errors-and-debugging",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            }
+          ],
+          "firstScreen": 6,
+          "noMatches": false,
+          "landing": {
+            "at": "2026-12-20T15:21:11.441Z",
+            "site": "openrouter",
+            "page": "/docs/api_reference/limits",
+            "hasFragment": true,
+            "has429": true,
+            "firstScreen429": true,
+            "hasPhrase": false,
+            "retryAfter": true,
+            "backoff": true,
+            "title": "API Credit & Rate Limits",
+            "rank": 2
+          }
+        },
+        "phrase": {
+          "at": "2026-12-20T15:21:23.272Z",
+          "site": "openrouter",
+          "searchOnly": true,
+          "term": "Too many requests",
+          "path": "/docs/api_reference/limits",
+          "rows": [
+            {
+              "label": "Rate limits",
+              "target": "/docs/cookbook/administration/data-api",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Errors",
+              "target": "/docs/client-sdks/go/sdks/apikeys/README",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Errors",
+              "target": "/docs/client-sdks/go/sdks/benchmarks/README",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Errors",
+              "target": "/docs/client-sdks/go/sdks/classifications/README",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Errors",
+              "target": "/docs/client-sdks/go/sdks/datasets/README",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Errors",
+              "target": "/docs/client-sdks/python/sdks/apikeys/README",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            }
+          ],
+          "firstScreen": 6,
+          "noMatches": false
+        }
+      }
+    },
+    "requesty": {
+      "code": 2,
+      "phrase": 1,
+      "detail": "数字结果第 1 条指向快速开始，第 2 条直达 Error Codes 的 Rate Limiting。短语将该节排到第 1。",
+      "checks": {
+        "code": {
+          "at": "2026-12-20T15:21:46.856Z",
+          "site": "requesty",
+          "searchOnly": true,
+          "term": "429",
+          "path": "/quickstart",
+          "rows": [
+            {
+              "label": "Got a 401, 402, 403, 404 or 429?",
+              "target": "/quickstart",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "Rate Limiting",
+              "target": "/features/error-codes",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Best practices",
+              "target": "/features/in-flight-rate-limits",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Handling Provider Rate Limits",
+              "target": "/features/api-limits",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "December 2, 2026",
+              "target": "/changelog",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "December 2, 2026",
+              "target": "/changelog/inference-api",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            }
+          ],
+          "firstScreen": 6,
+          "noMatches": false
+        },
+        "phrase": {
+          "at": "2026-12-20T15:22:05.801Z",
+          "site": "requesty",
+          "searchOnly": true,
+          "term": "Too many requests",
+          "path": "/quickstart",
+          "rows": [
+            {
+              "label": "Rate Limiting",
+              "target": "/features/error-codes",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Requests",
+              "target": "/frameworks/requests",
+              "hasSection": false,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Tool Performance",
+              "target": "/features/mcp-analytics",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Request Size Limits",
+              "target": "/features/request-size-limits",
+              "hasSection": false,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Tool Call Requests",
+              "target": "/features/tool-call-analytics",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "What to use instead",
+              "target": "/features/batch",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            }
+          ],
+          "firstScreen": 6,
+          "noMatches": false,
+          "landing": {
+            "at": "2026-12-21T00:06:57.681Z",
+            "site": "requesty",
+            "page": "/features/error-codes",
+            "hasFragment": true,
+            "has429": true,
+            "firstScreen429": true,
+            "hasPhrase": true,
+            "retryAfter": true,
+            "backoff": true,
+            "title": "Error Codes",
+            "rank": 1
+          }
+        }
+      }
+    },
+    "infron": {
+      "code": 7,
+      "phrase": 1,
+      "detail": "错误码页在数字结果里排第 7，首屏没有显示。短语将它移到第 1，打开即可看到 429。",
+      "checks": {
+        "code": {
+          "at": "2026-12-20T15:20:09.416Z",
+          "site": "infron",
+          "searchOnly": true,
+          "term": "429",
+          "path": "/docs",
+          "rows": [
+            {
+              "label": "Overview",
+              "target": "/docs/llm-apis/anthropic-compatible-api/overview",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "Overview",
+              "target": "/docs/llm-apis/openai-compatible-api/overview",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "Overview",
+              "target": "/docs/llm-apis/openresponses-api/overview",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "Provider Integration",
+              "target": "/docs/support/provider-integration",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "BYOK",
+              "target": "/docs/routing-and-gateway/byok",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "Batch",
+              "target": "/docs/overview/quickstart/batch",
+              "hasSection": true,
+              "screen": false,
+              "matched": true
+            },
+            {
+              "label": "Errors code",
+              "target": "/docs/llm-apis/api-guides/errors-code",
+              "hasSection": true,
+              "screen": false,
+              "matched": true
+            },
+            {
+              "label": "Create Speech",
+              "target": "/docs/media-apis/audio-apis/speech-api/create-speech",
+              "hasSection": true,
+              "screen": false,
+              "matched": true
+            },
+            {
+              "label": "Create A Transcription",
+              "target": "/docs/media-apis/audio-apis/transcriptions-api/create-a-transcription",
+              "hasSection": true,
+              "screen": false,
+              "matched": true
+            }
+          ],
+          "firstScreen": 5,
+          "noMatches": false
+        },
+        "phrase": {
+          "at": "2026-12-20T15:20:25.474Z",
+          "site": "infron",
+          "searchOnly": true,
+          "term": "Too many requests",
+          "path": "/docs",
+          "rows": [
+            {
+              "label": "Errors code",
+              "target": "/docs/llm-apis/api-guides/errors-code",
+              "hasSection": true,
+              "screen": true,
+              "matched": true
+            },
+            {
+              "label": "Request Tracking",
+              "target": "/docs/observability/request-tracking",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Anthropic SDK",
+              "target": "/docs/frameworks-and-integrations/anthropic-sdk-compatibility",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Service Tiers",
+              "target": "/docs/features/service-tiers",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Vercel AI SDK",
+              "target": "/docs/frameworks-and-integrations/vercel-ai-sdk",
+              "hasSection": true,
+              "screen": true,
+              "matched": false
+            },
+            {
+              "label": "Inference Provider Routing",
+              "target": "/docs/routing-and-gateway/inference-provider-routing",
+              "hasSection": true,
+              "screen": false,
+              "matched": false
+            },
+            {
+              "label": "Presets",
+              "target": "/docs/features/presets",
+              "hasSection": true,
+              "screen": false,
+              "matched": false
+            },
+            {
+              "label": "Zero Completion Insurance",
+              "target": "/docs/features/zero-completion-insurance",
+              "hasSection": true,
+              "screen": false,
+              "matched": false
+            },
+            {
+              "label": "Embedding",
+              "target": "/docs/overview/quickstart/embedding",
+              "hasSection": true,
+              "screen": false,
+              "matched": false
+            },
+            {
+              "label": "Zero Data Retention",
+              "target": "/docs/features/zero-data-retention",
+              "hasSection": true,
+              "screen": false,
+              "matched": false
+            }
+          ],
+          "firstScreen": 5,
+          "noMatches": false,
+          "landing": {
+            "at": "2026-12-20T15:20:32.003Z",
+            "site": "infron",
+            "page": "/docs/llm-apis/api-guides/errors-code",
+            "hasFragment": true,
+            "has429": true,
+            "firstScreen429": true,
+            "hasPhrase": true,
+            "retryAfter": false,
+            "backoff": false,
+            "title": "Errors code",
+            "rank": 1
+          }
+        }
+      }
+    }
+  }
+}

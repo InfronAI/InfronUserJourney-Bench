@@ -1,0 +1,4 @@
+{
+  "A": {"cache_read":"0.165", "quantization":"fp8", "byok":true},
+  "B": {"cache_read":"0.13", "quantization":"fp4", "byok":false}
+}

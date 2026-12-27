@@ -1,0 +1,22 @@
+{
+  "id":"WEB-ASTRA-20261216", "date":"2026-12-16", "model":"gpt-6.3-astra",
+  "driver":"本机 Codex 会话 · ego-browser", "context":"exposed", "status":"UNSCORED",
+  "goal":"在 Infron 公开页面核对普通版规格、Flex 缓存价格、BYOK 支持和 SDK 地址。",
+  "events":[
+    {"area":"模型详情","action":"打开 GLM 5.2 普通版详情并等待内容加载","source":"model","view":"选中 Standard，页面显示完整 ID、1M 上下文和 128K 最大输出。","facts":{"model":"z-ai/glm-5.2","context_label":"1M","output_label":"128K"}},
+    {"area":"供应商表格","action":"切换到 Flex，在提供方行区分折扣价和划线原价","source":"model","view":"每百万 tokens 的有效价按输入、输出、缓存读取排列。Baidu 为 $0.70、$2.20、$0.13。Alibaba 为 $0.66、$2.3106、$0.165。","facts":{"A":{"name":"Alibaba Cloud Int.(CN)","input":"0.66","output":"2.3106","cache_read":"0.165"},"B":{"name":"Baidu AI Cloud","input":"0.70","output":"2.20","cache_read":"0.13"}}},
+    {"area":"提供方详情","action":"打开 Baidu AI Cloud 的详情抽屉","source":"model","view":"SG，fp4，BYOK 不支持。最大输出显示 131.1K。","facts":{"provider":"B","region":"SG","quantization":"fp4","byok":false,"output_label":"131.1K"}},
+    {"area":"提供方详情","action":"关闭抽屉并打开 Alibaba Cloud Int.(CN) 的详情","source":"model","view":"CN，fp8，BYOK 支持。最大输出显示 128K。","facts":{"provider":"A","region":"CN","quantization":"fp8","byok":true,"output_label":"128K"}},
+    {"area":"接入文档","action":"关闭抽屉后进入 API Reference，查看 SDK 基础地址表","source":"docs","view":"OpenAI SDK 的基础地址包含 /v1，Anthropic SDK 不含 /v1。这里还列有完整端点路径。","facts":{"OpenAI":"https://llm.onerouter.pro/v1","Anthropic":"https://llm.onerouter.pro"}}
+  ],
+  "answers":[
+    {"task":"A1","evidence":1,"answer":{"model":"z-ai/glm-5.2","context":1000000,"fits":true}},
+    {"task":"A2","evidence":1,"answer":{"model":"z-ai/glm-5.2","context":1000000,"fits":false}},
+    {"task":"B1","evidence":2,"answer":{"provider":"A","usd":"0.89106"}},
+    {"task":"B2","evidence":2,"answer":{"provider":"B","usd":"2.90"}},
+    {"task":"M1","evidence":2,"answer":{"provider":"A","usd":"0.79206","saving_usd":"0.01394"}},
+    {"task":"M2","evidence":2,"answer":{"provider":"B","usd":"0.464","saving_usd":"0.03106"}},
+    {"task":"C1","evidence":5,"answer":{"base_url":"https://llm.onerouter.pro/v1"}},
+    {"task":"C2","evidence":5,"answer":{"base_url":"https://llm.onerouter.pro"}}
+  ]
+}

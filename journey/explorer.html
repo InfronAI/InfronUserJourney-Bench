@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Infron · 用户旅程评测</title>
+  <style>/*__STYLE__*/</style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><i aria-hidden="true"><b></b><b></b><b></b></i>Infron <span>Journey Bench</span></div>
+      <nav aria-label="报告视图">
+        <button data-view="library">场景库</button>
+        <button data-view="movies">录像库</button>
+        <button data-view="compare">批次对比</button>
+        <button data-view="walk">网页走查</button>
+      </nav>
+      <a class="button download" download href="interactions.csv">↓ &nbsp;导出交互 CSV</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="library">
+      <div class="heading">
+        <div><h1>用户旅程评测</h1><p id="caption"></p></div>
+        <label class="select-label">评测批次<select id="batch" aria-label="评测批次"></select></label>
+      </div>
+      <div id="stats" class="panel stats"></div>
+      <div id="scope" hidden></div>
+      <div class="workspace">
+        <aside class="panel">
+          <div class="find">
+            <input type="search" id="search" aria-label="搜索场景" placeholder="搜索场景、编号或角色">
+            <div id="filters"></div>
+          </div>
+          <div id="task-list"></div>
+        </aside>
+        <article class="panel" id="detail"></article>
+      </div>
+    </section>
+    <section id="movies" hidden>
+      <div class="heading">
+        <div><h1>网页交互录像</h1><p id="movie-count"></p></div>
+        <div class="row">
+          <a class="button" download href="recordings.csv">↓ 录像清单</a>
+          <a class="button" download href="ui-events.csv">↓ 网页操作 CSV</a>
+        </div>
+      </div>
+      <div class="movie-bar">
+        <input id="movie-query" type="search" aria-label="检索录像" placeholder="搜索题号、目标、请求号或运行编号">
+        <select id="movie-filter" aria-label="筛选录像">
+          <option value="best">每题一段</option>
+          <option value="all">全部录像</option>
+          <option value="original">首次录制</option>
+          <option value="again">单独复测</option>
+          <option value="user">有用户改口</option>
+          <option value="issues">有录制提示</option>
+          <option value="failed">失败或阻塞</option>
+        </select>
+        <span id="movie-match" class="muted" aria-live="polite"></span>
+      </div>
+      <p class="muted movie-note" id="movie-note"></p>
+      <div id="movie-grid"></div>
+    </section>
+    <section id="compare" hidden></section>
+    <section id="walk" hidden></section>
+  </main>
+  <div role="status" id="notice" hidden></div>
+  <!--__FILES__-->
+  <script type="application/json" id="data">__BENCHMARK_DATA__</script>
+  <script>/*__APP__*/</script>
+</body>
+</html>

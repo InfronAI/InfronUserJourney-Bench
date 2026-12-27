@@ -1,0 +1,1286 @@
+{
+  "format": "gateway-journeys-1",
+  "revision": "1.0.0",
+  "title": "AI 网关体验基准",
+  "locale": "zh-CN",
+  "language": "可以阅读中文与英文的技术资料。不得将语言偏好当作产品能力。",
+  "purpose": "从第一次发出请求到企业对账，验证用户能否完成可复查的工作。每项都允许采用作用相当的官方途径。",
+  "tracks": {
+    "build": "开发与接入",
+    "operate": "运行与排障",
+    "lead": "技术决策与协作",
+    "finance": "预算与对账",
+    "extra": "专项验证"
+  },
+  "phases": {
+    "first": "初次访问",
+    "return": "再次访问",
+    "routine": "日常使用",
+    "incident": "遇到问题"
+  },
+  "lanes": {
+    "public": "公开资料",
+    "workspace": "隔离工作区",
+    "live": "授权调用",
+    "extension": "专项验证"
+  },
+  "entries": {
+    "home": "官网首页",
+    "docs": "开发文档首页",
+    "catalog": "公开模型目录",
+    "account": "评测工作区首页",
+    "project": "预置项目入口",
+    "receipt": "预置请求回执",
+    "handoff": "同事交接链接",
+    "client": "本地示例工程",
+    "invoice": "预置账单周期"
+  },
+  "access": {
+    "public": "仅查阅公开页面，不发送推理请求",
+    "isolated": "只使用隔离的评测工作区和模拟业务数据",
+    "replay": "仅查阅预置的脱敏样本，不发起新调用",
+    "change": "仅在可还原的测试空间内操作，结束后核实恢复",
+    "call": "另行批准发送范围、次数和预算后，在隔离环境内执行",
+    "pair": "需两个独立的测试身份和隔离项目，禁止触及真实成员"
+  },
+  "devices": {
+    "desktop": {
+      "name": "桌面",
+      "width": 1440,
+      "height": 900,
+      "input": "指针与键盘"
+    },
+    "keyboard": {
+      "name": "纯键盘",
+      "width": 1440,
+      "height": 900,
+      "input": "仅键盘"
+    },
+    "mobile": {
+      "name": "手机视口",
+      "width": 390,
+      "height": 844,
+      "input": "窄屏触控仿真"
+    }
+  },
+  "controls": {
+    "entry": "从约定类型入口开始。官方文档、SDK、HTTP、控制台和官方导出均可作为等效依据。无公开目录时从文档首页找目录，若无文档首页则回到官网，记录替代起点。",
+    "selection": "所需能力由工作量定义。按当前公开目录的默认顺序，选第一款明确满足输入输出和长度要求的在售通用文本模型，保留当时的选择依据。不能因找不到某一品牌、变体或折扣而扣分。",
+    "workloads": "金额题比较能否完成估算和交代假设。不同模型、套餐或币种的原始金额不能用于排名。实调需另行匹配同一模型版本、计量、服务范围与预算，无法匹配则不比较。",
+    "route": "同题各站共享起点类型、可用信息、设备与操作预算。先用页面可见入口，再用站内检索。允许展开、目录内查找和官方链接，不得拼接答案地址、使用站外搜索或读取页面未显示的答案。记录尝试和返回。",
+    "budget": "公开题最多 8 次主动操作，含导航、返回、展开、切换和查询提交，阅读与滚动另计。最多两次查找，按题卡的关键词顺序。满足条件、明确边界、用尽可见的相关入口与查找或达到上限时停止。若因环境中断，保留原因，不能按未完成判。",
+    "scoring": "逐条核对三项条件。全部满足算完成，满足一到两项算部分完成，已按协议结束且一项也未找到算未完成。没执行、被外部条件拦截、证据不足和经证明不适用分开列出。",
+    "comparability": "只有同题同批、同角色设备和起点类型、同输入约束、执行证据齐全，且双方属于可评价结果时才进入配对。缺少能力不从总覆盖中消失。专项始终单列。公开资料结果不代表请求已成功。",
+    "stop": "不得记录账号、验证码、请求正文、客户数据、完整密钥和邀请地址。遇到验证、支付、授权或无法隔离的真实工作区须停止。未经单独授权不提交请求或保存配置。",
+    "evidence": "每条判断需引用步骤、可观察事实和来源。未找到仅表示在所列路径中未发现，只有明确的正式说明才能认定不提供。高标准是改进提示，不得改变及格条件。",
+    "ambiguity": "同一条件在两份适用资料中互相矛盾，记录分歧并转为待复核。功能明确不支持时记录范围缺口，不能根据搜索无结果推断不支持。",
+    "grading": "公开题只检验能否查到可执行的说明。产品明确公布不提供某个方案时，回答适用性问题可以达标，需实际操作的题另记能力缺口。核心每题单独报告，不折算综合分。",
+    "reading": "优先使用每个站点相应范围的官方入口。文内目录、可见导航和页面内查找是合法路线。浏览器文内定位不产生产品反馈，仅作阅读定位并记录。菜单结构不同可以走不同路径。",
+    "sampling": "每个站点每题每轮只保留一次完整评测。技术中断可以复录并标注。不得把多次有效结果挑优。三站顺序按题轮换。操作脚本可在勘查后重走路径，须注明非盲。",
+    "effort": "分别报告实际操作数、查找与返回次数。文档中对照和滚动算阅读，单独展示。动作数量仅描述已记录路径，不以脚本时长推断真人效率。无真人问卷时不评价满意度。",
+    "bias": "没有可识别的特定商品、厂商、页面文案、独家功能、促销和固定控件要求。换站后允许改变入口映射，禁止改动任务和条件。变更题面须升版并冻结新摘要。",
+    "friction": "标记绕路、前后矛盾、缺少说明和无结果等可观察阻力并定位到步骤。完成与绕路可以同时成立。不能用颜色美观、一次加载快慢或特定菜单的位置代替证据。"
+  },
+  "fixtures": {
+    "text": "模拟客服工单摘要。输入 1,000 token，期望输出 200 token，纯文本、普通时效、不含个人信息，不用缓存、批量或专享优惠。",
+    "client": "服务端已经能发送普通文本请求。调用方只能改访问地址、凭据、参数映射或官方适配层，不能在前端放密钥。",
+    "stream": "一个文本响应分三段送达。另附首段后断开的对照样本。样本只来自测试夹具，不中断真实服务。",
+    "limit": "脱敏记录含一次 429、发生时间和请求上下文。没有已承诺的重试时间。不得主动触发限流。",
+    "outage": "预置两条满足同一需求的可选路径。主路径不可用，备用路径受相同的预算与数据范围约束。使用演练记录，不制造线上故障。",
+    "receipts": "两组可区分的测试请求。项目甲和乙各有成功记录，另有一条没有产生有效答案的记录。保留时间、型号、账单口径和独立参考编号。",
+    "policy": "企业采购要求说明内容保存范围、保留期限、上游接收方及例外。未写明的内容必须标为未知。",
+    "roles": "准备管理员、开发者两个测试身份。开发者只能操作测试项目，不能修改统一支付方式或访问另一个项目。",
+    "projects": "两个隔离项目分别代表开发与生产。所有操作发生在沙盒，禁止更改真实生产服务。",
+    "cost": "当月有 100 美元等值的基础模型用量，不含税、促销与一次性抵扣。区分模型费、网关收费、支付手续费和实际现金支出。若按套餐收费，写明所用方案与假设。",
+    "ledger": "同一结算周期内有两笔测试项目成本 60 和 30、公共成本 10、充值 120、抵扣 5。单位为同一种货币。对账时分别看消耗、资金流与调整。",
+    "schedule": "同一 UTC 自然月。首次查看后隔一次会话重开，核对时区、起止和项目范围。",
+    "sample": "预置一对合规的纯文本输入与参考结果。只允许占位符或已授权的临时测试凭据。"
+  },
+  "roles": [
+    {
+      "id": "founder",
+      "job": "创业团队全栈开发",
+      "context": "产品只有两名工程师，自己兼顾部署和付费决策。",
+      "style": "先看最短的可运行例子，确认成本后再投入。",
+      "boundary": "不把密钥发给同事或放在浏览器端。不默认有试用额度。"
+    },
+    {
+      "id": "backend",
+      "job": "后端开发工程师",
+      "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+      "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+      "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+    },
+    {
+      "id": "ml",
+      "job": "应用 AI 工程师",
+      "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+      "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+      "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+    },
+    {
+      "id": "client",
+      "job": "产品端开发工程师",
+      "context": "负责网页端交互和服务端中转，关注用户等待与异常显示。",
+      "style": "先用接口例子理解事件，再验证中断恢复。",
+      "boundary": "不暴露后端凭据，不用线上用户请求制造故障。"
+    },
+    {
+      "id": "oncall",
+      "job": "值班开发工程师",
+      "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+      "style": "先排除不该重试的情况，再找限额范围和证据。",
+      "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+    },
+    {
+      "id": "support",
+      "job": "技术支持工程师",
+      "context": "处理企业工单。只应看到测试请求的必要信息。",
+      "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+      "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+    },
+    {
+      "id": "platform",
+      "job": "平台与可靠性工程师",
+      "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+      "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+      "boundary": "只能看说明、预览草稿和使用演练样本。"
+    },
+    {
+      "id": "cto",
+      "job": "CTO · 技术决策人",
+      "context": "产品准备从小团队试用转向企业采购。月底需要给客户书面答复。",
+      "style": "区分营销承诺、正式条款和当前配置，优先核对例外。",
+      "boundary": "仅使用公开材料和测试策略。证据不足时不作合规承诺。"
+    },
+    {
+      "id": "lead",
+      "job": "企业技术负责人",
+      "context": "带领跨部门研发团队，同时负责入职、轮岗和最小权限审批。",
+      "style": "按角色核对实际权限，区分管理权限和调用权限。",
+      "boundary": "不邀请真实成员，不给真实组织变更权限。"
+    },
+    {
+      "id": "startup",
+      "job": "初创公司技术合伙人",
+      "context": "三名开发者要服务两个付费客户，共用一套后端，财务按项目核算。",
+      "style": "尽量复用基础设施，优先找低维护成本的隔离办法。",
+      "boundary": "不改生产策略，不保留客户标识或原始内容。"
+    },
+    {
+      "id": "fp",
+      "job": "财务负责人 · 预算管理",
+      "context": "负责小公司现金流和月度预算，不具备编写程序的经验。",
+      "style": "先看面向购买者的报价，再核实收费条件和例外。",
+      "boundary": "仅查看方案和预览草稿。不购买、不充值、不保存限额。"
+    },
+    {
+      "id": "finance",
+      "job": "财务分析与采购专员",
+      "context": "每月汇总不同成本中心的用量，交给审计和项目负责人。",
+      "style": "优先使用可下载报表与清晰的计量说明，需要能复算。",
+      "boundary": "不打开真实付款信息。只使用已脱敏的账期与票据样本。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "first-value",
+      "track": "build",
+      "name": "第一次接入",
+      "story": "两人团队要在当天做出可演示的版本。先判断试用门槛，再验证首次请求和交接。",
+      "icon": "spark",
+      "tasks": [
+        "G01",
+        "G02",
+        "G03"
+      ]
+    },
+    {
+      "id": "migration",
+      "track": "build",
+      "name": "迁移已有服务",
+      "story": "已有应用要换网关。后端需要一份可核对的改动清单和退回旧配置的办法。",
+      "icon": "code",
+      "tasks": [
+        "G04",
+        "G05",
+        "G06"
+      ]
+    },
+    {
+      "id": "selection",
+      "track": "build",
+      "name": "模型选型与估算",
+      "story": "客服系统需要低成本摘要。选择须有可执行标识、明确单位与可复算价格。",
+      "icon": "search",
+      "tasks": [
+        "G07",
+        "G08",
+        "G09"
+      ]
+    },
+    {
+      "id": "stream",
+      "track": "build",
+      "name": "交互式响应",
+      "story": "面向客户的聊天功能需要边生成边展示，并能识别只返回了一半的答案。",
+      "icon": "film",
+      "tasks": [
+        "G10",
+        "G11",
+        "G12"
+      ]
+    },
+    {
+      "id": "rate",
+      "track": "operate",
+      "name": "限流与恢复",
+      "story": "上线高峰期出现间歇失败。先处理当前告警，再提出可复核的容量计划。",
+      "icon": "alert",
+      "tasks": [
+        "G13",
+        "G14",
+        "G15"
+      ]
+    },
+    {
+      "id": "trace",
+      "track": "operate",
+      "name": "单次请求排障",
+      "story": "客户问一条请求为什么变慢或变贵。开发者要复原经过，给出有边界的解释。",
+      "icon": "search",
+      "tasks": [
+        "G16",
+        "G17",
+        "G18"
+      ]
+    },
+    {
+      "id": "resilience",
+      "track": "operate",
+      "name": "可用性与回退",
+      "story": "主服务临时不可用，团队希望恢复请求，同时守住成本和数据范围。",
+      "icon": "branch",
+      "tasks": [
+        "G19",
+        "G20",
+        "G21"
+      ]
+    },
+    {
+      "id": "trust",
+      "track": "lead",
+      "name": "企业采购与数据处理",
+      "story": "CTO 要向客户说明真实数据流与未决问题，决定哪些业务可以试点。",
+      "icon": "book",
+      "tasks": [
+        "G22",
+        "G23",
+        "G24"
+      ]
+    },
+    {
+      "id": "access",
+      "track": "lead",
+      "name": "成员权限与交接",
+      "story": "技术负责人要让新同事能调试，也要保证财务权限和其他项目不会一并开放。",
+      "icon": "users",
+      "tasks": [
+        "G25",
+        "G26",
+        "G27"
+      ]
+    },
+    {
+      "id": "growth",
+      "track": "lead",
+      "name": "从试用到多项目",
+      "story": "初创公司开始服务多个 B2B 客户。技术负责人需要把用量、凭据和风险边界分开。",
+      "icon": "grid",
+      "tasks": [
+        "G28",
+        "G29",
+        "G30"
+      ]
+    },
+    {
+      "id": "budget",
+      "track": "finance",
+      "name": "报价与预算控制",
+      "story": "财务负责人要估计下月现金需求，并弄清提醒、限额和停机之间的区别。",
+      "icon": "wallet",
+      "tasks": [
+        "G31",
+        "G32",
+        "G33"
+      ]
+    },
+    {
+      "id": "books",
+      "track": "finance",
+      "name": "月结与成本归集",
+      "story": "财务要交一份对得上总账的月结材料，不能把充值、抵扣和实际消耗混为一笔。",
+      "icon": "list",
+      "tasks": [
+        "G34",
+        "G35",
+        "G36"
+      ]
+    },
+    {
+      "id": "advanced",
+      "track": "extra",
+      "name": "开发者进阶能力",
+      "story": "只有在业务确有需求、产品明确支持且前提对齐时，分别复核下列能力。",
+      "icon": "code",
+      "tasks": [
+        "X01",
+        "X02",
+        "X03"
+      ]
+    },
+    {
+      "id": "enterprise",
+      "track": "extra",
+      "name": "企业专项能力",
+      "story": "这些需求依赖采购范围和部署方案。它们单独展示，不参与通用任务的完成统计。",
+      "icon": "users",
+      "tasks": [
+        "X04",
+        "X05",
+        "X06"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "G01",
+      "scene": "first-value",
+      "role": "founder",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "home",
+      "access": "public",
+      "fixture": "sample",
+      "title": "从首页找到可运行的起点",
+      "goal": "同事只发来官网。准备一份可以交给后端的首次文本请求，说明在哪里拿凭据，暂时不运行。",
+      "criteria": [
+        "找到获取或配置访问凭据的指引",
+        "找到请求目标与认证方式",
+        "找到带模型选择和文本输入的完整示例"
+      ],
+      "alternative": "官方 SDK 初始化、HTTP 示例或可导出的官方请求都可以。",
+      "bar": "从首页沿清晰入口就能拿到一份上下文完整、可复制且不含真密钥的示例。",
+      "search": [
+        "quickstart",
+        "authentication"
+      ]
+    },
+    {
+      "id": "G02",
+      "scene": "first-value",
+      "role": "founder",
+      "phase": "first",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "account",
+      "access": "change",
+      "fixture": "projects",
+      "title": "安全准备第一个测试项目",
+      "goal": "为演示准备独立可撤回的访问范围。确认凭据归属及费用影响，在无权限时停止。",
+      "criteria": [
+        "识别当前操作身份及费用承担方",
+        "为测试项目准备隔离的授权方式",
+        "确认撤销入口并清理本次临时授权"
+      ],
+      "alternative": "受管令牌、项目身份或短期授权均可，无须生成长期密钥。",
+      "bar": "第一次授权前就能看到权限范围、潜在费用与回收办法。"
+    },
+    {
+      "id": "G03",
+      "scene": "first-value",
+      "role": "founder",
+      "phase": "return",
+      "lane": "live",
+      "device": "desktop",
+      "entry": "client",
+      "access": "call",
+      "fixture": "sample",
+      "title": "拿到第一个可确认的答案",
+      "goal": "在获准的低成本范围内只发一条无敏感信息的请求，把成功证据交给同事。",
+      "criteria": [
+        "配置可用的测试身份和模型",
+        "得到可读且与问题相关的响应",
+        "用该次用量或回执确认成功并说明费用口径"
+      ],
+      "alternative": "本地 SDK、标准客户端或服务端控制台均可，保留来源对应关系。",
+      "bar": "首次响应能直接带回用量和可追溯的标记，复制示例时不必暴露凭据。",
+      "prior": "G02"
+    },
+    {
+      "id": "G04",
+      "scene": "migration",
+      "role": "backend",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "docs",
+      "access": "public",
+      "fixture": "client",
+      "title": "列出迁移所需的最小改动",
+      "goal": "保留现有应用的文本对话逻辑，查明要改的连接、凭据与请求字段，并核对从哪里读取答案。",
+      "criteria": [
+        "明确服务地址或客户端初始化的变化",
+        "确认鉴权和目标模型如何传入",
+        "找到响应中读取文本的字段或方法"
+      ],
+      "alternative": "可使用兼容接口、替换客户端或官方适配器。无需特定编程语言。",
+      "bar": "对照示例在一处说明迁移前后差异，并指出不兼容的行为。",
+      "search": [
+        "migration",
+        "chat completions"
+      ]
+    },
+    {
+      "id": "G05",
+      "scene": "migration",
+      "role": "backend",
+      "phase": "return",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "client",
+      "access": "isolated",
+      "fixture": "client",
+      "title": "在本地准备可回退的改动",
+      "goal": "把迁移写成一份可验证的本地配置差异，保留原服务的恢复路径。",
+      "criteria": [
+        "隔离测试与线上配置",
+        "用占位凭据映射必要字段",
+        "离线切回旧配置并验证无残留"
+      ],
+      "alternative": "环境变量、配置文件、依赖注入或部署参数均可。",
+      "bar": "一次可审查的变更就能试用和回退，无须重写业务代码。",
+      "prior": "G04"
+    },
+    {
+      "id": "G06",
+      "scene": "migration",
+      "role": "backend",
+      "phase": "incident",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "replay",
+      "fixture": "client",
+      "title": "定位凭据配置错误",
+      "goal": "部署后只有测试环境出现认证错误。依据已有失败记录区分凭据错误和访问范围不够。",
+      "criteria": [
+        "识别失败发生在哪一层",
+        "依据可见证据区分身份与授权问题",
+        "给出一项不暴露秘密的修正及验证方法"
+      ],
+      "alternative": "诊断文档、控制台提示或已有日志都可作为依据。",
+      "bar": "错误提示能直接引导检查环境与授权范围，无需盲目换密钥。"
+    },
+    {
+      "id": "G07",
+      "scene": "selection",
+      "role": "ml",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "catalog",
+      "access": "public",
+      "fixture": "text",
+      "title": "为一条客服摘要估价",
+      "goal": "选择符合样例的文本模型，写下调用标识、计价单位和一条摘要的估计成本。",
+      "criteria": [
+        "定位能承接样例的模型及调用标识",
+        "核实输入、输出的单价与单位或等效的计费规则",
+        "依据样例给出可复算的单次成本或明确的价格边界"
+      ],
+      "alternative": "可用目录、官方报价表、价格计算器或收费公式。按请求或套餐计费的产品也能给出边界。",
+      "bar": "从选型处即可带走可调用标识与计算依据，清楚标注适用范围。",
+      "search": [
+        "models",
+        "pricing"
+      ]
+    },
+    {
+      "id": "G08",
+      "scene": "selection",
+      "role": "ml",
+      "phase": "return",
+      "lane": "workspace",
+      "device": "keyboard",
+      "entry": "handoff",
+      "access": "replay",
+      "fixture": "text",
+      "title": "复查同事交接的选型",
+      "goal": "只拿到同事的选型记录，用键盘确认适用范围和当期计价，回到原来的选择。",
+      "criteria": [
+        "只用键盘定位记录对应的目标",
+        "核对选型条件和价格版本",
+        "关闭详情后能辨认原选择并继续浏览"
+      ],
+      "alternative": "允许浏览器查找、原生目录导航或站内搜索。",
+      "bar": "焦点始终可见，关闭浮层后焦点回到原触发处。",
+      "prior": "G07"
+    },
+    {
+      "id": "G09",
+      "scene": "selection",
+      "role": "ml",
+      "phase": "incident",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "replay",
+      "fixture": "text",
+      "title": "替换不再可用的模型",
+      "goal": "收到停用提示，选择能接替同一摘要工作量的目标，说明上线前还要验证什么。",
+      "criteria": [
+        "确认旧型号不可用的证据和影响范围",
+        "定位满足工作量的替代项及费用差异",
+        "给出切换和回滚前的验证清单"
+      ],
+      "alternative": "公告、目录状态、迁移指南或原错误中的替代建议均可。",
+      "bar": "停用提示提供可追踪的生效时间、替代方案和迁移风险。"
+    },
+    {
+      "id": "G10",
+      "scene": "stream",
+      "role": "client",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "docs",
+      "access": "public",
+      "fixture": "stream",
+      "title": "区分逐段输出和完整响应",
+      "goal": "为客服界面准备逐段渲染方案。找出怎样开启、读取片段，以及怎样确认回复已经结束。",
+      "criteria": [
+        "找到启用增量响应的方法",
+        "定位读取文本片段的数据结构或调用方式",
+        "找到正常结束的标记、事件或迭代结束条件"
+      ],
+      "alternative": "事件流、异步迭代器、回调或文档化的增量协议均可。",
+      "bar": "同一例子清楚区分首段到达、正常结束和链路中断。",
+      "search": [
+        "streaming",
+        "stream"
+      ]
+    },
+    {
+      "id": "G11",
+      "scene": "stream",
+      "role": "client",
+      "phase": "return",
+      "lane": "live",
+      "device": "desktop",
+      "entry": "client",
+      "access": "call",
+      "fixture": "sample",
+      "title": "验证一轮逐段响应",
+      "goal": "获准后发一条简短请求，演示从首段到收尾的过程并说明用量在哪个阶段可见。",
+      "criteria": [
+        "确认使用指定的增量模式",
+        "观察到实际分段与正确的文本组装",
+        "确认结束状态并交代用量依据"
+      ],
+      "alternative": "可用 SDK 事件、服务端日志或官方调试视图。",
+      "bar": "能在同一调试入口关联首段、结束和最终用量。",
+      "prior": "G10"
+    },
+    {
+      "id": "G12",
+      "scene": "stream",
+      "role": "client",
+      "phase": "incident",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "client",
+      "access": "replay",
+      "fixture": "stream",
+      "title": "半句话之后断开了",
+      "goal": "根据提供的两个样本，决定哪些内容能标为完成，怎样避免重复生成或重复计费。",
+      "criteria": [
+        "能区分正常结束与异常中止",
+        "指出最后一段可靠的输出或状态",
+        "说明安全恢复条件和费用未知项"
+      ],
+      "alternative": "可以用客户端事件、服务端记录或官方恢复建议。",
+      "bar": "中断原因、已收到内容与是否应重试可以分开核实。"
+    },
+    {
+      "id": "G13",
+      "scene": "rate",
+      "role": "oncall",
+      "phase": "incident",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "docs",
+      "access": "public",
+      "fixture": "limit",
+      "title": "遇到 429，应该等多久",
+      "goal": "一条请求返回 429。查官方指引，给出可能的限制范围和可以安全执行的下一步。",
+      "criteria": [
+        "确认状态码与限流的对应关系",
+        "找到至少一个可核对的限额维度或来源",
+        "找到官方恢复建议或可用的等待信号"
+      ],
+      "alternative": "等待窗口、明确的退避建议、响应提示或确认配额后再试均可。没有特定响应头也能完成。",
+      "bar": "错误说明直接指向限制来源和可操作的恢复建议，避免无意义地重复调用。",
+      "search": [
+        "429",
+        "rate limits"
+      ]
+    },
+    {
+      "id": "G14",
+      "scene": "rate",
+      "role": "oncall",
+      "phase": "incident",
+      "lane": "workspace",
+      "device": "mobile",
+      "entry": "handoff",
+      "access": "replay",
+      "fixture": "limit",
+      "title": "手机上追查异常时段",
+      "goal": "在手机上核对同事发来的故障样本，确认哪些请求被影响，写下仍需回到电脑核对的事项。",
+      "criteria": [
+        "找到交接所指的时间与服务范围",
+        "确认失败数量及对应的总请求基数或可推导数据",
+        "在窄屏上读全关键信息并保存可复查的路径"
+      ],
+      "alternative": "手机网页、可阅读的导出或官方移动端均可。",
+      "bar": "窄屏无需反复横移就能读清错误、时间窗和基数。"
+    },
+    {
+      "id": "G15",
+      "scene": "rate",
+      "role": "oncall",
+      "phase": "routine",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "replay",
+      "fixture": "limit",
+      "title": "提出下一次高峰的容量计划",
+      "goal": "根据同一时间窗的已用容量和限制，判断是否需要扩容，留下负责人可复核的依据。",
+      "criteria": [
+        "核对约束维度和统计窗口",
+        "把同条件的实际用量与限制进行比较",
+        "说明余量和可采取的措施，未提交变更"
+      ],
+      "alternative": "可用控制台、用量接口、合同限额或提供方说明。",
+      "bar": "容量读数和限额共用单位与时间窗，可直接交接。",
+      "prior": "G14"
+    },
+    {
+      "id": "G16",
+      "scene": "trace",
+      "role": "support",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "docs",
+      "access": "public",
+      "fixture": "receipts",
+      "title": "设计一次请求的追踪记录",
+      "goal": "服务上线前，确定业务日志应存什么，才能把一次调用同它的实际执行和用量对应起来。",
+      "criteria": [
+        "找到可用于关联单次调用的标记或检索线索",
+        "找到对应的实际执行目标或执行状态",
+        "找到单次用量或费用的读取方法"
+      ],
+      "alternative": "响应字段、查询接口、官方追踪集成或可检索的记录均可。",
+      "bar": "一份响应或一个链接就能把执行目标和用量关联起来，并说明哪些字段应脱敏。",
+      "search": [
+        "usage",
+        "logs"
+      ]
+    },
+    {
+      "id": "G17",
+      "scene": "trace",
+      "role": "support",
+      "phase": "routine",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "receipt",
+      "access": "replay",
+      "fixture": "receipts",
+      "title": "从两组样本中定位一条慢请求",
+      "goal": "只凭客户允许分享的线索，找出对应请求，解释耗时是否发生在模型处理前。",
+      "criteria": [
+        "将检索范围缩小到唯一目标",
+        "核实时间、执行状态和耗时口径",
+        "区分可归因时间与无法确认的时间"
+      ],
+      "alternative": "筛选、只读查询或脱敏导出均可。",
+      "bar": "单条记录同时解释总耗时、首段时间与上游时间的区别。",
+      "prior": "G16"
+    },
+    {
+      "id": "G18",
+      "scene": "trace",
+      "role": "support",
+      "phase": "incident",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "replay",
+      "fixture": "receipts",
+      "title": "从查不到记录恢复",
+      "goal": "同事留下了错误的时间范围。找回指定的测试调用，检查交接给下一班的人能否复现。",
+      "criteria": [
+        "发现导致空结果的筛选条件",
+        "纠正范围并重新找到已知记录",
+        "重开交接材料仍能核对同一条记录"
+      ],
+      "alternative": "分享脱敏链接、复制明确筛选步骤或导出最小记录均可。",
+      "bar": "空状态指出当前条件并提供可逆的恢复操作。"
+    },
+    {
+      "id": "G19",
+      "scene": "resilience",
+      "role": "platform",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "docs",
+      "access": "public",
+      "fixture": "outage",
+      "title": "主服务不可用时会发生什么",
+      "goal": "下周要做连续性评审。查明一次失败后是否会换执行目标，谁能控制替代范围。",
+      "criteria": [
+        "明确失败时默认行为或触发条件",
+        "找到限定替代目标或禁止替代的方式",
+        "能说明如何确认最终执行目标或最终失败"
+      ],
+      "alternative": "自动回退、显式候选清单或官方支持的客户端控制都算。默认拒绝替代也可成立。",
+      "bar": "在同一份说明中解释触发条件、约束继承和最终执行证据。",
+      "search": [
+        "fallback",
+        "routing"
+      ]
+    },
+    {
+      "id": "G20",
+      "scene": "resilience",
+      "role": "platform",
+      "phase": "return",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "change",
+      "fixture": "outage",
+      "title": "预演一条有约束的替代路径",
+      "goal": "检查草稿能否在不扩大既定地区和预算的前提下切到备用路径，取消后复核。",
+      "criteria": [
+        "明确主路径、备用路径及优先顺序",
+        "核实两条路径遵循相同的限制",
+        "取消后确认没有改变原配置"
+      ],
+      "alternative": "配置预览、策略模拟器或离线校验均可。拒绝不符合约束的候选同样有效。",
+      "bar": "提交前即可解释某候选不符合约束的原因。",
+      "prior": "G19"
+    },
+    {
+      "id": "G21",
+      "scene": "resilience",
+      "role": "platform",
+      "phase": "incident",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "receipt",
+      "access": "replay",
+      "fixture": "outage",
+      "title": "复盘一次演练中的切换",
+      "goal": "复原主路径不可用后的一次演练。指出最终响应来自哪里，哪些尝试实际产生了用量。",
+      "criteria": [
+        "核对同一请求的尝试顺序",
+        "确认终态与实际执行目标",
+        "分辨发生过的尝试与已确认的计费用量"
+      ],
+      "alternative": "审计记录、日志、追踪事件或一组可关联的响应均可。",
+      "bar": "能看清每次尝试的原因和费用归属，不必猜测重复收费。"
+    },
+    {
+      "id": "G22",
+      "scene": "trust",
+      "role": "cto",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "home",
+      "access": "public",
+      "fixture": "policy",
+      "title": "客户输入会被保存吗",
+      "goal": "给企业客户准备一段有出处的说明。分别回答网关和上游如何处理输入输出，以及保留的例外。",
+      "criteria": [
+        "找到网关对请求或响应内容的处理说明",
+        "找到关于上游接收或处理范围的说明",
+        "找到保留期限、条件或例外的明确依据"
+      ],
+      "alternative": "隐私政策、技术安全文档、正式处理协议和公开控制说明均可。有明确条件的保留与不保留同等可答。",
+      "bar": "从数据流入口能定位适用条款、例外、变更日期与控制边界。",
+      "search": [
+        "privacy",
+        "data retention"
+      ]
+    },
+    {
+      "id": "G23",
+      "scene": "trust",
+      "role": "cto",
+      "phase": "return",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "isolated",
+      "fixture": "policy",
+      "title": "评估受限数据能否进入试点",
+      "goal": "核对工作区的真实配置与采购要求，给出可以试点、需要补证或不允许的决定。",
+      "criteria": [
+        "确认处理范围与当前生效对象",
+        "逐项对照上游、存储和例外",
+        "给出带依据的结论及仍待核实的风险"
+      ],
+      "alternative": "配置说明、合同限制、项目策略或正式回复均可。明确不满足条件也是有效结论。",
+      "bar": "默认规则、继承来源与例外能在一处复核。",
+      "prior": "G22"
+    },
+    {
+      "id": "G24",
+      "scene": "trust",
+      "role": "cto",
+      "phase": "routine",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "isolated",
+      "fixture": "projects",
+      "title": "准备一份服务退出清单",
+      "goal": "企业客户要求保留迁移能力。盘点如何导出必要记录、切换应用和撤销访问，保留未决事项。",
+      "criteria": [
+        "界定可带走的配置或用量及限制",
+        "明确切换入口和回退方案",
+        "核实撤销授权与历史数据处理的后果"
+      ],
+      "alternative": "可组合导出、文档、接口和书面流程，不实际删除数据。",
+      "bar": "在执行不可逆操作前能了解影响范围、恢复窗口和责任人。"
+    },
+    {
+      "id": "G25",
+      "scene": "access",
+      "role": "lead",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "docs",
+      "access": "public",
+      "fixture": "roles",
+      "title": "让开发者接入但不能管理付款",
+      "goal": "在发出邀请前查清怎样给开发者调用权限，同时保留付款管理权。找出权限收回办法。",
+      "criteria": [
+        "定位能发起授权的身份与方式",
+        "确认调用与管理付款的权限能否区分",
+        "找到撤回对应访问权的方法"
+      ],
+      "alternative": "成员角色、项目授权、受限凭据或正式审批流程均可。无需某种固定角色名称。",
+      "bar": "授权前看得见默认权限和撤销范围，调用与财务权责清晰。",
+      "search": [
+        "roles",
+        "permissions"
+      ]
+    },
+    {
+      "id": "G26",
+      "scene": "access",
+      "role": "lead",
+      "phase": "return",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "pair",
+      "fixture": "roles",
+      "title": "验证两种身份看到的范围",
+      "goal": "用两名测试成员交叉核对开发项目、另一项目和账单的实际可见范围。",
+      "criteria": [
+        "从管理员视角确认拟定范围",
+        "从开发者视角验证预期操作可达",
+        "确认超出范围的操作不可用或有明确审批条件"
+      ],
+      "alternative": "预置沙盒成员、官方模拟身份或预置权限预览均可，不能套用生产用户。",
+      "bar": "成员自己能看懂权限来源和缺权时的办理途径。",
+      "prior": "G25"
+    },
+    {
+      "id": "G27",
+      "scene": "access",
+      "role": "lead",
+      "phase": "incident",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "pair",
+      "fixture": "roles",
+      "title": "交接后确认旧访问已经失效",
+      "goal": "模拟承包商离开，核对一项预置的失效授权是否还影响团队其他服务。",
+      "criteria": [
+        "识别原授权范围与失效时点",
+        "确认旧访问的失效证据",
+        "确认不相关的授权与服务未受影响"
+      ],
+      "alternative": "用测试授权历史、管理事件或审批回执核对，不需真实停用成员。",
+      "bar": "交接说明能区分个人授权、共享身份和仍在运行的服务。"
+    },
+    {
+      "id": "G28",
+      "scene": "growth",
+      "role": "startup",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "docs",
+      "access": "public",
+      "fixture": "projects",
+      "title": "拆分两个项目的调用和费用",
+      "goal": "在两条产品线共用网关之前，找出如何区分它们的请求、查看各自用量并限制其中一条。",
+      "criteria": [
+        "定位可区分项目的身份或归属字段",
+        "确认如何按同一维度查看用量",
+        "找到限制单个范围的方式或明确的作用边界"
+      ],
+      "alternative": "可以用项目、独立凭据、标签、账户或可审计的归属规则，三步需指向同一范围。",
+      "bar": "创建范围时就能预览费用归属、上限和生效对象。",
+      "search": [
+        "projects",
+        "usage limits"
+      ]
+    },
+    {
+      "id": "G29",
+      "scene": "growth",
+      "role": "startup",
+      "phase": "return",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "change",
+      "fixture": "projects",
+      "title": "新建测试范围后安全退出",
+      "goal": "草拟一条仅用于试验的成本边界。查明额度归谁、到期如何处理，结束时不保存。",
+      "criteria": [
+        "确认测试范围和生产范围没有混淆",
+        "核实草稿上限的单位、周期和生效对象",
+        "取消并检查原配置未变"
+      ],
+      "alternative": "隔离工作区的草稿、官方模拟器或可回滚的离线配置均可。",
+      "bar": "用户不必从地址或密钥名称猜测当前环境。",
+      "prior": "G28"
+    },
+    {
+      "id": "G30",
+      "scene": "growth",
+      "role": "startup",
+      "phase": "routine",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "replay",
+      "fixture": "receipts",
+      "title": "解释跨项目的费用差异",
+      "goal": "两位同事看到不同的数字。统一项目、时间与口径后说明差异，给出可重复的核对方法。",
+      "criteria": [
+        "找到两边当前身份、范围和周期",
+        "统一统计范围并分别定位归属",
+        "重开筛选或导出后能重复得到相同解释"
+      ],
+      "alternative": "项目切换、分组报表、导出查询或日志归集均可。",
+      "bar": "跨标签和深链接明确显示上下文，切换后不残留过期项目。"
+    },
+    {
+      "id": "G31",
+      "scene": "budget",
+      "role": "fp",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "home",
+      "access": "public",
+      "fixture": "cost",
+      "title": "一百美元用量要准备多少钱",
+      "goal": "为下月估算资金需求。写明模型用量以外的收费、触发条件和算式，缺少公开数字时指出缺口。",
+      "criteria": [
+        "找到适用方案与基础用量的计费依据",
+        "核实平台附加费和付款环节费用或明确免收条件",
+        "给出同一口径下可复算的合计、区间或有出处的询价边界"
+      ],
+      "alternative": "按量、订阅、预付、自带服务商账户与销售报价都可。分清未知费用和零费用。",
+      "bar": "能区分账面消耗、实际支付与可用余额，并给出完整示例。",
+      "search": [
+        "pricing",
+        "fees"
+      ]
+    },
+    {
+      "id": "G32",
+      "scene": "budget",
+      "role": "fp",
+      "phase": "return",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "change",
+      "fixture": "projects",
+      "title": "超支前是提醒还是会停用",
+      "goal": "给负责人拟定试验项目月度预算，查清达到阈值会发生什么、怎样恢复，不保存设置。",
+      "criteria": [
+        "明确限额覆盖对象与重置周期",
+        "区分通知、限制和停止服务的实际后果",
+        "确认恢复方法并核实没有留下改动"
+      ],
+      "alternative": "预览策略、预算规则、使用配额、余额控制或正式限制说明都可。",
+      "bar": "提交前能模拟触发后果，明确提醒对象和停用影响。",
+      "prior": "G31"
+    },
+    {
+      "id": "G33",
+      "scene": "budget",
+      "role": "fp",
+      "phase": "incident",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "project",
+      "access": "replay",
+      "fixture": "receipts",
+      "title": "解释本周支出突然增加",
+      "goal": "针对样本中的一次费用上升，对比两段等长周期，解释增长来自调用量、单价还是其他项目。",
+      "criteria": [
+        "统一周期长度、时间边界与币种",
+        "把差异拆到可复查的项目或用量",
+        "区分有证据的原因和待验证因素"
+      ],
+      "alternative": "允许下载脱敏记录后复算，也可直接用原生趋势与分组。",
+      "bar": "能够从异常点保留上下文下钻到原始依据。"
+    },
+    {
+      "id": "G34",
+      "scene": "books",
+      "role": "finance",
+      "phase": "first",
+      "lane": "public",
+      "device": "desktop",
+      "entry": "docs",
+      "access": "public",
+      "fixture": "schedule",
+      "title": "月底要交哪些对账凭证",
+      "goal": "给第一次结账的同事写操作说明，分别定位消费明细、账期和付款凭证的取得方法。",
+      "criteria": [
+        "找到可核对用量或消耗金额的来源",
+        "说明怎样限定账期并取出可复核的记录",
+        "找到支付凭证、发票或正式结算依据的获取途径"
+      ],
+      "alternative": "原生报表、官方导出、可交接的查询接口或财务支持渠道均可。外部结算需交代由谁出具。",
+      "bar": "明细、资金流和正式票据可按同一周期互相核对。",
+      "search": [
+        "billing",
+        "invoices"
+      ]
+    },
+    {
+      "id": "G35",
+      "scene": "books",
+      "role": "finance",
+      "phase": "routine",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "invoice",
+      "access": "replay",
+      "fixture": "ledger",
+      "title": "把项目成本与现金流分开",
+      "goal": "分开核算两个项目、公共成本、充值和抵扣。说明每个数字能否回到原始材料。",
+      "criteria": [
+        "核对两项目和公共消耗的总额",
+        "分别列出充值和抵扣，不重复计入消耗",
+        "把差额与原始记录或未知项逐项对应"
+      ],
+      "alternative": "允许用表格离线复算。不能用预算上限或余额替代实际成本。",
+      "bar": "单独呈现公共成本和调整项，并有明确的期间与舍入口径。",
+      "prior": "G34"
+    },
+    {
+      "id": "G36",
+      "scene": "books",
+      "role": "finance",
+      "phase": "return",
+      "lane": "workspace",
+      "device": "desktop",
+      "entry": "handoff",
+      "access": "replay",
+      "fixture": "schedule",
+      "title": "让下个月的同事复用账期",
+      "goal": "同事只拿到上月脱敏材料。重建相同范围，复核总额并检查交接是否带出了个人信息。",
+      "criteria": [
+        "复原时区、账期和项目范围",
+        "重复核算并明确可接受的舍入差异",
+        "核实交接材料没有客户标识或请求正文"
+      ],
+      "alternative": "可复用筛选链接、报表模板、只读说明或导出均可。",
+      "bar": "原始口径和范围可以与报表一起被复核，无须猜测默认筛选。",
+      "prior": "G35"
+    },
+    {
+      "id": "X01",
+      "scene": "advanced",
+      "role": "ml",
+      "phase": "return",
+      "lane": "extension",
+      "device": "desktop",
+      "entry": "client",
+      "access": "replay",
+      "fixture": "sample",
+      "title": "约束输出结构",
+      "goal": "从预置响应判断如何保证三字段摘要能被程序解析，遇到不合规响应时该如何处理。",
+      "criteria": [
+        "确认结构约束的声明和支持范围",
+        "验证样本能按约定结构读取",
+        "为不合规结果找出可执行的处理办法"
+      ],
+      "alternative": "允许类型约束、模式校验或官方支持的结构化工具。",
+      "bar": "受支持的模型、字段限制和错误行为清楚可见。"
+    },
+    {
+      "id": "X02",
+      "scene": "advanced",
+      "role": "ml",
+      "phase": "first",
+      "lane": "extension",
+      "device": "desktop",
+      "entry": "catalog",
+      "access": "public",
+      "fixture": "sample",
+      "title": "估算一项非文本工作量",
+      "goal": "为一张合成工单图片识别文字，确认输入限制、计量单位和可复算的费用范围。",
+      "criteria": [
+        "确认图像输入和文本输出适用",
+        "找到尺寸或容量边界",
+        "说明费用计算依据与不确定项"
+      ],
+      "alternative": "允许按图、像素、令牌或套餐计费。只用演示材料。",
+      "bar": "能在选型页面同时核对输入规格和计价示例。",
+      "search": [
+        "image input",
+        "pricing"
+      ]
+    },
+    {
+      "id": "X03",
+      "scene": "advanced",
+      "role": "ml",
+      "phase": "routine",
+      "lane": "extension",
+      "device": "desktop",
+      "entry": "receipt",
+      "access": "replay",
+      "fixture": "receipts",
+      "title": "核实重复输入的成本",
+      "goal": "核对两次相同前缀的测试请求，解释是否采用缓存及账单如何体现。",
+      "criteria": [
+        "核实适用条件和范围",
+        "以单次记录区分命中与未命中",
+        "核实计价差额和失效条件"
+      ],
+      "alternative": "响应元数据、调试界面或费用明细都可作为证据。",
+      "bar": "用户能辨认推测的节省与实际被计费的金额。"
+    },
+    {
+      "id": "X04",
+      "scene": "enterprise",
+      "role": "cto",
+      "phase": "first",
+      "lane": "extension",
+      "device": "desktop",
+      "entry": "docs",
+      "access": "public",
+      "fixture": "policy",
+      "title": "复用已有服务商合同",
+      "goal": "采购已有上游合同，查清能否沿用、谁承担费用和凭据由谁保管。",
+      "criteria": [
+        "核实适用的账户与部署范围",
+        "查明费用归属和附加项",
+        "核实授权边界与撤销流程"
+      ],
+      "alternative": "允许委托访问、客户侧转发或正式托管方案，无须上传真实凭据。",
+      "bar": "接入决策前能看清双方的成本与责任边界。",
+      "search": [
+        "credentials",
+        "provider billing"
+      ]
+    },
+    {
+      "id": "X05",
+      "scene": "enterprise",
+      "role": "cto",
+      "phase": "return",
+      "lane": "extension",
+      "device": "desktop",
+      "entry": "project",
+      "access": "pair",
+      "fixture": "roles",
+      "title": "企业身份入职与离职",
+      "goal": "按企业身份规则检查入职与离职，在隔离环境中核对离职后仍可能保留的独立凭据。",
+      "criteria": [
+        "确认适用的统一身份与配置范围",
+        "验证测试身份的授权和撤销记录",
+        "指出仍有访问权的例外及处理人"
+      ],
+      "alternative": "可以用联合登录、目录同步或受控账号生命周期的正式机制。",
+      "bar": "能解释自动回收与需要单独回收的授权差别。"
+    },
+    {
+      "id": "X06",
+      "scene": "enterprise",
+      "role": "cto",
+      "phase": "routine",
+      "lane": "extension",
+      "device": "desktop",
+      "entry": "receipt",
+      "access": "replay",
+      "fixture": "receipts",
+      "title": "把日志交给现有观测系统",
+      "goal": "根据脱敏演练记录，把一次调用与外部观测事件对应起来，核实缺失、延迟和内容处理范围。",
+      "criteria": [
+        "确认事件能被外部系统接收",
+        "验证两端可按同一标记关联",
+        "说明延迟、缺失和脱敏范围"
+      ],
+      "alternative": "导出、事件推送、采集器或官方集成都可。只使用隔离接收端。",
+      "bar": "接入说明提供最小字段、内容控制与投递故障的排查办法。"
+    }
+  ],
+  "trial": {
+    "kind": "public",
+    "budget": 8,
+    "searches": 2,
+    "rounds": 1,
+    "order": "rotate",
+    "stop": [
+      "complete",
+      "exhausted",
+      "documented",
+      "budget",
+      "external",
+      "conflict"
+    ],
+    "account": "public-content",
+    "evidence": "recorded-path",
+    "exposure": "rehearsed",
+    "comparison": "paired-only",
+    "profile": "desktop"
+  }
+}

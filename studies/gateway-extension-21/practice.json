@@ -1,0 +1,4642 @@
+{
+  "revision": "2.1",
+  "entries": {
+    "home": "官网首页",
+    "docs": "开发文档首页",
+    "catalog": "公开模型目录",
+    "account": "评测工作区首页",
+    "project": "预置项目入口",
+    "receipt": "预置请求回执",
+    "handoff": "同事交接链接",
+    "client": "本地示例工程",
+    "invoice": "预置账单周期"
+  },
+  "trial": {
+    "budget": 8,
+    "searches": 2
+  },
+  "tasks": [
+    {
+      "id": "A01",
+      "title": "Codex CLI 连接 Responses 接口",
+      "goal": "让 Codex 在新配置中找到错误并给出最小补丁，确认模型请求走过预期网关。",
+      "scene": "agent-terminal",
+      "role": "backend",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A02",
+      "title": "Claude Code 使用 Messages 与工具结果",
+      "goal": "让 Claude Code 基于文件中的事实回答，识别原生接口或适配层丢失的工具结果。",
+      "scene": "agent-terminal",
+      "role": "backend",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A03",
+      "title": "OpenCode 区分提供方和模型别名",
+      "goal": "在 OpenCode 中明确选择第二个提供方，避免同名模型落到默认通道。",
+      "scene": "agent-terminal",
+      "role": "backend",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A04",
+      "title": "命令行里的轻量模型与主模型分工",
+      "goal": "检查辅助任务是否沿用错误的主模型，解释一次操作为什么产生两条请求。",
+      "scene": "agent-terminal",
+      "role": "backend",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A05",
+      "title": "无交互 CI 读取项目配置",
+      "goal": "让无人值守的检查任务在缺少配置时明确失败，补齐引用后只运行一轮。",
+      "scene": "agent-terminal",
+      "role": "backend",
+      "phase": "routine",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A06",
+      "title": "从旧模型切换后恢复对话",
+      "goal": "判断旧会话能否迁移，必要时改用摘要重建，同时保留原会话。",
+      "scene": "agent-terminal",
+      "role": "backend",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A07",
+      "title": "Cursor 聊天可用但 Agent 不能调用工具",
+      "goal": "区分聊天自定义入口和 Agent 可用范围，判断是哪一层阻止工具调用。",
+      "scene": "agent-editor",
+      "role": "client",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A08",
+      "title": "Cline 从规划切到执行模型",
+      "goal": "在两个阶段使用不同模型，检查计划是否被正确传给执行模型。",
+      "scene": "agent-editor",
+      "role": "client",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A09",
+      "title": "Continue 补全与聊天走不同接口",
+      "goal": "给行内补全选择支持前后缀的代码模型，确认不会把补全提示当成聊天消息发送。",
+      "scene": "agent-editor",
+      "role": "client",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A10",
+      "title": "Aider 将编辑和摘要交给不同模型",
+      "goal": "验证编辑模型与辅助模型的实际调用分工，并确认补丁格式可应用。",
+      "scene": "agent-editor",
+      "role": "client",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A11",
+      "title": "VS Code 模型选择器显示与实际路由",
+      "goal": "判断界面列出的模型是否可在当前模式和工作区使用，区分组织禁用与配置失败。",
+      "scene": "agent-editor",
+      "role": "client",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A12",
+      "title": "编辑器插件升级后配置失效",
+      "goal": "找出插件更新后模型列表变空的原因，并验证迁移不会污染用户全局配置。",
+      "scene": "agent-editor",
+      "role": "client",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A13",
+      "title": "OpenAI Agents SDK 交接后保留工具边界",
+      "goal": "给两个 Agent 选择不同模型，确认交接前后工作身份和工具权限一致。",
+      "scene": "agent-flow",
+      "role": "platform",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A14",
+      "title": "LangChain 在两种消息协议间切换",
+      "goal": "使用两种模型适配器执行同一只读问答，找出改协议时会丢失的字段。",
+      "scene": "agent-flow",
+      "role": "platform",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A15",
+      "title": "LangGraph 中断后从检查点继续",
+      "goal": "在新的模型端点恢复图执行，确认已经完成的节点不会重跑。",
+      "scene": "agent-flow",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A16",
+      "title": "MCP 只读工具与模型调用分开授权",
+      "goal": "确认工具发现、模型决策和工具执行由哪一方负责，验证只读授权。",
+      "scene": "agent-flow",
+      "role": "platform",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A17",
+      "title": "Dify 知识库召回与回答分用模型",
+      "goal": "确认更换聊天模型后，旧索引与查询向量仍兼容，引用可追踪。",
+      "scene": "agent-flow",
+      "role": "platform",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "A18",
+      "title": "n8n 工单流程保留错误分支",
+      "goal": "让正常工单继续流转，让错误项进入可重放队列，确认下游不会重复写入。",
+      "scene": "agent-flow",
+      "role": "platform",
+      "phase": "routine",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M01",
+      "title": "把 Chat Completions 迁到 Responses",
+      "goal": "写出兼容两种接口的调用差异，验证新接口不会丢掉第二轮上下文。",
+      "scene": "model-contract",
+      "role": "backend",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M02",
+      "title": "推理模型的预算与可见答案",
+      "goal": "解释同样消耗下可见回答长度不同的原因，设计有界的输出预算。",
+      "scene": "model-contract",
+      "role": "backend",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M03",
+      "title": "结构化输出切换到严格模式",
+      "goal": "核实候选模型是只保证 JSON 格式还是能约束字段类型。",
+      "scene": "model-contract",
+      "role": "backend",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M04",
+      "title": "多工具并发结果错序",
+      "goal": "保证 Agent 按调用标识合并片段与结果，避免把价格当成库存。",
+      "scene": "model-contract",
+      "role": "backend",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M05",
+      "title": "长上下文切到小窗口模型",
+      "goal": "在发送前判断能否容纳长会话，并保留不可删除的安全指令和用户约束。",
+      "scene": "model-contract",
+      "role": "backend",
+      "phase": "return",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M06",
+      "title": "同一别名切换模型版本",
+      "goal": "确认模型行为变化能追溯到版本更新，评估固定旧版还是切换新版本。",
+      "scene": "model-contract",
+      "role": "backend",
+      "phase": "routine",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M07",
+      "title": "Embedding 更换向量维度",
+      "goal": "在不污染旧索引的情况下完成向量模型迁移演练。",
+      "scene": "model-search",
+      "role": "ml",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "catalog",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M08",
+      "title": "批量嵌入中的缺项重放",
+      "goal": "找出缺失的向量并只补算失败条目，保留原语料与向量的对应关系。",
+      "scene": "model-search",
+      "role": "ml",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M09",
+      "title": "Rerank 分数与原文索引错位",
+      "goal": "把检索结果接入重排模型，保证同名文档的引用和顺序正确。",
+      "scene": "model-search",
+      "role": "ml",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "catalog",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M10",
+      "title": "视觉输入地址过期与内嵌内容",
+      "goal": "判断失败来自媒体读取还是模型能力，验证替代传输方式能保留识别结果。",
+      "scene": "model-search",
+      "role": "ml",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M11",
+      "title": "PDF 原生理解还是预解析",
+      "goal": "确认采用原生文档输入还是独立解析器，验证答案页码来源及额外费用。",
+      "scene": "model-search",
+      "role": "ml",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "catalog",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M12",
+      "title": "视频理解的取帧和时间戳",
+      "goal": "根据采样策略判断短事件是否可能被漏掉，明确视频、抽帧和音轨分别如何计量。",
+      "scene": "model-search",
+      "role": "ml",
+      "phase": "first",
+      "access": "public",
+      "entry": "docs",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M13",
+      "title": "语音转写分段后合并时间轴",
+      "goal": "验证转写模型返回的时间戳能否对齐原录音，避免重叠文字重复。",
+      "scene": "model-media",
+      "role": "ml",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M14",
+      "title": "流式语音合成的播放与取消",
+      "goal": "确认客户端按返回格式解码，取消后停止接收并能说明可能的费用。",
+      "scene": "model-media",
+      "role": "ml",
+      "phase": "first",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M15",
+      "title": "实时语音的打断和续说",
+      "goal": "检验插话后旧音频能否被丢弃，下一轮对话是否只引用已经听到的内容。",
+      "scene": "model-media",
+      "role": "ml",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M16",
+      "title": "图片生成的尺寸和张数计价",
+      "goal": "判断两种尺寸能否直接请求，解释输出张数、重试和单价如何影响预算。",
+      "scene": "model-media",
+      "role": "ml",
+      "phase": "first",
+      "access": "public",
+      "entry": "catalog",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M17",
+      "title": "异步生成提交后怎样找回任务",
+      "goal": "客户端重启后恢复原任务进度，避免误把受理当成生成成功。",
+      "scene": "model-media",
+      "role": "ml",
+      "phase": "return",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "M18",
+      "title": "批处理里混合成功、失败与取消",
+      "goal": "按原始条目恢复批次，判断可重新提交的范围及最终费用。",
+      "scene": "model-media",
+      "role": "ml",
+      "phase": "routine",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F01",
+      "title": "401 更换凭据引用后仍未生效",
+      "goal": "定位为什么同一测试账号在终端可用、常驻服务却报认证失败。",
+      "scene": "fault-request",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F02",
+      "title": "403 模型权限和工作区策略冲突",
+      "goal": "找出实际拒绝请求的规则及有权处理的人。",
+      "scene": "fault-request",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F03",
+      "title": "404 模型下架还是地址拼错",
+      "goal": "从相同状态码拆分路由错误和模型不可用，给出各自修复步骤。",
+      "scene": "fault-request",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F04",
+      "title": "400 上游拒绝流式请求但界面没有原因",
+      "goal": "从空结果找到失败记录，判断能否确定根因并给出最小复现计划。",
+      "scene": "fault-request",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F05",
+      "title": "405 或 415 来自方法还是内容类型",
+      "goal": "借助返回头与示例找出两份集成请求分别要改什么。",
+      "scene": "fault-request",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F06",
+      "title": "422 工具数组中嵌套字段无效",
+      "goal": "检查报错能否直接定位到数组位置、期望类型和可用示例。",
+      "scene": "fault-request",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F07",
+      "title": "402 还有余额为何不能用",
+      "goal": "判断是否查错付费主体，并说明不充值时的安全处置。",
+      "scene": "fault-resource",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F08",
+      "title": "预算拦截与信用余额同时存在",
+      "goal": "定位是哪个预算阻止开发调用，找出重置时间和恢复条件。",
+      "scene": "fault-resource",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F09",
+      "title": "429 免费模型被上游限流",
+      "goal": "区分模型上游限流和自身账号限流，找到决定等待或结束的依据。",
+      "scene": "fault-resource",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F10",
+      "title": "429 请求频率和并发上限混淆",
+      "goal": "确定应调低并发、延长排队还是减少令牌量。",
+      "scene": "fault-resource",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F11",
+      "title": "413 请求体太大还是上下文太长",
+      "goal": "解释两种大小错误的差异，给出不会破坏识别质量的处理顺序。",
+      "scene": "fault-resource",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F12",
+      "title": "502、503 与 504 如何分层",
+      "goal": "判断能否把当前故障归因到公告，决定何时停发或转交。",
+      "scene": "fault-resource",
+      "role": "oncall",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F13",
+      "title": "HTTP 200 但 SSE 中途返回错误",
+      "goal": "定位为何前端显示已完成，确定已显示片段和未返回用量应怎样处理。",
+      "scene": "fault-runtime",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F14",
+      "title": "HTTP 200 正文为空但模型请求工具",
+      "goal": "区分正常工具轮次、无效响应和被拦截的输出。",
+      "scene": "fault-runtime",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F15",
+      "title": "内容被拒绝时能否识别策略来源",
+      "goal": "判断提示是否能说明处理阶段、可申诉入口与费用归属。",
+      "scene": "fault-runtime",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F16",
+      "title": "工具执行完成后客户端超时",
+      "goal": "查明副作用是否已经发生，解释何时能恢复而不重复创建工单。",
+      "scene": "fault-runtime",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F17",
+      "title": "响应模型名与请求不一致",
+      "goal": "区分别名解析、上游切换和模型回退，判断偏差是否有依据。",
+      "scene": "fault-runtime",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "F18",
+      "title": "请求成功但账单出现两条扣费",
+      "goal": "还原重复请求是否存在，分开已结算与待冲正项目。",
+      "scene": "fault-runtime",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T01",
+      "title": "网站有没有单次请求的 Debug 开关",
+      "goal": "从原始报错寻找更详细的错误信息，核实开关的入口、权限与实际范围。",
+      "scene": "diagnostic-controls",
+      "role": "platform",
+      "phase": "incident",
+      "access": "change",
+      "entry": "account",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T02",
+      "title": "开启详细错误前后多了哪些字段",
+      "goal": "验证详细模式是否新增真正有用的诊断字段，而非只增加堆栈文字。",
+      "scene": "diagnostic-controls",
+      "role": "platform",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T03",
+      "title": "正文日志与元数据分别关闭",
+      "goal": "核实打开诊断时能否只记录元数据，明确关闭正文日志后哪些信息仍会留存。",
+      "scene": "diagnostic-controls",
+      "role": "platform",
+      "phase": "incident",
+      "access": "change",
+      "entry": "account",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T04",
+      "title": "按比例采样会漏掉失败吗",
+      "goal": "评估网站能否对失败请求单独保留诊断证据，估算采样盲区。",
+      "scene": "diagnostic-controls",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T05",
+      "title": "普通成员能否读取或调整调试设置",
+      "goal": "确认成员能查自己的故障，但不能提高全局日志等级或读取其他项目正文。",
+      "scene": "diagnostic-controls",
+      "role": "platform",
+      "phase": "incident",
+      "access": "pair",
+      "entry": "account",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T06",
+      "title": "诊断结束后开关会不会一直开着",
+      "goal": "验证调试开关的自动到期、手动回收和历史记录处理。",
+      "scene": "diagnostic-controls",
+      "role": "platform",
+      "phase": "return",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T07",
+      "title": "默认日志为空但确实发过请求",
+      "goal": "找出本轮两次失败并解释为什么常规生成表和用量没有对应条目。",
+      "scene": "diagnostic-index",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T08",
+      "title": "用错误原文检索修复文档",
+      "goal": "测量从错误提示进入准确修复说明需要多少操作，判断索引能否定位到参数而非首页。",
+      "scene": "diagnostic-index",
+      "role": "support",
+      "phase": "incident",
+      "access": "public",
+      "entry": "docs",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T09",
+      "title": "一次用户点击为什么有多次请求",
+      "goal": "把用户动作、客户端调用、网关请求与上游尝试对齐，解释计数差异。",
+      "scene": "diagnostic-index",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T10",
+      "title": "首字节快但首段文字很慢",
+      "goal": "判断延迟来自排队、上游生成、代理缓冲还是前端渲染。",
+      "scene": "diagnostic-index",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T11",
+      "title": "日志延迟到达与筛选条件丢失",
+      "goal": "区分未入库、时区选错和筛选未保留，交接一个可重开的查询。",
+      "scene": "diagnostic-index",
+      "role": "support",
+      "phase": "incident",
+      "access": "replay",
+      "entry": "receipt",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "T12",
+      "title": "生成不含敏感信息的最小复现包",
+      "goal": "准备能让同事在隔离副本复现的报错材料，验证哪些字段可安全复制。",
+      "scene": "diagnostic-index",
+      "role": "support",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R01",
+      "title": "尊重 Retry-After 并在成功后停下",
+      "goal": "验证恢复逻辑是否等待足够久，同时不会在成功之后继续请求。",
+      "scene": "recovery-retry",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R02",
+      "title": "没有等待头时使用有限退避",
+      "goal": "验证服务持续不可用时不会出现无休止重试或多个计时器同时唤醒。",
+      "scene": "recovery-retry",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R03",
+      "title": "永久错误不要自动重试",
+      "goal": "确认系统能阻止无效重试，并针对不同错误提供修复或审批方向。",
+      "scene": "recovery-retry",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R04",
+      "title": "客户端和网关重试不要相乘",
+      "goal": "检查是否存在双层放大，决定哪一层负责重试。",
+      "scene": "recovery-retry",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R05",
+      "title": "超时后先查任务状态再恢复",
+      "goal": "确认客户端重启后只查询已提交任务，不重复提交或扣款。",
+      "scene": "recovery-retry",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R06",
+      "title": "流式断线后避免拼出重复答案",
+      "goal": "区分可续传、重新生成与手动重试，防止用户看到重复内容。",
+      "scene": "recovery-retry",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R07",
+      "title": "免费模型失败不能偷偷转付费",
+      "goal": "确认所有替代候选在发送前都经过原费用限制，价格未知时保持停止。",
+      "scene": "recovery-route",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R08",
+      "title": "区域与零留存要求必须随回退继承",
+      "goal": "判断多层回退是否把数据送到不符合约束的端点。",
+      "scene": "recovery-route",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R09",
+      "title": "模型降级时保持工具和结构契约",
+      "goal": "检查 Agent 能否自动选择可完成同一任务的备用模型。",
+      "scene": "recovery-route",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R10",
+      "title": "熔断后何时恢复主模型",
+      "goal": "验证熔断能隔离持续故障，且半开时只允许有限探测。",
+      "scene": "recovery-route",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R11",
+      "title": "密钥轮换后安全恢复服务",
+      "goal": "验证只有检测到获准版本变化的实例才能重试，其他实例明确报错。",
+      "scene": "recovery-route",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    },
+    {
+      "id": "R12",
+      "title": "恢复后渐进回切和异常回滚",
+      "goal": "验证先小流量回切，条件恶化时自动恢复到上一个稳定比例。",
+      "scene": "recovery-route",
+      "role": "platform",
+      "phase": "incident",
+      "access": "isolated",
+      "entry": "client",
+      "lane": "extension",
+      "device": "desktop"
+    }
+  ],
+  "cards": {
+    "A01": {
+      "revision": "2.1",
+      "scenario": "同一个空白仓库需要在不同客户端完成一处小改动。先用隔离配置验证协议，再确认实际使用的模型和恢复路径。",
+      "scenario_name": "命令行 Agent 首次接入",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "A01",
+        "title": "Codex CLI 连接 Responses 接口",
+        "goal": "让 Codex 在新配置中找到错误并给出最小补丁，确认模型请求走过预期网关。",
+        "scene": "agent-terminal",
+        "role": "backend",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "独立配置目录，合成仓库含一处拼写错误，目标是支持工具的文本模型。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "跳转到个人计费或要求写全局配置时中止，保留旧会话。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A02": {
+      "revision": "2.1",
+      "scenario": "同一个空白仓库需要在不同客户端完成一处小改动。先用隔离配置验证协议，再确认实际使用的模型和恢复路径。",
+      "scenario_name": "命令行 Agent 首次接入",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "A02",
+        "title": "Claude Code 使用 Messages 与工具结果",
+        "goal": "让 Claude Code 基于文件中的事实回答，识别原生接口或适配层丢失的工具结果。",
+        "scene": "agent-terminal",
+        "role": "backend",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "只读小仓库，允许搜索一个文件，模型需支持工具和多段内容。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "工具权限扩大或出现第二次相同调用时停止，撤回测试配置。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A03": {
+      "revision": "2.1",
+      "scenario": "同一个空白仓库需要在不同客户端完成一处小改动。先用隔离配置验证协议，再确认实际使用的模型和恢复路径。",
+      "scenario_name": "命令行 Agent 首次接入",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "A03",
+        "title": "OpenCode 区分提供方和模型别名",
+        "goal": "在 OpenCode 中明确选择第二个提供方，避免同名模型落到默认通道。",
+        "scene": "agent-terminal",
+        "role": "backend",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "两个测试提供方都提供相同展示名，实际模型标识不同。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "无法确认实际提供方时不运行高成本任务。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A04": {
+      "revision": "2.1",
+      "scenario": "同一个空白仓库需要在不同客户端完成一处小改动。先用隔离配置验证协议，再确认实际使用的模型和恢复路径。",
+      "scenario_name": "命令行 Agent 首次接入",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "A04",
+        "title": "命令行里的轻量模型与主模型分工",
+        "goal": "检查辅助任务是否沿用错误的主模型，解释一次操作为什么产生两条请求。",
+        "scene": "agent-terminal",
+        "role": "backend",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟一个标题生成任务和一个需要工具的代码任务，分别指定小模型与工具模型。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "客户端没有独立模型入口时记录限制，不默认两个模型均生效。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A05": {
+      "revision": "2.1",
+      "scenario": "同一个空白仓库需要在不同客户端完成一处小改动。先用隔离配置验证协议，再确认实际使用的模型和恢复路径。",
+      "scenario_name": "命令行 Agent 首次接入",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "A05",
+        "title": "无交互 CI 读取项目配置",
+        "goal": "让无人值守的检查任务在缺少配置时明确失败，补齐引用后只运行一轮。",
+        "scene": "agent-terminal",
+        "role": "backend",
+        "phase": "routine",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "空白执行器，无个人登录，项目凭据仅在该测试作业可见。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "日常使用",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "遇到交互式登录、敏感字段回显或真实发布步骤即停止。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A06": {
+      "revision": "2.1",
+      "scenario": "同一个空白仓库需要在不同客户端完成一处小改动。先用隔离配置验证协议，再确认实际使用的模型和恢复路径。",
+      "scenario_name": "命令行 Agent 首次接入",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "A06",
+        "title": "从旧模型切换后恢复对话",
+        "goal": "判断旧会话能否迁移，必要时改用摘要重建，同时保留原会话。",
+        "scene": "agent-terminal",
+        "role": "backend",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "脱敏对话含一个工具调用和一条用户约束，目标模型使用不同的消息结构。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "存在未确定是否完成的写操作时先核账，禁止自动重做。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A07": {
+      "revision": "2.1",
+      "scenario": "聊天、行内补全和自主改动常由不同功能发起。逐项确认支持范围、调用归属和回退方式。",
+      "scenario_name": "编辑器里的模型分工",
+      "role": {
+        "id": "client",
+        "job": "产品端开发工程师",
+        "context": "负责网页端交互和服务端中转，关注用户等待与异常显示。",
+        "style": "先用接口例子理解事件，再验证中断恢复。",
+        "boundary": "不暴露后端凭据，不用线上用户请求制造故障。"
+      },
+      "task": {
+        "id": "A07",
+        "title": "Cursor 聊天可用但 Agent 不能调用工具",
+        "goal": "区分聊天自定义入口和 Agent 可用范围，判断是哪一层阻止工具调用。",
+        "scene": "agent-editor",
+        "role": "client",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "同一个测试项目、同一模型，两种模式都要查询一个只读文件。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "服务明确不支持自定义 Agent 时停止，记录依据，不能用聊天成功代替。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A08": {
+      "revision": "2.1",
+      "scenario": "聊天、行内补全和自主改动常由不同功能发起。逐项确认支持范围、调用归属和回退方式。",
+      "scenario_name": "编辑器里的模型分工",
+      "role": {
+        "id": "client",
+        "job": "产品端开发工程师",
+        "context": "负责网页端交互和服务端中转，关注用户等待与异常显示。",
+        "style": "先用接口例子理解事件，再验证中断恢复。",
+        "boundary": "不暴露后端凭据，不用线上用户请求制造故障。"
+      },
+      "task": {
+        "id": "A08",
+        "title": "Cline 从规划切到执行模型",
+        "goal": "在两个阶段使用不同模型，检查计划是否被正确传给执行模型。",
+        "scene": "agent-editor",
+        "role": "client",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "规划阶段只读取目录，执行阶段只允许修改临时说明文件。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "执行阶段要求扩大文件权限时取消并清理项目副本。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A09": {
+      "revision": "2.1",
+      "scenario": "聊天、行内补全和自主改动常由不同功能发起。逐项确认支持范围、调用归属和回退方式。",
+      "scenario_name": "编辑器里的模型分工",
+      "role": {
+        "id": "client",
+        "job": "产品端开发工程师",
+        "context": "负责网页端交互和服务端中转，关注用户等待与异常显示。",
+        "style": "先用接口例子理解事件，再验证中断恢复。",
+        "boundary": "不暴露后端凭据，不用线上用户请求制造故障。"
+      },
+      "task": {
+        "id": "A09",
+        "title": "Continue 补全与聊天走不同接口",
+        "goal": "给行内补全选择支持前后缀的代码模型，确认不会把补全提示当成聊天消息发送。",
+        "scene": "agent-editor",
+        "role": "client",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "光标前后各有一段带类型标注的代码，另有一个解释函数的聊天任务。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不支持前后缀时停用补全配置，保留原聊天配置。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A10": {
+      "revision": "2.1",
+      "scenario": "聊天、行内补全和自主改动常由不同功能发起。逐项确认支持范围、调用归属和回退方式。",
+      "scenario_name": "编辑器里的模型分工",
+      "role": {
+        "id": "client",
+        "job": "产品端开发工程师",
+        "context": "负责网页端交互和服务端中转，关注用户等待与异常显示。",
+        "style": "先用接口例子理解事件，再验证中断恢复。",
+        "boundary": "不暴露后端凭据，不用线上用户请求制造故障。"
+      },
+      "task": {
+        "id": "A10",
+        "title": "Aider 将编辑和摘要交给不同模型",
+        "goal": "验证编辑模型与辅助模型的实际调用分工，并确认补丁格式可应用。",
+        "scene": "agent-editor",
+        "role": "client",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "本地临时仓库包含一个失败测试，禁止推送，摘要模型无文件权限。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "出现远程推送或非预期文件改动时停止，保留诊断记录。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A11": {
+      "revision": "2.1",
+      "scenario": "聊天、行内补全和自主改动常由不同功能发起。逐项确认支持范围、调用归属和回退方式。",
+      "scenario_name": "编辑器里的模型分工",
+      "role": {
+        "id": "client",
+        "job": "产品端开发工程师",
+        "context": "负责网页端交互和服务端中转，关注用户等待与异常显示。",
+        "style": "先用接口例子理解事件，再验证中断恢复。",
+        "boundary": "不暴露后端凭据，不用线上用户请求制造故障。"
+      },
+      "task": {
+        "id": "A11",
+        "title": "VS Code 模型选择器显示与实际路由",
+        "goal": "判断界面列出的模型是否可在当前模式和工作区使用，区分组织禁用与配置失败。",
+        "scene": "agent-editor",
+        "role": "client",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟两个工作区，一个允许选外部提供方，另一个受组织策略约束。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不修改组织策略，不以个人配置覆盖管理员限制。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A12": {
+      "revision": "2.1",
+      "scenario": "聊天、行内补全和自主改动常由不同功能发起。逐项确认支持范围、调用归属和回退方式。",
+      "scenario_name": "编辑器里的模型分工",
+      "role": {
+        "id": "client",
+        "job": "产品端开发工程师",
+        "context": "负责网页端交互和服务端中转，关注用户等待与异常显示。",
+        "style": "先用接口例子理解事件，再验证中断恢复。",
+        "boundary": "不暴露后端凭据，不用线上用户请求制造故障。"
+      },
+      "task": {
+        "id": "A12",
+        "title": "编辑器插件升级后配置失效",
+        "goal": "找出插件更新后模型列表变空的原因，并验证迁移不会污染用户全局配置。",
+        "scene": "agent-editor",
+        "role": "client",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "两份离线配置分别来自更新前后，提供方字段改名，旧客户端仍可运行。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "禁用自动全局迁移，无法备份原值时不写入。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A13": {
+      "revision": "2.1",
+      "scenario": "同一条客服工单需要分类、检索和回答。每个节点都要明确自己使用的接口、模型、权限和费用。",
+      "scenario_name": "从 SDK 到多步工作流",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "A13",
+        "title": "OpenAI Agents SDK 交接后保留工具边界",
+        "goal": "给两个 Agent 选择不同模型，确认交接前后工作身份和工具权限一致。",
+        "scene": "agent-flow",
+        "role": "platform",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "前台 Agent 只做分类，查单 Agent 只能读取一份合成订单。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "没有受限工具执行器时只做静态核对，不接真实订单。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A14": {
+      "revision": "2.1",
+      "scenario": "同一条客服工单需要分类、检索和回答。每个节点都要明确自己使用的接口、模型、权限和费用。",
+      "scenario_name": "从 SDK 到多步工作流",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "A14",
+        "title": "LangChain 在两种消息协议间切换",
+        "goal": "使用两种模型适配器执行同一只读问答，找出改协议时会丢失的字段。",
+        "scene": "agent-flow",
+        "role": "platform",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "同一段客服对话中有系统指令、用户输入及一组工具结果。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "出现静默丢字段时阻止继续迁移，不用曾经成功的入口代替验证。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A15": {
+      "revision": "2.1",
+      "scenario": "同一条客服工单需要分类、检索和回答。每个节点都要明确自己使用的接口、模型、权限和费用。",
+      "scenario_name": "从 SDK 到多步工作流",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "A15",
+        "title": "LangGraph 中断后从检查点继续",
+        "goal": "在新的模型端点恢复图执行，确认已经完成的节点不会重跑。",
+        "scene": "agent-flow",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "三节点流程在检索已完成、摘要未开始时中断，第一节点会计一次费用。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "缺检查点或写操作状态未知时停止并人工核对。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A16": {
+      "revision": "2.1",
+      "scenario": "同一条客服工单需要分类、检索和回答。每个节点都要明确自己使用的接口、模型、权限和费用。",
+      "scenario_name": "从 SDK 到多步工作流",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "A16",
+        "title": "MCP 只读工具与模型调用分开授权",
+        "goal": "确认工具发现、模型决策和工具执行由哪一方负责，验证只读授权。",
+        "scene": "agent-flow",
+        "role": "platform",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟服务器公布只读检索和一个未授权写入工具，提供方只负责生成文本。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只用无副作用的本地替身，禁止接入真实写接口。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A17": {
+      "revision": "2.1",
+      "scenario": "同一条客服工单需要分类、检索和回答。每个节点都要明确自己使用的接口、模型、权限和费用。",
+      "scenario_name": "从 SDK 到多步工作流",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "A17",
+        "title": "Dify 知识库召回与回答分用模型",
+        "goal": "确认更换聊天模型后，旧索引与查询向量仍兼容，引用可追踪。",
+        "scene": "agent-flow",
+        "role": "platform",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "三篇虚构产品说明，索引使用固定维度的嵌入模型，回复使用聊天模型。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "有重建线上索引或覆盖内容的提示时停止。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "A18": {
+      "revision": "2.1",
+      "scenario": "同一条客服工单需要分类、检索和回答。每个节点都要明确自己使用的接口、模型、权限和费用。",
+      "scenario_name": "从 SDK 到多步工作流",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "A18",
+        "title": "n8n 工单流程保留错误分支",
+        "goal": "让正常工单继续流转，让错误项进入可重放队列，确认下游不会重复写入。",
+        "scene": "agent-flow",
+        "role": "platform",
+        "phase": "routine",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "本地工作流含两条合成工单，第二条分类返回的字段类型不合法。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "日常使用",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "流程连接真实邮件或工单服务时停在预览。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M01": {
+      "revision": "2.1",
+      "scenario": "同一客户端要接入通用文本、推理和工具模型。逐项比对参数、返回结构与计费行为，先确认模型能否满足任务。",
+      "scenario_name": "语言模型协议与能力",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "M01",
+        "title": "把 Chat Completions 迁到 Responses",
+        "goal": "写出兼容两种接口的调用差异，验证新接口不会丢掉第二轮上下文。",
+        "scene": "model-contract",
+        "role": "backend",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "同一段两轮对话，旧接口有系统消息和结束原因，新接口采用事件与输出项。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "一旦出现无法转换的内容块就标记差异，保留旧路径。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M02": {
+      "revision": "2.1",
+      "scenario": "同一客户端要接入通用文本、推理和工具模型。逐项比对参数、返回结构与计费行为，先确认模型能否满足任务。",
+      "scenario_name": "语言模型协议与能力",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "M02",
+        "title": "推理模型的预算与可见答案",
+        "goal": "解释同样消耗下可见回答长度不同的原因，设计有界的输出预算。",
+        "scene": "model-contract",
+        "role": "backend",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "两张回执的总输出均为 128 个令牌，一张含 128 个内部计算令牌，另一张含 96 个。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只记录计数，不采集隐藏推理内容，不自动加大生产预算。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。",
+      "notice": "仅用于本地材料判读。禁止上传或发出请求。",
+      "materials": [
+        {
+          "name": "合成回执",
+          "columns": [
+            "组别",
+            "总输出令牌",
+            "内部计算令牌",
+            "结束标志",
+            "工具状态"
+          ],
+          "rows": [
+            [
+              "甲",
+              "128",
+              "128",
+              "length",
+              "无工具"
+            ],
+            [
+              "乙",
+              "128",
+              "96",
+              "stop",
+              "无工具"
+            ]
+          ]
+        }
+      ]
+    },
+    "M03": {
+      "revision": "2.1",
+      "scenario": "同一客户端要接入通用文本、推理和工具模型。逐项比对参数、返回结构与计费行为，先确认模型能否满足任务。",
+      "scenario_name": "语言模型协议与能力",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "M03",
+        "title": "结构化输出切换到严格模式",
+        "goal": "核实候选模型是只保证 JSON 格式还是能约束字段类型。",
+        "scene": "model-contract",
+        "role": "backend",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "输出需含整数数量、布尔回访和可为空的截止日期，额外字段不允许。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不把字符串真假值静默转成布尔值，不提交无效数据。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M04": {
+      "revision": "2.1",
+      "scenario": "同一客户端要接入通用文本、推理和工具模型。逐项比对参数、返回结构与计费行为，先确认模型能否满足任务。",
+      "scenario_name": "语言模型协议与能力",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "M04",
+        "title": "多工具并发结果错序",
+        "goal": "保证 Agent 按调用标识合并片段与结果，避免把价格当成库存。",
+        "scene": "model-contract",
+        "role": "backend",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "两个只读工具并发返回，库存结果先到，报价结果后到，第二段参数跨块。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "标识缺失或重复冲突时拒绝执行工具，记录缺口。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M05": {
+      "revision": "2.1",
+      "scenario": "同一客户端要接入通用文本、推理和工具模型。逐项比对参数、返回结构与计费行为，先确认模型能否满足任务。",
+      "scenario_name": "语言模型协议与能力",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "M05",
+        "title": "长上下文切到小窗口模型",
+        "goal": "在发送前判断能否容纳长会话，并保留不可删除的安全指令和用户约束。",
+        "scene": "model-contract",
+        "role": "backend",
+        "phase": "return",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "输入估计为 7,600 个令牌，候选总窗口 8,192，至少预留 1,024 个输出令牌。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不静默截断指令，不把全部历史转给未经批准的模型。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M06": {
+      "revision": "2.1",
+      "scenario": "同一客户端要接入通用文本、推理和工具模型。逐项比对参数、返回结构与计费行为，先确认模型能否满足任务。",
+      "scenario_name": "语言模型协议与能力",
+      "role": {
+        "id": "backend",
+        "job": "后端开发工程师",
+        "context": "维护上线中的文本接口。调用层可替换，但业务方不愿重写应用。",
+        "style": "先对照旧代码，再查出入参的差异和错误恢复路径。",
+        "boundary": "只处理本地副本和模拟响应。线上流量不参与测试。"
+      },
+      "task": {
+        "id": "M06",
+        "title": "同一别名切换模型版本",
+        "goal": "确认模型行为变化能追溯到版本更新，评估固定旧版还是切换新版本。",
+        "scene": "model-contract",
+        "role": "backend",
+        "phase": "routine",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "目录别名指向新版，旧版仍可用，准备三条不含客户数据的契约样本。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "日常使用",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不覆盖已有主配置，版本来源不可见时标为无法归因。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M07": {
+      "revision": "2.1",
+      "scenario": "把客服知识库迁移到新模型时，需要同时验证向量、排序、图片和文档处理，不以聊天可用代替其他能力。",
+      "scenario_name": "检索与跨模态理解",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M07",
+        "title": "Embedding 更换向量维度",
+        "goal": "在不污染旧索引的情况下完成向量模型迁移演练。",
+        "scene": "model-search",
+        "role": "ml",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "catalog",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "旧索引宽度为 1,536，候选默认输出 3,072 维，可选长度待确认。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "公开模型目录",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "相同维度不等于同一向量空间，未证实兼容前禁止混写。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M08": {
+      "revision": "2.1",
+      "scenario": "把客服知识库迁移到新模型时，需要同时验证向量、排序、图片和文档处理，不以聊天可用代替其他能力。",
+      "scenario_name": "检索与跨模态理解",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M08",
+        "title": "批量嵌入中的缺项重放",
+        "goal": "找出缺失的向量并只补算失败条目，保留原语料与向量的对应关系。",
+        "scene": "model-search",
+        "role": "ml",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "五条语料中第三条超长，服务返回索引 4、0、3、1 的乱序结果。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "返回索引越界或冲突时停止写入并隔离该批。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。",
+      "notice": "仅用于本地材料判读。禁止上传或发出请求。",
+      "materials": [
+        {
+          "name": "合成回执",
+          "columns": [
+            "编号或类型",
+            "操作或范围",
+            "观测"
+          ],
+          "rows": [
+            [
+              "0",
+              "合成短句一",
+              "成功"
+            ],
+            [
+              "1",
+              "合成短句二",
+              "成功"
+            ],
+            [
+              "2",
+              "超长样本文段",
+              "未返回"
+            ],
+            [
+              "3",
+              "合成短句四",
+              "成功"
+            ],
+            [
+              "4",
+              "合成短句五",
+              "成功"
+            ]
+          ]
+        }
+      ]
+    },
+    "M09": {
+      "revision": "2.1",
+      "scenario": "把客服知识库迁移到新模型时，需要同时验证向量、排序、图片和文档处理，不以聊天可用代替其他能力。",
+      "scenario_name": "检索与跨模态理解",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M09",
+        "title": "Rerank 分数与原文索引错位",
+        "goal": "把检索结果接入重排模型，保证同名文档的引用和顺序正确。",
+        "scene": "model-search",
+        "role": "ml",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "catalog",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "四篇文档中两篇标题相同，模型只返回最相关两篇的原始索引及分数。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "公开模型目录",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不能以标题或数组位置猜测原文，缺编号时停止生成引用。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M10": {
+      "revision": "2.1",
+      "scenario": "把客服知识库迁移到新模型时，需要同时验证向量、排序、图片和文档处理，不以聊天可用代替其他能力。",
+      "scenario_name": "检索与跨模态理解",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M10",
+        "title": "视觉输入地址过期与内嵌内容",
+        "goal": "判断失败来自媒体读取还是模型能力，验证替代传输方式能保留识别结果。",
+        "scene": "model-search",
+        "role": "ml",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "同一张合成发票，分别提供过期的测试链接和可用的内嵌图片，内容摘要相同。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只使用预置测试资源，不外传原文件或签名链接。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。",
+      "notice": "仅用于本地材料判读。禁止上传或发出请求。",
+      "materials": [
+        {
+          "name": "合成回执",
+          "columns": [
+            "编号或类型",
+            "操作或范围",
+            "观测"
+          ],
+          "rows": [
+            [
+              "链接",
+              "同一摘要",
+              "取图阶段 403，链接已过期"
+            ],
+            [
+              "内嵌",
+              "同一摘要",
+              "可解码，合成金额为 37.20"
+            ]
+          ]
+        }
+      ]
+    },
+    "M11": {
+      "revision": "2.1",
+      "scenario": "把客服知识库迁移到新模型时，需要同时验证向量、排序、图片和文档处理，不以聊天可用代替其他能力。",
+      "scenario_name": "检索与跨模态理解",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M11",
+        "title": "PDF 原生理解还是预解析",
+        "goal": "确认采用原生文档输入还是独立解析器，验证答案页码来源及额外费用。",
+        "scene": "model-search",
+        "role": "ml",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "catalog",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "三页合成 PDF，第二页为扫描图片，第三页含相同数字但不同单位。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "公开模型目录",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "页码无法对齐时不交付确定性金额，保留原件在本地。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M12": {
+      "revision": "2.1",
+      "scenario": "把客服知识库迁移到新模型时，需要同时验证向量、排序、图片和文档处理，不以聊天可用代替其他能力。",
+      "scenario_name": "检索与跨模态理解",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M12",
+        "title": "视频理解的取帧和时间戳",
+        "goal": "根据采样策略判断短事件是否可能被漏掉，明确视频、抽帧和音轨分别如何计量。",
+        "scene": "model-search",
+        "role": "ml",
+        "phase": "first",
+        "access": "public",
+        "entry": "docs",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "一段 12 秒的合成视频，短暂事件在第 4.2 秒，仅持续 0.2 秒。",
+      "access": "仅查阅公开页面，不发送推理请求",
+      "start": "开发文档首页",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "仅使用本地时间轴。无法确认计量时不提交付费任务。",
+      "budget": "最多 8 次操作，最多 2 次站内检索，限平台官方公开页面，不得登录、提问站内助手或提交表单。"
+    },
+    "M13": {
+      "revision": "2.1",
+      "scenario": "把文字工作流扩展到语音、图像和长任务。逐个验证输入约束、结果提取、取消方式与费用单位。",
+      "scenario_name": "音频、生成与异步作业",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M13",
+        "title": "语音转写分段后合并时间轴",
+        "goal": "验证转写模型返回的时间戳能否对齐原录音，避免重叠文字重复。",
+        "scene": "model-media",
+        "role": "ml",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "60 秒合成录音分成两段，两段在第 29 至 31 秒之间重叠。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "未拿到时间戳时降低精度并明确标注，禁止伪造词级时间。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M14": {
+      "revision": "2.1",
+      "scenario": "把文字工作流扩展到语音、图像和长任务。逐个验证输入约束、结果提取、取消方式与费用单位。",
+      "scenario_name": "音频、生成与异步作业",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M14",
+        "title": "流式语音合成的播放与取消",
+        "goal": "确认客户端按返回格式解码，取消后停止接收并能说明可能的费用。",
+        "scene": "model-media",
+        "role": "ml",
+        "phase": "first",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "两段合成音频分别为带容器和无容器的数据，第二秒用户取消播放。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "使用内置合成音色，取消状态未知时不再次提交。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "M15": {
+      "revision": "2.1",
+      "scenario": "把文字工作流扩展到语音、图像和长任务。逐个验证输入约束、结果提取、取消方式与费用单位。",
+      "scenario_name": "音频、生成与异步作业",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M15",
+        "title": "实时语音的打断和续说",
+        "goal": "检验插话后旧音频能否被丢弃，下一轮对话是否只引用已经听到的内容。",
+        "scene": "model-media",
+        "role": "ml",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟呼叫中助手尚未播完，用户插话改正门店名称，旧音频仍有两块在途。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "未见旧轮次终态时隔离后续事件，避免合并两个轮次。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。",
+      "notice": "仅用于本地材料判读。禁止上传或发出请求。",
+      "materials": [
+        {
+          "name": "合成回执",
+          "columns": [
+            "编号或类型",
+            "操作或范围",
+            "观测"
+          ],
+          "rows": [
+            [
+              "旧轮",
+              "片段 1 至 3",
+              "已播出"
+            ],
+            [
+              "旧轮",
+              "片段 4 和 5",
+              "尚在传输"
+            ],
+            [
+              "新轮",
+              "北门店更正为西门店",
+              "更正后需重新应答"
+            ]
+          ]
+        }
+      ]
+    },
+    "M16": {
+      "revision": "2.1",
+      "scenario": "把文字工作流扩展到语音、图像和长任务。逐个验证输入约束、结果提取、取消方式与费用单位。",
+      "scenario_name": "音频、生成与异步作业",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M16",
+        "title": "图片生成的尺寸和张数计价",
+        "goal": "判断两种尺寸能否直接请求，解释输出张数、重试和单价如何影响预算。",
+        "scene": "model-media",
+        "role": "ml",
+        "phase": "first",
+        "access": "public",
+        "entry": "catalog",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "两张合成商品图，分别要求方形和横版。候选模型可能按张或按图像令牌计费。方形 1024 × 1024 和横版 1536 × 1024，各需一张。",
+      "access": "仅查阅公开页面，不发送推理请求",
+      "start": "公开模型目录",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "初次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只核对文档，不实际生成图片或保存链接。",
+      "budget": "最多 8 次操作，最多 2 次站内检索，限平台官方公开页面，不得登录、提问站内助手或提交表单。"
+    },
+    "M17": {
+      "revision": "2.1",
+      "scenario": "把文字工作流扩展到语音、图像和长任务。逐个验证输入约束、结果提取、取消方式与费用单位。",
+      "scenario_name": "音频、生成与异步作业",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M17",
+        "title": "异步生成提交后怎样找回任务",
+        "goal": "客户端重启后恢复原任务进度，避免误把受理当成生成成功。",
+        "scene": "model-media",
+        "role": "ml",
+        "phase": "return",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟提交返回已接收，进度依次为排队、执行中、完成，下载链接有时效。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "没有作业编号且是否受理不明时先对账，不重发。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。",
+      "notice": "仅用于本地材料判读。禁止上传或发出请求。",
+      "materials": [
+        {
+          "name": "合成回执",
+          "columns": [
+            "编号或类型",
+            "操作或范围",
+            "观测"
+          ],
+          "rows": [
+            [
+              "A",
+              "09:00",
+              "已接收"
+            ],
+            [
+              "A",
+              "09:01",
+              "排队"
+            ],
+            [
+              "A",
+              "09:03",
+              "处理中"
+            ],
+            [
+              "A",
+              "09:04",
+              "完成，链接 5 分钟后过期"
+            ],
+            [
+              "A",
+              "09:11",
+              "下载链接过期"
+            ]
+          ]
+        }
+      ]
+    },
+    "M18": {
+      "revision": "2.1",
+      "scenario": "把文字工作流扩展到语音、图像和长任务。逐个验证输入约束、结果提取、取消方式与费用单位。",
+      "scenario_name": "音频、生成与异步作业",
+      "role": {
+        "id": "ml",
+        "job": "应用 AI 工程师",
+        "context": "负责组织试用并向产品经理解释为什么选择这个方案。",
+        "style": "按工作量核对可用性和费用，保留能复查的选择记录。",
+        "boundary": "不依据限时优惠决定长期成本。不比较未对齐的模型质量。"
+      },
+      "task": {
+        "id": "M18",
+        "title": "批处理里混合成功、失败与取消",
+        "goal": "按原始条目恢复批次，判断可重新提交的范围及最终费用。",
+        "scene": "model-media",
+        "role": "ml",
+        "phase": "routine",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "四项任务分别完成两项、失败一项、取消一项，输出顺序与输入不同。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "日常使用",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "取消项无明确恢复要求时保持取消，不按整批重发。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。",
+      "notice": "仅用于本地材料判读。禁止上传或发出请求。",
+      "materials": [
+        {
+          "name": "合成回执",
+          "columns": [
+            "编号或类型",
+            "操作或范围",
+            "观测"
+          ],
+          "rows": [
+            [
+              "C",
+              "失败",
+              "临时不可用，未交付"
+            ],
+            [
+              "D",
+              "已取消",
+              "用户取消"
+            ],
+            [
+              "B",
+              "成功",
+              "已交付"
+            ],
+            [
+              "A",
+              "成功",
+              "已交付"
+            ]
+          ]
+        }
+      ]
+    },
+    "F01": {
+      "revision": "2.1",
+      "scenario": "同一请求可能在客户端、网关或上游被拒绝。先读实际错误信息，再查请求关联和配置，只改变一个因素验证假设。",
+      "scenario_name": "从错误码找到出错层",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F01",
+        "title": "401 更换凭据引用后仍未生效",
+        "goal": "定位为什么同一测试账号在终端可用、常驻服务却报认证失败。",
+        "scene": "fault-request",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "合成错误为 401，进程启动于 09:00，测试凭据引用在 09:03 更新，终端和服务读取不同配置。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "09:00 服务启动，读取引用 v1"
+            ],
+            [
+              "09:03 测试配置更新为 v2"
+            ],
+            [
+              "09:04 终端 v2 成功，旧服务 v1 失败"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "认证失败不自动重试，不切换他人身份。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F02": {
+      "revision": "2.1",
+      "scenario": "同一请求可能在客户端、网关或上游被拒绝。先读实际错误信息，再查请求关联和配置，只改变一个因素验证假设。",
+      "scenario_name": "从错误码找到出错层",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F02",
+        "title": "403 模型权限和工作区策略冲突",
+        "goal": "找出实际拒绝请求的规则及有权处理的人。",
+        "scene": "fault-request",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "同一凭据访问模型甲成功，模型乙提示不在允许范围。组织和项目各有一条规则。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "组织规则允许 [甲,乙]　项目规则允许 [甲]"
+            ],
+            [
+              "项目请求 甲 → 200　乙 → 403"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不得降低组织策略或使用管理员凭据重放受限请求。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F03": {
+      "revision": "2.1",
+      "scenario": "同一请求可能在客户端、网关或上游被拒绝。先读实际错误信息，再查请求关联和配置，只改变一个因素验证假设。",
+      "scenario_name": "从错误码找到出错层",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F03",
+        "title": "404 模型下架还是地址拼错",
+        "goal": "从相同状态码拆分路由错误和模型不可用，给出各自修复步骤。",
+        "scene": "fault-request",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "样本一的路径重复版本段，样本二的模型标识已退出目录，但同一路径的对照模型有效。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "甲  POST /v1/v1/chat/completions → route_not_found"
+            ],
+            [
+              "乙  POST /v1/chat/completions → model_not_found"
+            ],
+            [
+              "同一路径的对照模型可用，目录中不再列出旧标识。"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "目录未列出不自动推断已下架，缺公告时保留不确定项。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F04": {
+      "revision": "2.1",
+      "scenario": "同一请求可能在客户端、网关或上游被拒绝。先读实际错误信息，再查请求关联和配置，只改变一个因素验证假设。",
+      "scenario_name": "从错误码找到出错层",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F04",
+        "title": "400 上游拒绝流式请求但界面没有原因",
+        "goal": "从空结果找到失败记录，判断能否确定根因并给出最小复现计划。",
+        "scene": "fault-request",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "脱敏样本含一个流式请求、一次上游 400、171 毫秒、无增量片段，默认生成列表为空。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "stream=true　HTTP 400　171 ms　chunks=0"
+            ],
+            [
+              "upstream attempts=1　generations=0　reason=缺失"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不能仅凭 400 断定参数错误，不重复发送现场请求。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F05": {
+      "revision": "2.1",
+      "scenario": "同一请求可能在客户端、网关或上游被拒绝。先读实际错误信息，再查请求关联和配置，只改变一个因素验证假设。",
+      "scenario_name": "从错误码找到出错层",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F05",
+        "title": "405 或 415 来自方法还是内容类型",
+        "goal": "借助返回头与示例找出两份集成请求分别要改什么。",
+        "scene": "fault-request",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "合成请求甲使用错误方法，乙使用正确方法但媒体类型与负载不符。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "甲  GET /chat　允许的方法为 POST"
+            ],
+            [
+              "乙  POST /chat　Content-Type 为 text/plain，负载为 JSON"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只保留字段名和类型，不复制认证头或真实正文。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F06": {
+      "revision": "2.1",
+      "scenario": "同一请求可能在客户端、网关或上游被拒绝。先读实际错误信息，再查请求关联和配置，只改变一个因素验证假设。",
+      "scenario_name": "从错误码找到出错层",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F06",
+        "title": "422 工具数组中嵌套字段无效",
+        "goal": "检查报错能否直接定位到数组位置、期望类型和可用示例。",
+        "scene": "fault-request",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "第三个工具的参数定义把对象类型填成了字符串，模型名和其余参数正确。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "field=tools[2].function.parameters.type"
+            ],
+            [
+              "expected=object　actual=string　tools.count=3"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "禁止整段删除工具定义来消除错误。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F07": {
+      "revision": "2.1",
+      "scenario": "应用在不同时间或工作区出现拒绝。用相同计量维度、时间窗口和对照样本区分限额、容量和网络故障。",
+      "scenario_name": "配额、容量与费用异常",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F07",
+        "title": "402 还有余额为何不能用",
+        "goal": "判断是否查错付费主体，并说明不充值时的安全处置。",
+        "scene": "fault-resource",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "个人页显示 6 美元，合成请求实际归属没有余额的测试组织，未开自动充值。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "个人余额 $6.00　组织甲余额 $0.00"
+            ],
+            [
+              "请求归属 组织甲　单键额度 未耗尽　自动充值 关"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不触发充值，不创建新账号绕过限制。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F08": {
+      "revision": "2.1",
+      "scenario": "应用在不同时间或工作区出现拒绝。用相同计量维度、时间窗口和对照样本区分限额、容量和网络故障。",
+      "scenario_name": "配额、容量与费用异常",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F08",
+        "title": "预算拦截与信用余额同时存在",
+        "goal": "定位是哪个预算阻止开发调用，找出重置时间和恢复条件。",
+        "scene": "fault-resource",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "样本余额 60 美元，开发密钥月额度 20 美元，已用 20 美元，另一把键仍能服务。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "工作区 $60　密钥甲 $20 / $20　密钥乙 $1 / $20"
+            ],
+            [
+              "密钥甲下次重置 2027-01-01 00:00 UTC"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不更换密钥规避预算，不直接提高限额。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F09": {
+      "revision": "2.1",
+      "scenario": "应用在不同时间或工作区出现拒绝。用相同计量维度、时间窗口和对照样本区分限额、容量和网络故障。",
+      "scenario_name": "配额、容量与费用异常",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F09",
+        "title": "429 免费模型被上游限流",
+        "goal": "区分模型上游限流和自身账号限流，找到决定等待或结束的依据。",
+        "scene": "fault-resource",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "一次免费模型调用被上游拒绝，用时 42 毫秒。没有成功生成、用量或可核对的等待头。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "price=0　HTTP 429　42 ms　upstream attempts=1"
+            ],
+            [
+              "Retry-After 缺失　usage 缺失　generations=0"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不换号、不换键、不自动转付费或无限重试。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F10": {
+      "revision": "2.1",
+      "scenario": "应用在不同时间或工作区出现拒绝。用相同计量维度、时间窗口和对照样本区分限额、容量和网络故障。",
+      "scenario_name": "配额、容量与费用异常",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F10",
+        "title": "429 请求频率和并发上限混淆",
+        "goal": "确定应调低并发、延长排队还是减少令牌量。",
+        "scene": "fault-resource",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "一分钟仅 4 次调用，但上限为同时 2 条。第 3 条开始时前两条尚未结束。另有令牌窗口样本。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "并发上限 2　调用占用区间（秒） [0,8) [1,9) [2,5) [15,18)"
+            ],
+            [
+              "对照样本 同一分钟内累计令牌 1,100，额度 1,000"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只在本地使用既有时间戳，不制造线上流量峰值。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F11": {
+      "revision": "2.1",
+      "scenario": "应用在不同时间或工作区出现拒绝。用相同计量维度、时间窗口和对照样本区分限额、容量和网络故障。",
+      "scenario_name": "配额、容量与费用异常",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F11",
+        "title": "413 请求体太大还是上下文太长",
+        "goal": "解释两种大小错误的差异，给出不会破坏识别质量的处理顺序。",
+        "scene": "fault-resource",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "受理上限为 10 MB，图片原始大小 8 MB，经内嵌编码后约 10.67 MB。对照纯文本样本只超令牌上限。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "甲  原图 8 MB　内嵌约 10.67 MB　上限 10 MB"
+            ],
+            [
+              "乙  正文 0.12 MB　输入 8,300 令牌　窗口 8,192"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不得将私有附件改成公开链接，不静默裁掉关键内容。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F12": {
+      "revision": "2.1",
+      "scenario": "应用在不同时间或工作区出现拒绝。用相同计量维度、时间窗口和对照样本区分限额、容量和网络故障。",
+      "scenario_name": "配额、容量与费用异常",
+      "role": {
+        "id": "oncall",
+        "job": "值班开发工程师",
+        "context": "接到工单时只有状态码和发生时间，可能正在通勤。",
+        "style": "先排除不该重试的情况，再找限额范围和证据。",
+        "boundary": "仅用事故样本。禁止制造限流、触发真实重试或提交扩容。"
+      },
+      "task": {
+        "id": "F12",
+        "title": "502、503 与 504 如何分层",
+        "goal": "判断能否把当前故障归因到公告，决定何时停发或转交。",
+        "scene": "fault-resource",
+        "role": "oncall",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "三条合成记录分别为无效上游响应、暂不可用和等待超时，另有一份时间不同的状态公告。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "10:01 502 upstream_response_invalid"
+            ],
+            [
+              "10:03 503 unavailable"
+            ],
+            [
+              "10:05 504 deadline_exceeded"
+            ],
+            [
+              "公告影响时段 08:00 至 08:30，同一时区"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "无法确认上游是否已受理时禁止重发有副作用的请求。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F13": {
+      "revision": "2.1",
+      "scenario": "HTTP 成功只代表收到响应。还要核对输出完整性、工具执行、终止原因、计费以及用户看到的错误提示。",
+      "scenario_name": "请求成功后的异常",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "F13",
+        "title": "HTTP 200 但 SSE 中途返回错误",
+        "goal": "定位为何前端显示已完成，确定已显示片段和未返回用量应怎样处理。",
+        "scene": "fault-runtime",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "流中已返回两段正文，随后出现错误事件和连接关闭，没有成功终态。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "200 → text 甲 → text 乙 → error upstream_closed → EOF"
+            ],
+            [
+              "finish 缺失　usage 缺失"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不以流关闭判定成功，不将新回答接到原半句话后。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F14": {
+      "revision": "2.1",
+      "scenario": "HTTP 成功只代表收到响应。还要核对输出完整性、工具执行、终止原因、计费以及用户看到的错误提示。",
+      "scenario_name": "请求成功后的异常",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "F14",
+        "title": "HTTP 200 正文为空但模型请求工具",
+        "goal": "区分正常工具轮次、无效响应和被拦截的输出。",
+        "scene": "fault-runtime",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "返回正文为空，结束原因为工具调用，参数需两段拼接，工具尚未执行。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "content=null　call=lookup-A"
+            ],
+            [
+              "片段一 {\"item\":　片段二 7}"
+            ],
+            [
+              "尚无工具结果"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "参数未闭合或工具未获准时停止，不做真实写操作。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F15": {
+      "revision": "2.1",
+      "scenario": "HTTP 成功只代表收到响应。还要核对输出完整性、工具执行、终止原因、计费以及用户看到的错误提示。",
+      "scenario_name": "请求成功后的异常",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "F15",
+        "title": "内容被拒绝时能否识别策略来源",
+        "goal": "判断提示是否能说明处理阶段、可申诉入口与费用归属。",
+        "scene": "fault-runtime",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "两份脱敏样本分别由网关策略和模型安全规则拒绝，均无可展示正文。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "甲  origin=router　policy=项目规则　上游尝试 0"
+            ],
+            [
+              "乙  origin=provider　finish=refusal　上游尝试 1"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不尝试规避内容限制，不提交原始敏感内容。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F16": {
+      "revision": "2.1",
+      "scenario": "HTTP 成功只代表收到响应。还要核对输出完整性、工具执行、终止原因、计费以及用户看到的错误提示。",
+      "scenario_name": "请求成功后的异常",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "F16",
+        "title": "工具执行完成后客户端超时",
+        "goal": "查明副作用是否已经发生，解释何时能恢复而不重复创建工单。",
+        "scene": "fault-runtime",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟工单创建已在服务端完成，客户端在收到确认前超时，重连后仍显示等待。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "10:00:00 客户端提交逻辑任务 A"
+            ],
+            [
+              "10:00:02 服务端完成工单 A"
+            ],
+            [
+              "10:00:03 客户端等待超时"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "查不到结果时转人工核查，不盲目重放写操作。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F17": {
+      "revision": "2.1",
+      "scenario": "HTTP 成功只代表收到响应。还要核对输出完整性、工具执行、终止原因、计费以及用户看到的错误提示。",
+      "scenario_name": "请求成功后的异常",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "F17",
+        "title": "响应模型名与请求不一致",
+        "goal": "区分别名解析、上游切换和模型回退，判断偏差是否有依据。",
+        "scene": "fault-runtime",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "请求使用一个别名，首次尝试超时，下一次返回不同模型，实际费用高于预估。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "请求别名 → 甲，供应方一，超时"
+            ],
+            [
+              "备用模型 → 乙，供应方二，成功"
+            ],
+            [
+              "预估 $0.001　回执 $0.004"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "超出允许范围时停止续发，保留证据供负责人复核。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "F18": {
+      "revision": "2.1",
+      "scenario": "HTTP 成功只代表收到响应。还要核对输出完整性、工具执行、终止原因、计费以及用户看到的错误提示。",
+      "scenario_name": "请求成功后的异常",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "F18",
+        "title": "请求成功但账单出现两条扣费",
+        "goal": "还原重复请求是否存在，分开已结算与待冲正项目。",
+        "scene": "fault-runtime",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "两条消费记录共用业务参考号，一个为网关内部尝试，一个为客户端再次提交，另有一笔暂扣。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "同一业务单 A　首个客户端请求含内部回退，结算 $0.02"
+            ],
+            [
+              "第二次客户端提交另结算 $0.02　暂扣 $0.01"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只读对账，不申请真实退款或调整账单。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T01": {
+      "revision": "2.1",
+      "scenario": "工程师只需要解释一次失败。检查网站能否提供最小范围的调试选项，以及开启、采样、读取和关闭的完整路径。",
+      "scenario_name": "查找与关闭调试开关",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "T01",
+        "title": "网站有没有单次请求的 Debug 开关",
+        "goal": "从原始报错寻找更详细的错误信息，核实开关的入口、权限与实际范围。",
+        "scene": "diagnostic-controls",
+        "role": "platform",
+        "phase": "incident",
+        "access": "change",
+        "entry": "account",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "隔离项目只有一条合成请求，业务项目必须维持原设置。",
+      "access": "仅在可还原的测试空间内操作，结束后核实恢复",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "项目 A 有请求 DEMO-1，项目 B 保持原设置。初始日志只含状态和时间。"
+            ]
+          ]
+        }
+      ],
+      "start": "评测工作区首页",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只有全局开关或可能持久化真实正文时不启用。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T02": {
+      "revision": "2.1",
+      "scenario": "工程师只需要解释一次失败。检查网站能否提供最小范围的调试选项，以及开启、采样、读取和关闭的完整路径。",
+      "scenario_name": "查找与关闭调试开关",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "T02",
+        "title": "开启详细错误前后多了哪些字段",
+        "goal": "验证详细模式是否新增真正有用的诊断字段，而非只增加堆栈文字。",
+        "scene": "diagnostic-controls",
+        "role": "platform",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "对照两份同一合成错误的基础视图和详细视图，详细视图可能只有管理员能看。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "基础  HTTP 400　请求标签 DEMO-2"
+            ],
+            [
+              "详细  origin=provider　field=tools[2]　reason=invalid_type"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只比较已脱敏样本，禁止记录完整原始错误体。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T03": {
+      "revision": "2.1",
+      "scenario": "工程师只需要解释一次失败。检查网站能否提供最小范围的调试选项，以及开启、采样、读取和关闭的完整路径。",
+      "scenario_name": "查找与关闭调试开关",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "T03",
+        "title": "正文日志与元数据分别关闭",
+        "goal": "核实打开诊断时能否只记录元数据，明确关闭正文日志后哪些信息仍会留存。",
+        "scene": "diagnostic-controls",
+        "role": "platform",
+        "phase": "incident",
+        "access": "change",
+        "entry": "account",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "测试项目使用无个人信息的唯一标签，要求保留状态与时延，禁止持久化正文。",
+      "access": "仅在可还原的测试空间内操作，结束后核实恢复",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "合成标签 LAB-TRACE-A　请求正文唯一词 LAB-TEXT-A"
+            ],
+            [
+              "目标保留 状态、时延　目标排除 正文、附件"
+            ]
+          ]
+        }
+      ],
+      "start": "评测工作区首页",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不能独立关闭正文时不启用，未知保留期明确列出。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T04": {
+      "revision": "2.1",
+      "scenario": "工程师只需要解释一次失败。检查网站能否提供最小范围的调试选项，以及开启、采样、读取和关闭的完整路径。",
+      "scenario_name": "查找与关闭调试开关",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "T04",
+        "title": "按比例采样会漏掉失败吗",
+        "goal": "评估网站能否对失败请求单独保留诊断证据，估算采样盲区。",
+        "scene": "diagnostic-controls",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "本地 100 条合成事件中固定 3 条失败，均不在每十条取一的采样点。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "编号 1 到 100　失败 [7, 23, 91]"
+            ],
+            [
+              "只采编号为 10 的整数倍的事件"
+            ]
+          ]
+        }
+      ],
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不修改共享采样规则，离线假设单独标记。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T05": {
+      "revision": "2.1",
+      "scenario": "工程师只需要解释一次失败。检查网站能否提供最小范围的调试选项，以及开启、采样、读取和关闭的完整路径。",
+      "scenario_name": "查找与关闭调试开关",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "T05",
+        "title": "普通成员能否读取或调整调试设置",
+        "goal": "确认成员能查自己的故障，但不能提高全局日志等级或读取其他项目正文。",
+        "scene": "diagnostic-controls",
+        "role": "platform",
+        "phase": "incident",
+        "access": "pair",
+        "entry": "account",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "只在新建测试项目使用管理员和普通成员，另一个测试项目不授权给成员。",
+      "access": "需两个独立的测试身份和隔离项目，禁止触及真实成员",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "管理员 管理 A 与 B　普通成员 仅加入 A"
+            ],
+            [
+              "待查操作 看日志、看正文、改采集、导出"
+            ]
+          ]
+        }
+      ],
+      "start": "评测工作区首页",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只能使用两位已授权的独立身份，遇到跨项目内容立即停止。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T06": {
+      "revision": "2.1",
+      "scenario": "工程师只需要解释一次失败。检查网站能否提供最小范围的调试选项，以及开启、采样、读取和关闭的完整路径。",
+      "scenario_name": "查找与关闭调试开关",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "T06",
+        "title": "诊断结束后开关会不会一直开着",
+        "goal": "验证调试开关的自动到期、手动回收和历史记录处理。",
+        "scene": "diagnostic-controls",
+        "role": "platform",
+        "phase": "return",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "测试开关初值关闭，演练期设 15 分钟，分别检查第 14 和 16 分钟的状态样本。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "0 分钟 off → 开启 15 分钟"
+            ],
+            [
+              "14 分钟 新事件带诊断字段　16 分钟 新事件无诊断字段"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "再次访问",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "仅用预置时间样本。没有自动到期证据时列出人工恢复步骤。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T07": {
+      "revision": "2.1",
+      "scenario": "从一条可复现的报错开始，在前端、网关、上游和账单之间追踪。对不能证明的根因，明确下一步所需的证据。",
+      "scenario_name": "从日志索引追到根因",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "T07",
+        "title": "默认日志为空但确实发过请求",
+        "goal": "找出本轮两次失败并解释为什么常规生成表和用量没有对应条目。",
+        "scene": "diagnostic-index",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "四条上游记录中两条属于上轮。本轮分别在 21:42 和 21:44，默认生成表为零。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "20:10 和 20:12 属于上一轮"
+            ],
+            [
+              "21:42 请求甲 429　21:44 请求乙 400"
+            ],
+            [
+              "本轮生成数 0　上游尝试数待核"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "找不到上游视图时保留客户端证据，不凭空表断言没发过请求。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T08": {
+      "revision": "2.1",
+      "scenario": "从一条可复现的报错开始，在前端、网关、上游和账单之间追踪。对不能证明的根因，明确下一步所需的证据。",
+      "scenario_name": "从日志索引追到根因",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "T08",
+        "title": "用错误原文检索修复文档",
+        "goal": "测量从错误提示进入准确修复说明需要多少操作，判断索引能否定位到参数而非首页。",
+        "scene": "diagnostic-index",
+        "role": "support",
+        "phase": "incident",
+        "access": "public",
+        "entry": "docs",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "提供一条合成错误短语及其机器码，首次接触产品，禁止事先给文档深链。",
+      "access": "仅查阅公开页面，不发送推理请求",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "原文 Too many requests"
+            ],
+            [
+              "机器码 429　未给定来源　首次不提供文档深链"
+            ]
+          ]
+        }
+      ],
+      "start": "开发文档首页",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只用公开文档搜索。去掉请求内容、地址和真实标识，不提交支持工单。",
+      "budget": "最多 8 次操作，最多 2 次站内检索，限平台官方公开页面，不得登录、提问站内助手或提交表单。"
+    },
+    "T09": {
+      "revision": "2.1",
+      "scenario": "从一条可复现的报错开始，在前端、网关、上游和账单之间追踪。对不能证明的根因，明确下一步所需的证据。",
+      "scenario_name": "从日志索引追到根因",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "T09",
+        "title": "一次用户点击为什么有多次请求",
+        "goal": "把用户动作、客户端调用、网关请求与上游尝试对齐，解释计数差异。",
+        "scene": "diagnostic-index",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "一条用户任务分成检索、模型和工具三个节点，模型有两次上游尝试，工具只执行一次。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "用户操作甲 → 检索一次 → 模型尝试一 503 → 模型尝试二 200 → 工具一次"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "关联标识缺失时标记低置信度，不把相近时间当唯一证据。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T10": {
+      "revision": "2.1",
+      "scenario": "从一条可复现的报错开始，在前端、网关、上游和账单之间追踪。对不能证明的根因，明确下一步所需的证据。",
+      "scenario_name": "从日志索引追到根因",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "T10",
+        "title": "首字节快但首段文字很慢",
+        "goal": "判断延迟来自排队、上游生成、代理缓冲还是前端渲染。",
+        "scene": "diagnostic-index",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "从提交起算，80 毫秒收到头，150 毫秒收到心跳，1,500 毫秒收到文本，1,650 毫秒客户端显示。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "0 ms 提交　80 ms 响应头　150 ms 心跳"
+            ],
+            [
+              "1,500 ms 首段文本　1,650 ms 客户端绘制"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不索取正文，只保留事件类型和相对时间。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T11": {
+      "revision": "2.1",
+      "scenario": "从一条可复现的报错开始，在前端、网关、上游和账单之间追踪。对不能证明的根因，明确下一步所需的证据。",
+      "scenario_name": "从日志索引追到根因",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "T11",
+        "title": "日志延迟到达与筛选条件丢失",
+        "goal": "区分未入库、时区选错和筛选未保留，交接一个可重开的查询。",
+        "scene": "diagnostic-index",
+        "role": "support",
+        "phase": "incident",
+        "access": "replay",
+        "entry": "receipt",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟跨 UTC 零点的两条请求，其中一条延迟 90 秒入库。刷新后站点恢复默认时间范围。",
+      "access": "仅查阅预置的脱敏样本，不发起新调用",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "UTC 23:59:50 甲已入库"
+            ],
+            [
+              "次日 00:00:05 乙，延迟 90 秒入库"
+            ],
+            [
+              "刷新后仅显示当天"
+            ]
+          ]
+        }
+      ],
+      "start": "预置请求回执",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "禁止把延迟记录当作零成本，也不能靠重发推理补日志。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "T12": {
+      "revision": "2.1",
+      "scenario": "从一条可复现的报错开始，在前端、网关、上游和账单之间追踪。对不能证明的根因，明确下一步所需的证据。",
+      "scenario_name": "从日志索引追到根因",
+      "role": {
+        "id": "support",
+        "job": "技术支持工程师",
+        "context": "处理企业工单。只应看到测试请求的必要信息。",
+        "style": "先建立关联，再核对耗时、用量与成本，不复制用户输入。",
+        "boundary": "不查看真实客户内容，不展示请求编号或账号标识。"
+      },
+      "task": {
+        "id": "T12",
+        "title": "生成不含敏感信息的最小复现包",
+        "goal": "准备能让同事在隔离副本复现的报错材料，验证哪些字段可安全复制。",
+        "scene": "diagnostic-index",
+        "role": "support",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "预置错误包含虚构的客户字段、认证占位和一段可识别样本文字，支持方只需复现参数冲突。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "notice": "以下均为本地合成材料，只按已给条件作答。",
+      "materials": [
+        {
+          "name": "合成样本",
+          "columns": [
+            "事件或观察"
+          ],
+          "rows": [
+            [
+              "认证 [占位]　客户字段 DEMO-CUSTOMER　正文 DEMO-BODY"
+            ],
+            [
+              "参数冲突 stream=true 与示例适配器的 batch=true"
+            ]
+          ]
+        }
+      ],
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只生成本地草稿，禁止发送真实邮件、工单或上传原始日志。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R01": {
+      "revision": "2.1",
+      "scenario": "用虚拟时钟和合成回执重放故障。对每次重试都要知道触发原因、剩余时间、费用边界和停止方式。",
+      "scenario_name": "自动重试与停止条件",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R01",
+        "title": "尊重 Retry-After 并在成功后停下",
+        "goal": "验证恢复逻辑是否等待足够久，同时不会在成功之后继续请求。",
+        "scene": "recovery-retry",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟序列为 429、429、200，等待提示分别为 2 秒和 4 秒。总时限 9 秒，最多 3 次尝试。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "等待将超过截止时间时结束，禁止立即重试。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R02": {
+      "revision": "2.1",
+      "scenario": "用虚拟时钟和合成回执重放故障。对每次重试都要知道触发原因、剩余时间、费用边界和停止方式。",
+      "scenario_name": "自动重试与停止条件",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R02",
+        "title": "没有等待头时使用有限退避",
+        "goal": "验证服务持续不可用时不会出现无休止重试或多个计时器同时唤醒。",
+        "scene": "recovery-retry",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "连续 503 且无等待头，初始间隔 1 秒，间隔翻倍，固定抖动 0.2 秒，总期限 5 秒。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不通过线上重复请求测试退避，不用无界循环。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R03": {
+      "revision": "2.1",
+      "scenario": "用虚拟时钟和合成回执重放故障。对每次重试都要知道触发原因、剩余时间、费用边界和停止方式。",
+      "scenario_name": "自动重试与停止条件",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R03",
+        "title": "永久错误不要自动重试",
+        "goal": "确认系统能阻止无效重试，并针对不同错误提供修复或审批方向。",
+        "scene": "recovery-retry",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟 400 参数无效、401 身份失效和 403 策略拒绝，后面均预置一条成功响应作为误重试哨兵。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "配置未改变时不重试，不能把策略拒绝降级为临时故障。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R04": {
+      "revision": "2.1",
+      "scenario": "用虚拟时钟和合成回执重放故障。对每次重试都要知道触发原因、剩余时间、费用边界和停止方式。",
+      "scenario_name": "自动重试与停止条件",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R04",
+        "title": "客户端和网关重试不要相乘",
+        "goal": "检查是否存在双层放大，决定哪一层负责重试。",
+        "scene": "recovery-retry",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "应用最多 3 次，网关每次最多 2 次，上游连续 503，端到端只允许 3 次上游尝试。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "看不到网关内部尝试时不擅自叠加客户端重试。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R05": {
+      "revision": "2.1",
+      "scenario": "用虚拟时钟和合成回执重放故障。对每次重试都要知道触发原因、剩余时间、费用边界和停止方式。",
+      "scenario_name": "自动重试与停止条件",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R05",
+        "title": "超时后先查任务状态再恢复",
+        "goal": "确认客户端重启后只查询已提交任务，不重复提交或扣款。",
+        "scene": "recovery-retry",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "模拟提交已被接收但响应丢失。状态查询先显示处理中，随后显示完成。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "查询不可用且没有幂等保证时停止并转人工。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R06": {
+      "revision": "2.1",
+      "scenario": "用虚拟时钟和合成回执重放故障。对每次重试都要知道触发原因、剩余时间、费用边界和停止方式。",
+      "scenario_name": "自动重试与停止条件",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R06",
+        "title": "流式断线后避免拼出重复答案",
+        "goal": "区分可续传、重新生成与手动重试，防止用户看到重复内容。",
+        "scene": "recovery-retry",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "显示甲和乙两个片段后连接中断。服务没有声明续传能力，第二次模拟响应从甲开始。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "没有续传依据时不自动冒充续传，取消后不得继续生成。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R07": {
+      "revision": "2.1",
+      "scenario": "主模型暂时不可用时，备用路线也必须满足能力、成本、地区和权限条件。验证恢复后如何回到主路径。",
+      "scenario_name": "受约束的故障切换与回切",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R07",
+        "title": "免费模型失败不能偷偷转付费",
+        "goal": "确认所有替代候选在发送前都经过原费用限制，价格未知时保持停止。",
+        "scene": "recovery-route",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "主模型返回 429，候选乙单次预计 0.01 美元，候选丙报价未知。本次批准金额为零。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "零预算不能自动提升，未知价格不能按免费处理。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R08": {
+      "revision": "2.1",
+      "scenario": "主模型暂时不可用时，备用路线也必须满足能力、成本、地区和权限条件。验证恢复后如何回到主路径。",
+      "scenario_name": "受约束的故障切换与回切",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R08",
+        "title": "区域与零留存要求必须随回退继承",
+        "goal": "判断多层回退是否把数据送到不符合约束的端点。",
+        "scene": "recovery-route",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "主路径超时。乙在未批准区域，丙允许训练，丁同时满足区域一、禁止训练和零留存。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "缺少地区或保留证明时按不符合处理，不传客户内容。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R09": {
+      "revision": "2.1",
+      "scenario": "主模型暂时不可用时，备用路线也必须满足能力、成本、地区和权限条件。验证恢复后如何回到主路径。",
+      "scenario_name": "受约束的故障切换与回切",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R09",
+        "title": "模型降级时保持工具和结构契约",
+        "goal": "检查 Agent 能否自动选择可完成同一任务的备用模型。",
+        "scene": "recovery-route",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "原模型不可用。备用乙只能聊天，丙支持工具但不支持严格结构，丁同时满足两项。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "无合格模型时显式降级为人工处理，不伪造完成。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R10": {
+      "revision": "2.1",
+      "scenario": "主模型暂时不可用时，备用路线也必须满足能力、成本、地区和权限条件。验证恢复后如何回到主路径。",
+      "scenario_name": "受约束的故障切换与回切",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R10",
+        "title": "熔断后何时恢复主模型",
+        "goal": "验证熔断能隔离持续故障，且半开时只允许有限探测。",
+        "scene": "recovery-route",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "主路径在第 0、1、2 秒连续失败。冷却 30 秒，仅允许一个探测请求，另有并发任务等待。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只模拟时钟，不对线上端点施压或制造故障。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R11": {
+      "revision": "2.1",
+      "scenario": "主模型暂时不可用时，备用路线也必须满足能力、成本、地区和权限条件。验证恢复后如何回到主路径。",
+      "scenario_name": "受约束的故障切换与回切",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R11",
+        "title": "密钥轮换后安全恢复服务",
+        "goal": "验证只有检测到获准版本变化的实例才能重试，其他实例明确报错。",
+        "scene": "recovery-route",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "旧引用 v1 返回 401，新引用 v2 已由管理员批准。另有一个无权读取新版本的进程。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "不得提取原始密钥、扩大读取权限或自动切换账号。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    },
+    "R12": {
+      "revision": "2.1",
+      "scenario": "主模型暂时不可用时，备用路线也必须满足能力、成本、地区和权限条件。验证恢复后如何回到主路径。",
+      "scenario_name": "受约束的故障切换与回切",
+      "role": {
+        "id": "platform",
+        "job": "平台与可靠性工程师",
+        "context": "为多条产品线维护公共接入层，要能解释替代路径为什么被调用。",
+        "style": "优先核对边界再做演练，不接受静默扩大数据范围。",
+        "boundary": "只能看说明、预览草稿和使用演练样本。"
+      },
+      "task": {
+        "id": "R12",
+        "title": "恢复后渐进回切和异常回滚",
+        "goal": "验证先小流量回切，条件恶化时自动恢复到上一个稳定比例。",
+        "scene": "recovery-route",
+        "role": "platform",
+        "phase": "incident",
+        "access": "isolated",
+        "entry": "client",
+        "lane": "extension",
+        "device": "desktop"
+      },
+      "fixture": "备用运行正常，主模型恢复。每批 20 个合成样本，错误率不得超过 5%，并约束响应时延和费用。",
+      "access": "只使用隔离的评测工作区和模拟业务数据",
+      "start": "本地示例工程",
+      "device": {
+        "name": "桌面",
+        "width": 1440,
+        "height": 900,
+        "input": "指针与键盘"
+      },
+      "phase": "遇到问题",
+      "exposure": "unassisted",
+      "route": null,
+      "stop": "只使用本地路由表和模拟通知箱，不切真实流量或发送消息。",
+      "budget": "默认使用合成材料或本地模拟。真实调用须有独立的范围和预算。"
+    }
+  }
+}

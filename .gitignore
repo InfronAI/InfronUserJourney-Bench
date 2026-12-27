@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+work/
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+.DS_Store
+
+/export/
+/studies/*/*/

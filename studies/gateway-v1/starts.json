@@ -1,0 +1,368 @@
+{
+  "G01": {
+    "infron": [
+      {
+        "at": "2026-12-19T09:43:42.049Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T09:44:28.005Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "openrouter": [
+      {
+        "at": "2026-12-19T09:44:47.843Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "requesty": [
+      {
+        "at": "2026-12-19T09:45:10.761Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G04": {
+    "openrouter": [
+      {
+        "at": "2026-12-19T09:45:28.994Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "requesty": [
+      {
+        "at": "2026-12-19T09:45:42.765Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "infron": [
+      {
+        "at": "2026-12-19T09:46:04.011Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T09:46:40.282Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G07": {
+    "requesty": [
+      {
+        "at": "2026-12-19T09:47:03.618Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T09:48:09.250Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "infron": [
+      {
+        "at": "2026-12-19T09:48:39.673Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "openrouter": [
+      {
+        "at": "2026-12-19T09:49:02.972Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T09:50:06.442Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G10": {
+    "requesty": [
+      {
+        "at": "2026-12-19T09:50:40.277Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T09:51:14.636Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "openrouter": [
+      {
+        "at": "2026-12-19T09:51:33.286Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "infron": [
+      {
+        "at": "2026-12-19T09:51:50.176Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T09:52:19.848Z",
+        "source": "directory",
+        "kind": "interrupted"
+      },
+      {
+        "at": "2026-12-19T09:53:15.483Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T09:55:11.908Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G13": {
+    "openrouter": [
+      {
+        "at": "2026-12-19T09:55:36.447Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T09:56:20.270Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "infron": [
+      {
+        "at": "2026-12-19T09:56:41.785Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "requesty": [
+      {
+        "at": "2026-12-19T09:57:18.737Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T09:57:47.862Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G16": {
+    "infron": [
+      {
+        "at": "2026-12-19T09:58:26.333Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T10:00:07.359Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "requesty": [
+      {
+        "at": "2026-12-19T10:00:22.800Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "openrouter": [
+      {
+        "at": "2026-12-19T10:00:37.538Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G19": {
+    "infron": [
+      {
+        "at": "2026-12-19T10:00:58.815Z",
+        "source": "first_file",
+        "kind": "interrupted"
+      },
+      {
+        "at": "2026-12-19T10:02:05.601Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T10:03:10.510Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T10:04:46.341Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "openrouter": [
+      {
+        "at": "2026-12-19T10:05:10.846Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T10:06:07.795Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "requesty": [
+      {
+        "at": "2026-12-19T10:06:28.052Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T10:06:59.928Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G22": {
+    "openrouter": [
+      {
+        "at": "2026-12-19T10:07:15.702Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "requesty": [
+      {
+        "at": "2026-12-19T10:07:41.113Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "infron": [
+      {
+        "at": "2026-12-19T10:08:02.430Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G25": {
+    "requesty": [
+      {
+        "at": "2026-12-19T10:08:22.158Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "infron": [
+      {
+        "at": "2026-12-19T10:08:54.552Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "openrouter": [
+      {
+        "at": "2026-12-19T10:09:16.611Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G28": {
+    "requesty": [
+      {
+        "at": "2026-12-19T10:10:13.826Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T10:12:58.244Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "openrouter": [
+      {
+        "at": "2026-12-19T10:13:19.796Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "infron": [
+      {
+        "at": "2026-12-19T10:13:53.387Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G31": {
+    "openrouter": [
+      {
+        "at": "2026-12-19T10:14:11.795Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "infron": [
+      {
+        "at": "2026-12-19T10:14:32.704Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "requesty": [
+      {
+        "at": "2026-12-19T10:14:55.009Z",
+        "source": "capture",
+        "kind": "gap"
+      },
+      {
+        "at": "2026-12-19T10:16:33.605Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  },
+  "G34": {
+    "infron": [
+      {
+        "at": "2026-12-19T10:17:11.635Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "requesty": [
+      {
+        "at": "2026-12-19T10:17:40.990Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ],
+    "openrouter": [
+      {
+        "at": "2026-12-19T10:18:18.364Z",
+        "source": "capture",
+        "kind": "released"
+      }
+    ]
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "scope": "local-path-correction",
+  "when": "2026-12-20T16:44:54+00:00",
+  "code": {
+    "connections.py": "a6288006ea326138dc156f59fd61eda32879a633a9c14764cdbb5337291d7ade",
+    "connection_probe.py": "81a9e9adab80183c14742386c7348f13d4744f32d729a1ec06b1dfd622df6891",
+    "client_probe.py": "ab0b10317b58562789c898e531af298058d4fd2a9ddaf6c7c408f1d052f2f326",
+    "command_probe.py": "57fc0391e53573521b9a2699f32ce5107e8896555a0979b0c03fdd3e2bcfdcb0",
+    "route_recovery.py": "bee5a1706d088b728e03df595462ebab2a89063ab86aa65c8d27d69109b2b7aa"
+  },
+  "clients": {
+    "codex": {
+      "bad": "/api/v1/v1/responses",
+      "terse": {
+        "version": "codex-cli 0.179.0",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0
+        ],
+        "visible": {
+          "model_hint": false,
+          "unknown_warning": false,
+          "status": true,
+          "reason": false,
+          "bad_path": true,
+          "good_path": false,
+          "receipt": true
+        },
+        "elapsed_ms": 139
+      },
+      "detail": {
+        "version": "codex-cli 0.179.0",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0
+        ],
+        "visible": {
+          "model_hint": false,
+          "unknown_warning": false,
+          "status": true,
+          "reason": true,
+          "bad_path": true,
+          "good_path": true,
+          "receipt": true
+        },
+        "elapsed_ms": 131
+      },
+      "corrected": {
+        "client": "codex",
+        "site": "openrouter",
+        "version": "codex-cli 0.179.0",
+        "recipe": "240aa168a48eb2175f4719aea1961fbb1a0783d290a671db53aa42072f38ff1e",
+        "endpoint": "/api/v1/responses",
+        "model": true,
+        "bearer": true,
+        "requests": 1,
+        "exit": 0,
+        "readback": true
+      }
+    },
+    "claude": {
+      "bad": "/api/v1/v1/messages",
+      "terse": {
+        "version": "2.1.323 (Claude Code)",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0,
+          12
+        ],
+        "visible": {
+          "model_hint": true,
+          "unknown_warning": true,
+          "status": false,
+          "reason": false,
+          "bad_path": false,
+          "good_path": false,
+          "receipt": false
+        },
+        "elapsed_ms": 481
+      },
+      "detail": {
+        "version": "2.1.323 (Claude Code)",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0,
+          5
+        ],
+        "visible": {
+          "model_hint": true,
+          "unknown_warning": true,
+          "status": false,
+          "reason": false,
+          "bad_path": false,
+          "good_path": false,
+          "receipt": false
+        },
+        "elapsed_ms": 389
+      },
+      "corrected": {
+        "client": "claude",
+        "site": "openrouter",
+        "version": "2.1.323 (Claude Code)",
+        "recipe": "23ee3a45f7184c1ce3a2e909ff437b288f3fdfefa754ce8990dae3bcf6714cc8",
+        "endpoint": "/api/v1/messages",
+        "model": true,
+        "bearer": true,
+        "requests": 1,
+        "exit": 0,
+        "readback": true
+      }
+    },
+    "opencode": {
+      "bad": "/api/v1/v1/chat/completions",
+      "terse": {
+        "version": "1.19.6",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0
+        ],
+        "visible": {
+          "model_hint": false,
+          "unknown_warning": false,
+          "status": true,
+          "reason": false,
+          "bad_path": true,
+          "good_path": false,
+          "receipt": true
+        },
+        "elapsed_ms": 2631
+      },
+      "detail": {
+        "version": "1.19.6",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0
+        ],
+        "visible": {
+          "model_hint": false,
+          "unknown_warning": false,
+          "status": true,
+          "reason": true,
+          "bad_path": true,
+          "good_path": true,
+          "receipt": true
+        },
+        "elapsed_ms": 2719
+      },
+      "corrected": {
+        "client": "opencode",
+        "site": "openrouter",
+        "version": "1.19.6",
+        "recipe": "7ad3d36968286465ad85f9f5c369e433e095af13b840ea2073f706ba96c0a550",
+        "endpoint": "/api/v1/chat/completions",
+        "model": true,
+        "bearer": true,
+        "requests": 1,
+        "exit": 0,
+        "readback": true
+      }
+    },
+    "python": {
+      "bad": "/api/v1/v1/chat/completions",
+      "terse": {
+        "version": "3.74.1",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0
+        ],
+        "visible": {
+          "model_hint": false,
+          "unknown_warning": false,
+          "status": true,
+          "reason": false,
+          "bad_path": false,
+          "good_path": false,
+          "receipt": false
+        },
+        "elapsed_ms": 869
+      },
+      "detail": {
+        "version": "3.74.1",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0
+        ],
+        "visible": {
+          "model_hint": false,
+          "unknown_warning": false,
+          "status": true,
+          "reason": true,
+          "bad_path": false,
+          "good_path": true,
+          "receipt": false
+        },
+        "elapsed_ms": 918
+      },
+      "corrected": {
+        "client": "python",
+        "site": "openrouter",
+        "version": "3.74.1",
+        "recipe": "d8d7d7e755d682dbeac6dfc8e40cb328d53aa1ce26ffbc5f750893b206d84fce",
+        "endpoint": "/api/v1/chat/completions",
+        "model": true,
+        "bearer": true,
+        "requests": 1,
+        "exit": 0,
+        "readback": true
+      }
+    }
+  },
+  "control": {
+    "name": "claude-sonnet-4-6",
+    "trial": {
+      "bad": "/api/v1/v1/messages",
+      "terse": {
+        "version": "2.1.323 (Claude Code)",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0,
+          5
+        ],
+        "visible": {
+          "model_hint": true,
+          "unknown_warning": false,
+          "status": false,
+          "reason": false,
+          "bad_path": false,
+          "good_path": false,
+          "receipt": false
+        },
+        "elapsed_ms": 472
+      },
+      "detail": {
+        "version": "2.1.323 (Claude Code)",
+        "state": "returned",
+        "exit": 1,
+        "at_ms": [
+          0,
+          4
+        ],
+        "visible": {
+          "model_hint": true,
+          "unknown_warning": false,
+          "status": false,
+          "reason": false,
+          "bad_path": false,
+          "good_path": false,
+          "receipt": false
+        },
+        "elapsed_ms": 482
+      },
+      "corrected": {
+        "client": "claude",
+        "site": "openrouter",
+        "version": "2.1.323 (Claude Code)",
+        "recipe": "42e4fe2f439ebec0da38ac7b032a498e307b120d86bdfdead450a4ee3d69c67b",
+        "endpoint": "/api/v1/messages",
+        "model": true,
+        "bearer": true,
+        "requests": 1,
+        "exit": 0,
+        "readback": true
+      }
+    }
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "scope": "synthetic-transport",
+  "live": 0,
+  "runs": [
+    {
+      "at": "2026-12-21T01:15:43.477597+00:00",
+      "cases": {
+        "busy": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "backoff",
+            "outcome": "RateLimitError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "backoff",
+            "outcome": "RateLimitError"
+          }
+        },
+        "html": {
+          "default": {
+            "accepted": false,
+            "calls": 1,
+            "next": "content",
+            "outcome": "str"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "content",
+            "outcome": "stopped-before-parse"
+          }
+        },
+        "html-unavailable": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "content",
+            "outcome": "InternalServerError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "content",
+            "outcome": "InternalServerError"
+          }
+        },
+        "interstitial-down": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "pause",
+            "outcome": "InternalServerError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "InternalServerError"
+          }
+        },
+        "interstitial-forbidden": {
+          "default": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "PermissionDeniedError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "PermissionDeniedError"
+          }
+        },
+        "interstitial-ok": {
+          "default": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "str"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "stopped-before-parse"
+          }
+        },
+        "interstitial-rate": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "pause",
+            "outcome": "RateLimitError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "RateLimitError"
+          }
+        },
+        "policy": {
+          "default": {
+            "accepted": false,
+            "calls": 1,
+            "next": "permission",
+            "outcome": "PermissionDeniedError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "permission",
+            "outcome": "PermissionDeniedError"
+          }
+        },
+        "success": {
+          "default": {
+            "accepted": true,
+            "calls": 1,
+            "next": "check-result",
+            "outcome": "ChatCompletion"
+          },
+          "guarded": {
+            "accepted": true,
+            "calls": 1,
+            "next": "check-result",
+            "outcome": "ChatCompletion"
+          }
+        },
+        "upstream": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "backoff",
+            "outcome": "InternalServerError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "backoff",
+            "outcome": "InternalServerError"
+          }
+        }
+      },
+      "fingerprint": "0cad732c54069fda4989206a9fa8e2537b90e7751e25c0d0bf7e788b0f413f9b",
+      "httpx": "0.28.1",
+      "version": "2.20.0"
+    },
+    {
+      "at": "2026-12-21T01:15:36.264689+00:00",
+      "cases": {
+        "busy": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "backoff",
+            "outcome": "RateLimitError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "backoff",
+            "outcome": "RateLimitError"
+          }
+        },
+        "html": {
+          "default": {
+            "accepted": false,
+            "calls": 1,
+            "next": "content",
+            "outcome": "str"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "content",
+            "outcome": "stopped-before-parse"
+          }
+        },
+        "html-unavailable": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "content",
+            "outcome": "InternalServerError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "content",
+            "outcome": "InternalServerError"
+          }
+        },
+        "interstitial-down": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "pause",
+            "outcome": "InternalServerError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "InternalServerError"
+          }
+        },
+        "interstitial-forbidden": {
+          "default": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "PermissionDeniedError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "PermissionDeniedError"
+          }
+        },
+        "interstitial-ok": {
+          "default": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "str"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "stopped-before-parse"
+          }
+        },
+        "interstitial-rate": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "pause",
+            "outcome": "RateLimitError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "pause",
+            "outcome": "RateLimitError"
+          }
+        },
+        "policy": {
+          "default": {
+            "accepted": false,
+            "calls": 1,
+            "next": "permission",
+            "outcome": "PermissionDeniedError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "permission",
+            "outcome": "PermissionDeniedError"
+          }
+        },
+        "success": {
+          "default": {
+            "accepted": true,
+            "calls": 1,
+            "next": "check-result",
+            "outcome": "ChatCompletion"
+          },
+          "guarded": {
+            "accepted": true,
+            "calls": 1,
+            "next": "check-result",
+            "outcome": "ChatCompletion"
+          }
+        },
+        "upstream": {
+          "default": {
+            "accepted": false,
+            "calls": 3,
+            "next": "backoff",
+            "outcome": "InternalServerError"
+          },
+          "guarded": {
+            "accepted": false,
+            "calls": 1,
+            "next": "backoff",
+            "outcome": "InternalServerError"
+          }
+        }
+      },
+      "fingerprint": "0cad732c54069fda4989206a9fa8e2537b90e7751e25c0d0bf7e788b0f413f9b",
+      "httpx": "0.29.0",
+      "version": "3.74.1"
+    }
+  ],
+  "examples": {
+    "success": {
+      "status": 200,
+      "mime": "application/json",
+      "marked": false
+    },
+    "policy": {
+      "status": 403,
+      "mime": "application/json",
+      "marked": false
+    },
+    "busy": {
+      "status": 429,
+      "mime": "application/json",
+      "marked": false
+    },
+    "upstream": {
+      "status": 503,
+      "mime": "application/json",
+      "marked": false
+    },
+    "html": {
+      "status": 200,
+      "mime": "text/html",
+      "marked": false
+    },
+    "html-unavailable": {
+      "status": 503,
+      "mime": "text/html",
+      "marked": false
+    },
+    "interstitial-ok": {
+      "status": 200,
+      "mime": "text/html",
+      "marked": true
+    },
+    "interstitial-forbidden": {
+      "status": 403,
+      "mime": "text/html",
+      "marked": true
+    },
+    "interstitial-rate": {
+      "status": 429,
+      "mime": "text/html",
+      "marked": true
+    },
+    "interstitial-down": {
+      "status": 503,
+      "mime": "text/html",
+      "marked": true
+    }
+  },
+  "labels": {
+    "check-result": "校验结构和终态",
+    "pause": "暂停，交给站点或操作者核验",
+    "content": "停下核对响应类型",
+    "permission": "核对权限及拒绝来源",
+    "backoff": "确认幂等性和预算后评估退避",
+    "stop": "停止并检查响应"
+  },
+  "sources": [
+    [
+      "整页验证的响应标识",
+      "https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/detect-response/"
+    ],
+    [
+      "嵌入式验证与人工交互",
+      "https://developers.cloudflare.com/cloudflare-challenges/challenge-types/turnstile/"
+    ],
+    [
+      "Python SDK 重试设置",
+      "https://github.com/openai/openai-python#retries"
+    ]
+  ]
+}

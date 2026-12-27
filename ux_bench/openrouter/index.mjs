@@ -1,0 +1,12 @@
+export {route,origin} from './site.mjs';
+import {developer} from './developer.mjs';
+import {examples} from './code.mjs';
+import {procurement} from './procurement.mjs';
+import {architect} from './architect.mjs';
+import {keys} from './keys.mjs';
+import {visuals} from './creative.mjs';
+import {audio} from './audio.mjs';
+import {student} from './student.mjs';
+import {tour} from './tour.mjs';
+import {publicSupport} from './support.mjs';
+export const flows={...publicSupport,...tour,...student,...audio,...visuals,...keys,...architect,...procurement,...examples,...developer};

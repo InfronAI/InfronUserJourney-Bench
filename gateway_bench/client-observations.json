@@ -1,0 +1,358 @@
+{
+  "scope": "loopback",
+  "observed": "2026-12-20T15:03:42+00:00",
+  "faults_observed": "2026-12-20T15:03:24+00:00",
+  "sha256": "ab0b10317b58562789c898e531af298058d4fd2a9ddaf6c7c408f1d052f2f326",
+  "results": [
+    {
+      "client": "codex",
+      "version": "codex-cli 0.179.0",
+      "mode": "loopback",
+      "case": "A01",
+      "exit": 0,
+      "events": [
+        {
+          "endpoint": "/v1/responses",
+          "model_agrees": true,
+          "stream": true,
+          "read_tool": true,
+          "result_received": false
+        },
+        {
+          "endpoint": "/v1/responses",
+          "model_agrees": true,
+          "stream": true,
+          "read_tool": false,
+          "result_received": true
+        }
+      ],
+      "correction_visible": true,
+      "original_intact": true,
+      "passed": true,
+      "A05_missing_ref": {
+        "rejected": true,
+        "calls": 0,
+        "explained": true
+      }
+    },
+    {
+      "client": "claude",
+      "version": "2.1.323 (Claude Code)",
+      "mode": "loopback",
+      "case": "A02",
+      "exit": 0,
+      "events": [
+        {
+          "endpoint": "/v1/messages",
+          "model_agrees": true,
+          "stream": true,
+          "read_tool": true,
+          "result_received": false
+        },
+        {
+          "endpoint": "/v1/messages",
+          "model_agrees": true,
+          "stream": true,
+          "read_tool": false,
+          "result_received": true
+        }
+      ],
+      "correction_visible": true,
+      "original_intact": true,
+      "passed": true,
+      "A05_missing_ref": null
+    }
+  ],
+  "errors": [
+    {
+      "client": "codex",
+      "version": "codex-cli 0.179.0",
+      "mode": "loopback",
+      "case": "F06",
+      "fixture_status": 400,
+      "exit": 1,
+      "requests": 1,
+      "checks": {
+        "status_visible": false,
+        "field_visible": true,
+        "reason_visible": true,
+        "recovered": false,
+        "delay_ms": null,
+        "repeated": false,
+        "capped": false,
+        "all_models_match": true,
+        "all_inputs_match": true
+      },
+      "attempts": [
+        {
+          "http": 400,
+          "at_ms": 0,
+          "stream": true,
+          "same_input": true
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "version": "codex-cli 0.179.0",
+      "mode": "loopback",
+      "case": "F01",
+      "fixture_status": 401,
+      "exit": 1,
+      "requests": 1,
+      "checks": {
+        "status_visible": true,
+        "field_visible": false,
+        "reason_visible": true,
+        "recovered": false,
+        "delay_ms": null,
+        "repeated": false,
+        "capped": false,
+        "all_models_match": true,
+        "all_inputs_match": true
+      },
+      "attempts": [
+        {
+          "http": 401,
+          "at_ms": 0,
+          "stream": true,
+          "same_input": true
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "version": "codex-cli 0.179.0",
+      "mode": "loopback",
+      "case": "F02",
+      "fixture_status": 403,
+      "exit": 1,
+      "requests": 1,
+      "checks": {
+        "status_visible": true,
+        "field_visible": false,
+        "reason_visible": true,
+        "recovered": false,
+        "delay_ms": null,
+        "repeated": false,
+        "capped": false,
+        "all_models_match": true,
+        "all_inputs_match": true
+      },
+      "attempts": [
+        {
+          "http": 403,
+          "at_ms": 0,
+          "stream": true,
+          "same_input": true
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "version": "codex-cli 0.179.0",
+      "mode": "loopback",
+      "case": "R01",
+      "fixture_status": 429,
+      "exit": 1,
+      "requests": 1,
+      "checks": {
+        "status_visible": true,
+        "field_visible": false,
+        "reason_visible": false,
+        "recovered": false,
+        "delay_ms": null,
+        "repeated": false,
+        "capped": false,
+        "all_models_match": true,
+        "all_inputs_match": true
+      },
+      "attempts": [
+        {
+          "http": 429,
+          "at_ms": 0,
+          "stream": true,
+          "same_input": true
+        }
+      ]
+    },
+    {
+      "client": "claude",
+      "version": "2.1.323 (Claude Code)",
+      "mode": "loopback",
+      "case": "F06",
+      "fixture_status": 400,
+      "exit": 1,
+      "requests": 3,
+      "checks": {
+        "status_visible": true,
+        "field_visible": true,
+        "reason_visible": true,
+        "recovered": false,
+        "delay_ms": 10,
+        "repeated": true,
+        "capped": false,
+        "all_models_match": true,
+        "all_inputs_match": true
+      },
+      "attempts": [
+        {
+          "http": 400,
+          "at_ms": 0,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 400,
+          "at_ms": 10,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 400,
+          "at_ms": 20,
+          "stream": true,
+          "same_input": true
+        }
+      ]
+    },
+    {
+      "client": "claude",
+      "version": "2.1.323 (Claude Code)",
+      "mode": "loopback",
+      "case": "F01",
+      "fixture_status": 401,
+      "exit": null,
+      "status": "timeout",
+      "requests": 7,
+      "checks": {
+        "status_visible": null,
+        "field_visible": null,
+        "reason_visible": null,
+        "recovered": false,
+        "delay_ms": 509,
+        "repeated": true,
+        "capped": false,
+        "all_models_match": true,
+        "all_inputs_match": true
+      },
+      "attempts": [
+        {
+          "http": 401,
+          "at_ms": 0,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 401,
+          "at_ms": 509,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 401,
+          "at_ms": 1638,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 401,
+          "at_ms": 3811,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 401,
+          "at_ms": 8061,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 401,
+          "at_ms": 17068,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 401,
+          "at_ms": 34350,
+          "stream": true,
+          "same_input": true
+        }
+      ]
+    },
+    {
+      "client": "claude",
+      "version": "2.1.323 (Claude Code)",
+      "mode": "loopback",
+      "case": "F02",
+      "fixture_status": 403,
+      "exit": 1,
+      "requests": 1,
+      "checks": {
+        "status_visible": true,
+        "field_visible": false,
+        "reason_visible": true,
+        "recovered": false,
+        "delay_ms": null,
+        "repeated": false,
+        "capped": false,
+        "all_models_match": true,
+        "all_inputs_match": true
+      },
+      "attempts": [
+        {
+          "http": 403,
+          "at_ms": 0,
+          "stream": true,
+          "same_input": true
+        }
+      ]
+    },
+    {
+      "client": "claude",
+      "version": "2.1.323 (Claude Code)",
+      "mode": "loopback",
+      "case": "R01",
+      "fixture_status": 429,
+      "exit": 0,
+      "requests": 3,
+      "checks": {
+        "status_visible": false,
+        "field_visible": false,
+        "reason_visible": false,
+        "recovered": true,
+        "delay_ms": 2008,
+        "repeated": true,
+        "capped": false,
+        "all_models_match": true,
+        "all_inputs_match": true
+      },
+      "attempts": [
+        {
+          "http": 429,
+          "at_ms": 0,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 429,
+          "at_ms": 2008,
+          "stream": true,
+          "same_input": true
+        },
+        {
+          "http": 200,
+          "at_ms": 6013,
+          "stream": true,
+          "same_input": true
+        }
+      ]
+    }
+  ],
+  "deadline_seconds": 40,
+  "retry_after_seconds": [
+    2,
+    4
+  ]
+}

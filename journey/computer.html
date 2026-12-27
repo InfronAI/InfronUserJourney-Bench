@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Infron · 网页交互评测</title>
+  <style>/*__STYLE__*/</style>
+</head>
+<body>
+  <header><div class="wrap header">
+    <b class="logo"><i></i>Infron</b><span class="sub">测试项目</span>
+    <div class="right"><span id="count"></span><span id="timer"></span><span id="rec">准备录制</span></div>
+  </div></header>
+  <main class="wrap">
+    <div id="waiting" class="box wait"><h1>正在连接评测环境</h1><p>仅录制本标签页的测试任务。请勿输入真实凭证或个人信息。</p></div>
+    <div id="app" hidden>
+      <article class="box goal"><div><b id="role"></b><span id="steps"></span></div><p id="goal"></p></article>
+      <div class="columns">
+        <nav aria-label="测试项目功能">
+          <button data-tab="market">模型市场</button>
+          <button data-tab="chat">Chat 测试台</button>
+          <button data-tab="logs">活动日志</button>
+          <button data-tab="settings">项目设置</button>
+          <button data-tab="quote">向用户报价</button>
+          <button data-tab="finish">提交结果</button>
+        </nav>
+        <div class="box controls" id="controls"></div>
+        <div class="box feedback">
+          <div class="feedback-title"><h2>操作记录</h2><span id="pending" hidden>正在处理…</span></div>
+          <div id="feed" tabindex="0" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div id="end" class="box wait" hidden><span id="end-mark">✓</span><h1 id="end-title">本轮已结束</h1><p id="end-text"></p><div id="end-answer"></div></div>
+  </main>
+  <div id="pointer" hidden></div>
+  <script>/*__UI__*/</script>
+</body>
+</html>

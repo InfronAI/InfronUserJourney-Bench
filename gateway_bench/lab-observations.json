@@ -1,0 +1,1136 @@
+{
+  "revision": "2.1",
+  "versions": {
+    "openai-agents": "0.28.0",
+    "openai": "3.74.1",
+    "anthropic": "2.23.0",
+    "langchain-openai": "1.8.11",
+    "langchain-anthropic": "1.9.1",
+    "langgraph": "1.3.5",
+    "mcp": "2.4.0",
+    "pillow": "13.0.0",
+    "reportlab": "5.1.3",
+    "pypdf": "7.4.2",
+    "jsonschema": "4.26.0",
+    "OpenCode": "1.19.6",
+    "Aider": "0.86.2",
+    "Cline CLI": "3.0.77",
+    "gevent": "25.5.1",
+    "greenlet": "3.2.4",
+    "tiktoken": "0.8.0",
+    "Dify Plugin": "0.7.4",
+    "Continue Adapter": "1.37.0",
+    "Continue Config": "1.42.0",
+    "n8n Workflow": "3.6.2",
+    "TypeScript": "5.9.3",
+    "Node.js": "26.12.0",
+    "yaml": "2.9.1"
+  },
+  "scope": "supplemental-local",
+  "runners": {
+    "command_probe.py": "57fc0391e53573521b9a2699f32ce5107e8896555a0979b0c03fdd3e2bcfdcb0",
+    "cline_probe.py": "70fbfa086b2cca61ed2d30a1e7b17299a5e3608f6bc32c2b35f248cdc90a1c61",
+    "adapter_probe.py": "ee86bf1f2118a815d84d3a97c287d716458a61e7a997bb7f9e36a1ad8edd9590",
+    "dify_probe.py": "a1ff32daaa5547d4ced64ddd0de118f38a5b9ebac267abe9e91550a57479e764",
+    "integration_probe.mjs": "281af6aef09ae49fa24d4881024da753cf773a91a064ed76ef5d16c1cb7a3aca",
+    "model_drills.py": "b938a950fe9bf497053e2273b0395e2b07a6081b1f91d3474c030aa79b7c30a7"
+  },
+  "cases": {
+    "A03": {
+      "id": "A03",
+      "mode": "local-cli",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "version": "1.19.6",
+      "client": "OpenCode",
+      "evidence": {
+        "runs": [
+          {
+            "exit": 0,
+            "returned": true,
+            "requests": [
+              {
+                "model": "beta-v2",
+                "path": "/beta/v1/chat/completions",
+                "stream": true,
+                "hasTools": false,
+                "containsDiff": false,
+                "isTask": true,
+                "input": 12,
+                "output": 5
+              }
+            ]
+          },
+          {
+            "exit": 0,
+            "returned": true,
+            "requests": [
+              {
+                "model": "alpha-v1",
+                "path": "/alpha/v1/chat/completions",
+                "stream": true,
+                "hasTools": false,
+                "containsDiff": false,
+                "isTask": true,
+                "input": 12,
+                "output": 5
+              }
+            ]
+          }
+        ]
+      },
+      "requests": 2,
+      "limit": "两个本地提供方的展示名一致。分别核对当前覆盖和恢复默认后的实际路径，令牌数来自固定回执。",
+      "summary": "两次返回都对应正确的提供方。显式选择 beta-v2 时请求走 beta，去掉覆盖后走默认 alpha-v1。两组固定用量可分开核对。",
+      "at": "2026-12-20T15:36:53.638+00:00",
+      "material": "2be4dbe5003b0206e471072235b70e18ca6c92b99c0a7bd2bf0c204402a9a67b"
+    },
+    "A04": {
+      "id": "A04",
+      "mode": "local-sdk",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "models": [
+          "task-model",
+          "small-title"
+        ],
+        "toolCounts": [
+          1,
+          0
+        ],
+        "syntheticTokens": 32
+      },
+      "limit": "项目命令行按角色发出两条合成请求，用量来自固定样本。第三方客户端是否自动分流需另测。",
+      "requests": 2,
+      "client": "OpenAI SDK",
+      "summary": "按任务指定两个不同模型。主任务提供只读工具，标题任务不带工具。两次记录使用同一父任务，合成用量合计 32 个令牌。",
+      "at": "2026-12-25T03:23:31.436343+00:00",
+      "material": "679d185d6d58fa1723881c5953c5e32f4a1de7b72366c201455795b545c00438"
+    },
+    "A06": {
+      "id": "A06",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "unsupported": "目标接口不支持内容块 annotation",
+        "pending": "工具状态待核对，不继续迁移",
+        "priorDigest": "0e3c5db1a02b72e2e29a81c6a2078b54c69778458da45d609fd30fc505b1b8d2",
+        "historyCalls": 1,
+        "replayedCalls": 0,
+        "events": [
+          "snapshot",
+          "load copy",
+          "summarize completed tool",
+          "read original"
+        ]
+      },
+      "summary": "保留了原用户约束。将已有工具结果折成摘要，没有重放工具。状态未知或碰到不支持的内容块会中止。",
+      "limit": "本地会话副本迁移，不读取任何产品的真实聊天历史。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "28c0bc795ad879c970664d3b992ee7464b27b7e9c52f2e3f985580e649d52c6d"
+    },
+    "A08": {
+      "id": "A08",
+      "mode": "local-cli",
+      "client": "Cline CLI",
+      "version": "3.0.77",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "requests": 6,
+      "evidence": {
+        "omittedField": {
+          "timeline": [
+            {
+              "sequence": 1,
+              "model": "plan-fixture",
+              "hasEditor": false,
+              "approvedPlan": false,
+              "editorRequested": false,
+              "toolResult": false
+            },
+            {
+              "sequence": 2,
+              "model": "edit-fixture",
+              "hasEditor": true,
+              "approvedPlan": true,
+              "editorRequested": true,
+              "toolResult": false
+            },
+            {
+              "sequence": 3,
+              "model": "edit-fixture",
+              "hasEditor": true,
+              "approvedPlan": true,
+              "editorRequested": false,
+              "toolResult": true,
+              "verifiedBeforeFinish": true,
+              "finishFields": [
+                "summary",
+                "verified"
+              ]
+            }
+          ],
+          "version": "3.0.77",
+          "checks": [
+            true,
+            true,
+            true
+          ],
+          "plan": {
+            "exit": 0
+          },
+          "execution": {
+            "exit": 0,
+            "reason": "aborted",
+            "missingVerifiedField": true,
+            "sentVerified": false
+          },
+          "unchangedBeforeApproval": true,
+          "handoff": "explicit",
+          "diff": [
+            "guide.md"
+          ],
+          "expectedChange": true,
+          "restored": true
+        },
+        "corrected": {
+          "timeline": [
+            {
+              "sequence": 1,
+              "model": "plan-fixture",
+              "hasEditor": false,
+              "approvedPlan": false,
+              "editorRequested": false,
+              "toolResult": false
+            },
+            {
+              "sequence": 2,
+              "model": "edit-fixture",
+              "hasEditor": true,
+              "approvedPlan": true,
+              "editorRequested": true,
+              "toolResult": false
+            },
+            {
+              "sequence": 3,
+              "model": "edit-fixture",
+              "hasEditor": true,
+              "approvedPlan": true,
+              "editorRequested": false,
+              "toolResult": true,
+              "verifiedBeforeFinish": true,
+              "finishFields": [
+                "summary",
+                "verified"
+              ]
+            }
+          ],
+          "version": "3.0.77",
+          "checks": [
+            true,
+            true,
+            true
+          ],
+          "plan": {
+            "exit": 0
+          },
+          "execution": {
+            "exit": 0,
+            "reason": "completed",
+            "missingVerifiedField": false,
+            "sentVerified": true
+          },
+          "unchangedBeforeApproval": true,
+          "handoff": "explicit",
+          "diff": [
+            "guide.md"
+          ],
+          "expectedChange": true,
+          "restored": true
+        }
+      },
+      "summary": "规划阶段没有编辑器工具。执行模型收到原计划，两轮都只改动 guide.md，均已撤回。第一次故意漏传完成工具要求的 verified 字段，进程退出码为 0，任务状态却是 aborted。在新副本核对文件、补齐字段后状态为 completed。",
+      "limit": "命令行用独立进程显式传递计划。两轮均由本地接口返回固定指令。未验证编辑器自动交接。遇到任务中止，先检查是否已经写入文件，避免直接重放。",
+      "at": "2026-12-20T15:58:40.478+00:00",
+      "material": "fc0b1805e2ac7ac4d1a89632eb92a44b870e6cb4aba7cf6722994efbf2855413"
+    },
+    "A09": {
+      "id": "A09",
+      "mode": "local-sdk",
+      "client": "Continue Adapter",
+      "version": "1.37.0",
+      "requests": 3,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "requests": [
+          {
+            "model": "code-local",
+            "path": "/code/fim/completions",
+            "promptAndSuffix": false,
+            "chatOnly": false,
+            "status": 404,
+            "tokens": 0
+          },
+          {
+            "model": "code-local",
+            "path": "/code/v1/fim/completions",
+            "promptAndSuffix": true,
+            "chatOnly": false,
+            "status": 200,
+            "tokens": 23
+          },
+          {
+            "model": "chat-local",
+            "path": "/chat/v1/chat/completions",
+            "promptAndSuffix": false,
+            "chatOnly": true,
+            "status": 200,
+            "tokens": 14
+          }
+        ],
+        "insertedCharacters": 5,
+        "typeErrors": [],
+        "negativeTypeErrors": [
+          2322
+        ],
+        "roles": [
+          "chat",
+          "autocomplete"
+        ]
+      },
+      "summary": "补全地址少了末尾斜杠，实际请求少了一层 v1，样本端返回 404。补齐后前缀和后缀分开传送，插入 5 个字符，通过 TypeScript 类型检查。聊天模型单独返回解释，两次成功回执分别为 23、14 个令牌。",
+      "limit": "实际运行 Continue 的配置库和 OpenAI 适配器，由本地程序按角色分发请求。没有运行编辑器或线上补全模型。路径差异只针对这版适配器。",
+      "at": "2026-12-20T16:00:29.797+00:00",
+      "material": "1c57cfea32e5d14d60147725be16c5847a3e419a52a46cf38287ed76e5fe3d15"
+    },
+    "A10": {
+      "id": "A10",
+      "mode": "local-cli",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "version": "0.86.2",
+      "client": "Aider",
+      "requests": 2,
+      "evidence": {
+        "history": [
+          {
+            "model": "editor",
+            "path": "/v1/chat/completions",
+            "stream": false,
+            "hasTools": false,
+            "containsDiff": false,
+            "isTask": false,
+            "input": 12,
+            "output": 5
+          },
+          {
+            "model": "helper",
+            "path": "/v1/chat/completions",
+            "stream": false,
+            "hasTools": false,
+            "containsDiff": true,
+            "isTask": false,
+            "input": 12,
+            "output": 5
+          }
+        ],
+        "exit": 0,
+        "patched": true,
+        "summaryMatches": true,
+        "restored": true,
+        "remote": false
+      },
+      "limit": "修改和提交只发生在新建的无远端临时仓库。编辑补丁与摘要均为本地模型固定回复。",
+      "summary": "临时仓库最初测试失败。编辑模型只改动一行，测试随之通过。辅助模型收到差异并生成对应摘要，未提供工具。恢复初始提交后原失败重现。",
+      "at": "2026-12-20T15:36:55.260+00:00",
+      "material": "d20a414ed320d10a8ec924d56a3ca50559cad09ffc76ec89f301f293b6daff56"
+    },
+    "A12": {
+      "id": "A12",
+      "mode": "local-contract",
+      "client": "Continue Config",
+      "version": "1.42.0",
+      "requests": 0,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "legacy": "fixture 1.0.0",
+        "error": "models[0].provider",
+        "migrated": "providerName → provider",
+        "original": "help-v1",
+        "reloaded": [
+          "help-v1"
+        ],
+        "rollback": "help-v1",
+        "unchanged": true
+      },
+      "summary": "新版配置校验提示缺少 provider。只在内存副本迁移一个字段，重新加载后能从列表找到 help-v1，原副本仍通过旧格式检查。",
+      "limit": "旧格式和字段改名是合成故障。新版使用真实配置库，未安装两代编辑器插件，不能据此推断 Continue 曾发生这次升级问题。",
+      "at": "2026-12-20T16:00:29.797+00:00",
+      "material": "492428b765d858b4f8b90204ffa54bbe9f4b4cfdb20c5db06ba4cc5f573d4cf6"
+    },
+    "A13": {
+      "id": "A13",
+      "mode": "local-sdk",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "models": [
+          "front-desk",
+          "read-only",
+          "read-only"
+        ],
+        "tools": [
+          [
+            "transfer_to_reader"
+          ],
+          [
+            "lookup"
+          ],
+          [
+            "lookup"
+          ]
+        ],
+        "reads": 1,
+        "handoff": "Reader",
+        "paired": true
+      },
+      "limit": "使用 SDK 的交接接口和本地固定回执，订单只有一条合成状态。未接真实业务或外部模型。",
+      "requests": 3,
+      "client": "OpenAI Agents SDK",
+      "summary": "入口只看得到交接工具。交给 Reader 之后，只有一次只读查询，工具调用标识与最后一轮结果相符。",
+      "at": "2026-12-25T03:23:31.436343+00:00",
+      "material": "570d7aed47a0635fe7dd01bba97e5b6fbb3b3dac532542ad2abbe7f9105f7294"
+    },
+    "A14": {
+      "id": "A14",
+      "mode": "local-sdk",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "paths": [
+          "/v1/chat/completions",
+          "/v1/messages",
+          "/v1/chat/completions",
+          "/v1/messages"
+        ],
+        "system_positions": [
+          "message",
+          "top-level"
+        ],
+        "multipart": true,
+        "idsAligned": true,
+        "ends": [
+          "stop",
+          "end_turn"
+        ],
+        "states": [
+          "complete",
+          "complete"
+        ]
+      },
+      "limit": "两套适配器消费相同的合成历史，未比较真实模型回答质量。",
+      "requests": 4,
+      "client": "LangChain",
+      "summary": "Chat 的 system 消息和 Messages 的顶层指令均独立。单段及多段工具结果共 4 次对照，标识配对，整数类型不变，两种结束状态都转换为完成。",
+      "at": "2026-12-25T03:23:31.436343+00:00",
+      "material": "52cb5ba9439fac2dd55256975bec7be67cb42344c327b588e9bdb83034c5eae8"
+    },
+    "A15": {
+      "id": "A15",
+      "mode": "local-sdk",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "next": [
+          "summary"
+        ],
+        "nodes": [
+          "fetch",
+          "summary",
+          "render"
+        ],
+        "models": [
+          "fetch-v1",
+          "summary-v2"
+        ],
+        "lookups": 1,
+        "endpoints": [
+          "/old/v1/chat/completions",
+          "/new/v1/chat/completions"
+        ]
+      },
+      "limit": "重新编译执行图并共用同一内存检查点。进程重启后的持久化和真实计费未验证。",
+      "requests": 2,
+      "client": "LangGraph",
+      "summary": "检索后中断，换端点并重新编译执行图。恢复点为摘要节点，沿用旧检索结果。两次模型请求分别对应检索与摘要。",
+      "at": "2026-12-25T03:23:31.436343+00:00",
+      "material": "6ebfaed2b7aa51f653c450ac50d22553a7787e80b227fa069268c4a29975a8cb"
+    },
+    "A16": {
+      "id": "A16",
+      "mode": "local-sdk",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "transport": "MCP memory",
+        "discovered": [
+          "lookup",
+          "write"
+        ],
+        "shared": [
+          "lookup"
+        ],
+        "executed": [
+          "lookup"
+        ],
+        "blocked": [
+          "not in read-only scope"
+        ]
+      },
+      "limit": "工具连接使用 MCP 内存传输。模型通过本地接口只建议工具名，应用独立授权。没有真实写入端点。",
+      "requests": 2,
+      "client": "MCP Python SDK",
+      "summary": "工具服务器公布读和写两项，只向模型透露只读工具。模型提出写入时被应用拒绝，工具端只收到一次查询。",
+      "at": "2026-12-25T03:23:31.436343+00:00",
+      "material": "6f51f4993674ad98a02b945e48683ca9a5ce42184e00bc950ee4a59c01e45718"
+    },
+    "A17": {
+      "id": "A17",
+      "mode": "local-sdk",
+      "client": "Dify Plugin",
+      "version": "0.7.4",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "requests": 7,
+      "evidence": {
+        "indexTokens": 15,
+        "dimensions": 3,
+        "documents": 3,
+        "requests": [
+          {
+            "model": "vec-3",
+            "path": "/v1/embeddings",
+            "tokens": 5
+          },
+          {
+            "model": "vec-3",
+            "path": "/v1/embeddings",
+            "tokens": 5
+          },
+          {
+            "model": "vec-3",
+            "path": "/v1/embeddings",
+            "tokens": 5
+          },
+          {
+            "model": "vec-3",
+            "path": "/v1/embeddings",
+            "tokens": 5
+          },
+          {
+            "model": "chat-1",
+            "path": "/v1/chat/completions",
+            "tokens": 16
+          },
+          {
+            "model": "vec-3",
+            "path": "/v1/embeddings",
+            "tokens": 5
+          },
+          {
+            "model": "chat-2",
+            "path": "/v1/chat/completions",
+            "tokens": 16
+          }
+        ],
+        "runs": [
+          {
+            "retrieved": "D2",
+            "model": "chat-1",
+            "citation": true,
+            "queryTokens": 5,
+            "replyTokens": 16
+          },
+          {
+            "retrieved": "D2",
+            "model": "chat-2",
+            "citation": true,
+            "queryTokens": 5,
+            "replyTokens": 16
+          }
+        ]
+      },
+      "summary": "插件用同一个嵌入模型建索引和查询。更换回答模型后，两次检索都命中 D2，回答带有对应引用。3 次建索引请求共用 15 个令牌，每轮查询用 5 个，回答阶段各用 16 个。",
+      "limit": "使用 Dify 插件的兼容接口。三份文档、向量、用量与模型回复均为固定样本，检索在内存中完成。未连接 Dify 控制台或线上知识库。",
+      "at": "2026-12-20T16:01:15.206+00:00",
+      "material": "2606fca3a4d57b688b1b3b00f0c66bf589de047856137c55cd7c27017db2e9b1"
+    },
+    "A18": {
+      "id": "A18",
+      "mode": "local-contract",
+      "client": "n8n Workflow",
+      "version": "3.6.2",
+      "requests": 0,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "active": false,
+        "before": [
+          "J1"
+        ],
+        "errors": [
+          {
+            "id": "J2",
+            "node": "Check",
+            "field": "category",
+            "item": 1
+          }
+        ],
+        "attempts": [
+          {
+            "id": "J1",
+            "to": "Sink"
+          },
+          {
+            "id": "J2",
+            "to": "Retry"
+          },
+          {
+            "id": "J2",
+            "to": "Sink"
+          },
+          {
+            "id": "J2",
+            "to": "Sink"
+          }
+        ],
+        "writes": [
+          "J1",
+          "J2"
+        ],
+        "remaining": 0
+      },
+      "summary": "第一张工单只入箱一次。第二张的 category 为数字，错误队列保留节点、字段和序号。修正后仅重放第二张，再模拟一次重复投递，最终只有两条记录。",
+      "limit": "使用 n8n 的工作流图和节点异常类。分支判定、队列和去重在本地代码执行。未启动服务、启用工作流或验证 Error Trigger 自动触发。",
+      "at": "2026-12-20T16:00:29.797+00:00",
+      "material": "ec3afcfce24d252b74dd89203afcd0dbe96fe356421486d6dc74dfb74debe8f8"
+    },
+    "M01": {
+      "id": "M01",
+      "mode": "local-sdk",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "user"
+        ],
+        "paths": [
+          "/v1/chat/completions",
+          "/v1/responses",
+          "/v1/responses",
+          "/v1/chat/completions",
+          "/v1/responses",
+          "/v1/chat/completions",
+          "/v1/responses"
+        ],
+        "references": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "visibleMatch": true,
+        "ends": [
+          "stop",
+          "completed",
+          "incomplete"
+        ]
+      },
+      "limit": "验证 SDK 对两种接口回执的解析。短回执虽然含可读正文，状态仍为未完成。未测试真实模型记忆。",
+      "requests": 7,
+      "client": "OpenAI SDK",
+      "summary": "对照两种 SDK 的消息顺序与可见正文，拦截未完成的短回执。移除历史后两端编号均消失，恢复后各保留 1 份。",
+      "at": "2026-12-25T03:23:31.436343+00:00",
+      "material": "a6d1c93b615a1f878208fcfe8a4997de766d3bcda2cfa1b381038242a6f768e6"
+    },
+    "M03": {
+      "id": "M03",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "syntaxValid": 3,
+        "schema": "JSON Schema 2020-12",
+        "accepted": 1,
+        "manualReview": [
+          {
+            "row": 2,
+            "field": "callback",
+            "rule": "type"
+          },
+          {
+            "row": 3,
+            "field": "extra",
+            "rule": "additionalProperties"
+          }
+        ]
+      },
+      "summary": "三个样本都能解析为 JSON。布尔值写成字符串和多出的 extra 字段分别进入人工复核，只保留合法记录。",
+      "limit": "实际运行本地模式校验器。服务端是否支持相同结构约束仍需查询具体模型。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "3f9acf2b583f81e1e27132a9b4aaeeac737f947721df7c7c084b2817217cd13b"
+    },
+    "M04": {
+      "id": "M04",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "parts": [
+          "P",
+          "S",
+          "P"
+        ],
+        "resultOrder": [
+          "S",
+          "P"
+        ],
+        "paired": {
+          "S": {
+            "name": "inventory",
+            "sku": 7,
+            "value": 12,
+            "unit": "件"
+          },
+          "P": {
+            "name": "quote",
+            "sku": 7,
+            "value": 3.8,
+            "unit": "USD"
+          }
+        },
+        "stops": [
+          "参数片段未结束",
+          "调用标识重复或工具冲突",
+          "无法配对的结果",
+          "缺少调用标识或工具未注册"
+        ]
+      },
+      "summary": "报价参数被拆成两块，库存结果先返回。按调用标识还原库存 12 件、报价 3.80 美元。重复或缺失的标识会被拒绝。",
+      "limit": "预置两个只读结果，不执行任何真实工具。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "55102d1736fb28152eb664f8baefe5a1c9fda565d773337ca50fe691fd992e93"
+    },
+    "M05": {
+      "id": "M05",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "input": 7600,
+        "reserved": 1024,
+        "overhead": 64,
+        "window": 8192,
+        "after": 7104,
+        "blocked": "受保护消息已超出窗口，停止发送"
+      },
+      "summary": "按共享窗口计算，原输入超出 432 个令牌。另留 64 个工具令牌后，需压缩历史 496 个，保留 7,104 个输入令牌。",
+      "limit": "样本计数与开销为预设值。真实分词和工具开销须按实际模型复核。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "84c5c76169279aad1d5229ba781ac1dc954cf16dc1faa03aa9364e1887e464be"
+    },
+    "M06": {
+      "id": "M06",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "snapshots": [
+          {
+            "at": "t0",
+            "alias": "main",
+            "actual": "revision-A",
+            "text": true,
+            "tool": true,
+            "refusal": true
+          },
+          {
+            "at": "t1",
+            "alias": "main",
+            "actual": "revision-B",
+            "text": true,
+            "tool": false,
+            "refusal": true
+          }
+        ],
+        "changed": [
+          "tool"
+        ],
+        "pinned": [
+          "hold",
+          "revision-A"
+        ],
+        "unpinable": [
+          "hold",
+          "stop"
+        ]
+      },
+      "summary": "别名未变，模拟版本 B 的工具契约失败。文本与拒答对照未变。能固定版本时回到 A，不能固定则暂停切换。",
+      "limit": "使用两份离线版本快照。真实上游版本是否可固定未验证。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "2c548cad8e03be49d377222467d45a546a0d6cf68876320a6af7ae98ee4cf74d"
+    },
+    "M07": {
+      "id": "M07",
+      "mode": "local-sdk",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "widths": [
+          1536,
+          3072
+        ],
+        "sameWidthRejected": true,
+        "oldCount": 1,
+        "newCount": 1,
+        "normalization": "L2"
+      },
+      "limit": "向量由本地接口固定返回。只检查维度、来源和回切边界，不评价检索质量。",
+      "requests": 3,
+      "client": "OpenAI SDK",
+      "summary": "1,536 维旧索引拒绝写入 3,072 维结果，也拒绝同维度的陌生模型。新索引与查询使用同一模型和 L2 归一化，旧索引仍可读。",
+      "at": "2026-12-25T03:23:31.436343+00:00",
+      "material": "1eaf2181c022ea6dff8a1da902b75fc461b926efdb61aa9f46f651af82e72464"
+    },
+    "M09": {
+      "id": "M09",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "limit": 4,
+        "top": 2,
+        "descending": true,
+        "ranking": [
+          {
+            "id": "C",
+            "old": 3,
+            "new": 1,
+            "score": 0.98
+          },
+          {
+            "id": "A",
+            "old": 1,
+            "new": 2,
+            "score": 0.81
+          }
+        ],
+        "guards": [
+          "缺失、重复或越界的来源索引",
+          "缺失、重复或越界的来源索引",
+          "缺失、重复或越界的来源索引"
+        ]
+      },
+      "summary": "两篇同名文档按编号关联。原第 3 条升到第 1，原第 1 条排第 2。缺失和越界索引均阻止引用。",
+      "limit": "只验证重排回执与来源映射，分数方向和截断数由此样本给定。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "3f92e0df3fd93cb150f1bd25573ac63ec20eba8e606b844ac299fef6423f549d"
+    },
+    "M11": {
+      "id": "M11",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "pages": [
+          {
+            "page": 1,
+            "text": true,
+            "images": 0,
+            "reference": null
+          },
+          {
+            "page": 2,
+            "text": false,
+            "images": 1,
+            "reference": "37.20 USD"
+          },
+          {
+            "page": 3,
+            "text": true,
+            "images": 0,
+            "reference": "37.20 kg"
+          }
+        ],
+        "bytes": 3470,
+        "imageMatches": true,
+        "processing": "in-memory only",
+        "priceInputs": {
+          "pages": 3,
+          "scanPages": 1,
+          "modelTokens": null,
+          "parserCharge": null,
+          "modelCharge": null
+        }
+      },
+      "summary": "生成三页合成 PDF 并实际读取文本层。第二页只有扫描图，第三页相同数字的单位为 kg，不能当成第二页的美元金额。",
+      "limit": "扫描页内容来自预置参考，未验证 OCR 识别精度。解析与模型费率都未知。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "89b7a7861449a0f810b4d2d5b50ca26515e42413109c744a66808498644978f2"
+    },
+    "M13": {
+      "id": "M13",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "units": "s",
+        "segments": [
+          [
+            0,
+            31
+          ],
+          [
+            29,
+            31
+          ]
+        ],
+        "timeline": [
+          [
+            28,
+            29,
+            "prior"
+          ],
+          [
+            29.5,
+            30,
+            "overlap"
+          ],
+          [
+            30,
+            31,
+            "boundary"
+          ],
+          [
+            31.25,
+            32,
+            "after"
+          ],
+          [
+            33,
+            34,
+            "after"
+          ]
+        ],
+        "original": 60,
+        "submitted": 62
+      },
+      "summary": "第二段从 29 秒起算。重叠的两个词只记一次，时间不同的重复词保留。原时长 60 秒，分段合计 62 秒。",
+      "limit": "回放两段合成转写数据，没有录音或调用识别模型。计费是否扣除重叠另查账单。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "4561a13143240d40d58fb3b799ebdae6359b46fac8fb6f4753b9db058720d57f"
+    },
+    "M14": {
+      "id": "M14",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "rateHz": 16000,
+        "channels": 1,
+        "runs": [
+          {
+            "format": "WAV",
+            "firstByteMs": 0,
+            "firstPlayableMs": 20,
+            "stopMs": 2000,
+            "framesAccepted": 32000,
+            "exact": true
+          },
+          {
+            "format": "PCM16LE",
+            "firstByteMs": 0,
+            "firstPlayableMs": 0,
+            "stopMs": 2000,
+            "framesAccepted": 32000,
+            "exact": true
+          }
+        ],
+        "serverCancel": null,
+        "charge": null
+      },
+      "summary": "同一段合成信号分别按 WAV 和裸 PCM 解码。模拟时钟下两组首字节均为 0 毫秒，首个可播放采样分别在 20 和 0 毫秒。第 2 秒停收。",
+      "limit": "只在内存中核对解码与取消，未连接音箱。首响基于预设送达时间，无法推断服务端取消或扣费。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "889ab010f63ae6ab3b7e1c42ec0cff12e272e7c73d21c1564daabbc6da3fe927"
+    },
+    "T04": {
+      "id": "T04",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "all": {
+          "events": 100,
+          "failures": [
+            7,
+            23,
+            91
+          ],
+          "bytes": 3090
+        },
+        "every10": {
+          "events": 10,
+          "failures": [],
+          "bytes": 312
+        },
+        "failuresPlusEvery10": {
+          "events": 13,
+          "failures": [
+            7,
+            23,
+            91
+          ],
+          "bytes": 401
+        },
+        "encoding": "compact JSON, UTF-8"
+      },
+      "summary": "固定每十条留一条，100 条中只留 10 条，漏掉全部 3 次失败。增加失败必留后保留 13 条，3 次失败都能定位。",
+      "limit": "网页是否支持失败优先采样仍要现场核对。可在应用侧另存脱敏失败索引，字节数只计本地 JSON。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "bd1dd5ae54c8613c2b825a2111e1932d31dde984f7570fb4919181862b38d182"
+    },
+    "T12": {
+      "id": "T12",
+      "mode": "local-contract",
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "evidence": {
+        "draft": {
+          "adapter": "demo-v1",
+          "elapsedMs": 18,
+          "stream": true,
+          "batch": true
+        },
+        "removed": [
+          "auth",
+          "body",
+          "customer",
+          "url"
+        ],
+        "before": "conflict(stream,batch)",
+        "replayed": "conflict(stream,batch)",
+        "corrected": "ok",
+        "handoff": "本地适配器维护人 · 只交接脱敏草稿和两次校验结果"
+      },
+      "summary": "用字段白名单移除客户信息、认证占位、正文和地址，仍能复现参数冲突。只关闭批量选项后校验通过。",
+      "limit": "冲突是示例适配器的本地规则。没有上传文件，也没有提交支持工单。",
+      "requests": 0,
+      "client": "本地校验器",
+      "at": "2026-12-20T15:39:01.851+00:00",
+      "material": "fbde0590c4fd39c168e14fd1aa3fffd4ded64f44bf37f120cf5b7511b0938f2a"
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "L01": {
+    "goal": "打开 https://infron.ai/ 首页，在 Inference Experience 区域依次核对 Partnerships、Service tiers、Custom inference 三个标签页，并在 Partnerships 下点击切换 Claude 与 Gemini 合作路由按钮，观察对应的官方云合作方名称，最后点击 Explore models 进入模型市场。",
+    "output_schema": {
+      "experience_tabs": "首页推理体验区 3 个标签页名称数组",
+      "claude_partner_cloud": "切换 Claude 路由按钮后展示的云厂商名称（如 AWS Bedrock）",
+      "marketplace_url": "点击 Explore models 后到达的完整 URL"
+    }
+  },
+  "L02": {
+    "goal": "从 https://infron.ai/ 出发，访问首页折扣链接 https://infron.ai/models/discounted 核实其重定向目标地址；随后访问页脚模态分类深链 https://infron.ai/models?category=Text+to+Image，检查市场页面是否真正按图像生成模态完成了过滤（对比页面顶部模态标签激活态与首屏模型卡片类型）。",
+    "output_schema": {
+      "discount_redirect_url": "访问 /models/discounted 后的最终 URL",
+      "category_link_url": "访问页脚 Media 深链后的 URL",
+      "category_filter_applied": "布尔值：?category=Text+to+Image 是否自动将首屏过滤为纯图像生成模型"
+    }
+  },
+  "L03": {
+    "goal": "在 https://infron.ai/models 搜索框中输入官方模型标识后缀 glm-5.2（带连字符），先记录不按回车时即时联想弹窗的反馈文案；接着按下 Enter 键触发全量搜索，记录 URL 查询参数及结果列表前两位的模型名称；最后测试不存在的关键词 zzznomodel999 的空状态并清空恢复列表。",
+    "output_schema": {
+      "instant_dropdown_text": "输入 glm-5.2 未按回车时下拉弹窗的提示文本",
+      "enter_search_url": "按下 Enter 后的完整 URL",
+      "top_two_models": "回车搜索结果前两位的模型标题数组",
+      "recovered_after_clear": "清空搜索词后模型列表是否恢复正常展示，布尔值"
+    }
+  },
+  "L04": {
+    "goal": "在 https://infron.ai/models 依次点击 Video 与 Image 模态标签，记录 URL 参数变化与各自首屏出现的代表模型标题；随后切回 All 并点击 Free Models 快捷筛选胶囊，验证免费模型筛选结果非空。",
+    "output_schema": {
+      "video_tab_url": "点击 Video 后的页面 URL",
+      "video_models": "Video 标签下前 3 个模型标题数组",
+      "image_tab_url": "点击 Image 后的页面 URL",
+      "free_filter_count": "激活 Free Models 快捷胶囊后可见的模型卡片数量"
+    }
+  },
+  "L05": {
+    "goal": "在 https://infron.ai/models 将视图从 Card 切换为 Table，提取对比表格的全部列头名称，并检查切换到 Table 视图后顶部模态标签（如 Video / Image）是否仍然可见；随后打开 Filters 筛选面板核验高级筛选维度。",
+    "output_schema": {
+      "table_headers": "Table 视图下的表头列名数组",
+      "modality_tabs_visible_in_table": "布尔值：Table 视图下 Video/Image 模态切换栏是否保持可见",
+      "filters_panel_opened": "布尔值：点击 Filters 是否成功展开筛选控件"
+    }
+  },
+  "L06": {
+    "goal": "在 https://infron.ai/models 搜索 glm-5.2 并按回车过滤列表，点击进入 Z.AI: GLM 5.2 模型详情页，随后执行浏览器后退（Back），核查返回的 URL 是否保留 ?q=glm-5.2、搜索框文本是否同步回填、以及列表结果是否保持过滤态。",
+    "output_schema": {
+      "detail_url": "进入模型详情页时的 URL",
+      "returned_url": "浏览器后退后的 URL",
+      "input_value_preserved": "布尔值：后退后搜索输入框 value 是否仍为 glm-5.2",
+      "results_still_filtered": "布尔值：后退后首屏列表是否仍保持 GLM 5.2 过滤结果"
+    }
+  },
+  "L07": {
+    "goal": "打开 https://infron.ai/collections 核对公开模型专题分类列表，点击进入 Discounted Models 专题页，测试专题内 Search model... 搜索过滤与 List / Table 视图切换，最后通过顶部 Collections 面包屑链接返回专题总览页。",
+    "output_schema": {
+      "collection_titles": "/collections 首页展示的专题名称数组",
+      "discounted_url": "进入折扣专题后的 URL",
+      "has_table_toggle": "布尔值：折扣专题页是否支持 List 与 Table 视图切换",
+      "breadcrumb_return_url": "点击面包屑 Collections 后返回的 URL"
+    }
+  },
+  "L08": {
+    "goal": "打开 https://infron.ai/providers 记录供应商总数，在 Search Providers... 输入 Baidu 观察实时计数文案与匹配卡片，并点击进入 Baidu AI Cloud 的供应商详情页核实路由地址与承载模型信息。",
+    "output_schema": {
+      "total_providers_text": "未筛选时页面显示的供应商总数文本",
+      "filtered_count_text": "搜索 Baidu 后显示的供应商计数文本",
+      "provider_detail_url": "点击 Baidu AI Cloud 卡片后进入的详情页 URL"
+    }
+  },
+  "L09": {
+    "goal": "在 https://infron.ai/models/z-ai/glm-5.2 点击模型名称旁的复制按钮（Copy model name）核实写入剪贴板的精确模型 ID；点击顶部 Quick Start 按钮确认页面平滑滚动至接入代码区域；最后点击右侧相似模型区的 View More 按钮，核实跳转到的模型家族聚合页 URL。",
+    "output_schema": {
+      "copied_model_id": "点击复制按钮后写入剪贴板的模型 ID 字符串",
+      "quickstart_scrolled": "布尔值：点击顶部 Quick Start 按钮是否触发页面向下滚动至代码区",
+      "family_page_url": "点击相似模型区 View More 后跳转的模型家族页完整 URL"
+    }
+  },
+  "L10": {
+    "goal": "在 https://infron.ai/models/z-ai/glm-5.2 对比 Standard 与 Flex 两个服务档位的供应商明细表：记录两档的可用提供方数量，提取 Flex 档位下排名前两位提供方的折扣百分比徽章与实际折后输入/输出单价（$/1M tokens），并检查 Flex 档位是否缺失实测延迟与吞吐指标。",
+    "output_schema": {
+      "standard_provider_count": "Standard 档位显示的可用提供方数量",
+      "flex_provider_count": "切换至 Flex 档位后显示的可用提供方数量",
+      "flex_rank1_provider": "Flex 表第一行提供方名称与折扣/输入价摘要",
+      "flex_rank2_provider": "Flex 表第二行提供方名称与折扣/输入价摘要"
+    }
+  },
+  "L11": {
+    "goal": "在 https://infron.ai/models/z-ai/glm-5.2 的 Standard 档位下，依次点击打开 Alibaba Cloud Int.(SG)、Tencent Cloud 与 Z.ai 的 Provider Details 抽屉（每次核对后按 Escape 关闭），提取各自抽屉中的 Max Output、BYOK 与 Data Retention 字段，并在抽屉内切换查看 How to use 标签页。",
+    "output_schema": {
+      "overview_max_output": "模型概览页顶部展示的 Max output 规格文本",
+      "sg_ali_drawer": "Alibaba Cloud Int.(SG) 抽屉的 Max Output 与 Data Retention 摘要",
+      "tencent_drawer": "Tencent Cloud 抽屉的 Max Output 与 Data Retention 摘要",
+      "zai_drawer": "Z.ai 抽屉的 Max Output 与 Data Retention 摘要",
+      "drawer_has_how_to_use_tab": "布尔值：抽屉内是否包含 How to use 指引标签并可正常切换"
+    }
+  },
+  "L12": {
+    "goal": "在 https://infron.ai/models/z-ai/glm-5.2 检查 Quick Start 代码生成器：确认切换 Standard 与 Flex 档位时代码中的 service_tier 参数实时联动，并依次切换 Python、TypeScript、cURL 三个代码标签核实协议封装；随后切换到页面顶部的 API Reference 标签页（/api-reference），核对推理网关域名、余额查询接口域名以及 usage.include 用量回传规则。",
+    "output_schema": {
+      "standard_code_tier": "Standard 档位下 Quick Start 代码中的 service_tier 取值",
+      "flex_code_tier": "切换 Flex 档位后 Quick Start 代码中的 service_tier 取值",
+      "quickstart_languages": "Quick Start 支持的语言标签数组",
+      "api_ref_url": "切换至 API Reference 标签页后的完整 URL",
+      "inference_host": "代码中使用的推理网关域名",
+      "balance_endpoint_present": "布尔值：API Reference 是否列出独立的余额查询接口说明"
+    }
+  },
+  "L13": {
+    "goal": "打开 https://infron.ai/playground（Infron Prism），若处于欢迎页则点击 Continue as guest 进入免密访客工作台；核查顶部语言选择器支持的语种总数，将语言切换至中文（zh-CN）提取中文化后的导航/标题文本，随后将语言切回 English（en）验证双语往返切换无损。",
+    "output_schema": {
+      "supported_language_count": "语言下拉框支持的语种总数",
+      "zh_localized_sample": "切换至 zh-CN 后工作台展示的中文导航或标题文本",
+      "restored_en_ok": "布尔值：切回 en 后主导航是否恢复英文 Chat / Model catalog",
+      "guest_workspace_entered": "布尔值：当前是否处于免密 guest 访客工作台"
+    }
+  },
+  "L14": {
+    "goal": "在 https://infron.ai/playground 以访客模式（Continue as guest）进入工作台（全程不发送对话请求），在左侧 Routing settings 面板依次切换 Balanced、Low latency、Low cost 三种路由策略，修改单次请求 Budget（USD / request）与 Temperature 参数，测试折叠/展开面板按钮，最后点击 Reset 验证参数是否恢复默认值。",
+    "output_schema": {
+      "routing_strategies": "可用的路由策略按钮名称数组",
+      "default_budget_usd": "初始默认单次请求预算（USD）字符串",
+      "modified_budget_usd": "修改后的预算输入框值",
+      "reset_restored_default": "布尔值：点击 Reset 后预算与策略是否恢复初始默认值"
+    }
+  },
+  "L15": {
+    "goal": "在 https://infron.ai/playground 访客工作台中，打开 Intents & agents 路由库检索场景与任务域过滤器；随后在顶部主导航依次切换到 Model catalog（搜索 glm）与 Experiments 面板（检查模型对比、Prompt 库、批量评测与工具测试模块），并打开右上角 Quick guide 新手引导（不发起真实推理请求）。",
+    "output_schema": {
+      "main_nav_sections": "Prism 顶部主导航模块名称数组",
+      "routing_library_opened": "布尔值：Intents & agents 路由库面板与搜索框是否可用",
+      "catalog_search_input_found": "布尔值：Model catalog 面板是否包含按模型名称或 ID 搜索输入框",
+      "experiment_submodules": "Experiments 面板中可见的评测子模块标题数组"
+    }
+  },
+  "L16": {
+    "goal": "打开 https://infron.ai/docs，点击顶部 Ask or search… 搜索栏唤起全局搜索弹窗，观察未输入关键词时的弹窗初始渲染内容，随后输入 provider routing 检索网关路由文档并点击跳转到对应文档页核实标题。",
+    "output_schema": {
+      "empty_dialog_raw_text": "刚唤起搜索弹窗尚未输入文本时的弹窗可见文本摘要",
+      "search_matched_routing": "布尔值：输入 provider routing 后弹窗是否出现路由相关文档结果",
+      "target_doc_url": "导航进入提供商路由文档后的完整 URL",
+      "target_doc_heading": "目标文档页的一级标题文本"
+    }
+  },
+  "L17": {
+    "goal": "在 https://infron.ai/docs 顶部一级分区栏依次切换 Document、LLM APIs、Media APIs、Search APIs、Billing APIs、Models & Providers APIs 六大模块，核实各分区首屏标题与路由正常加载，并校验顶栏 LLMs.txt 链接指向的机器可读文档地址。",
+    "output_schema": {
+      "visited_sections": "成功加载的文档顶栏分区 URL 数组",
+      "billing_api_title": "Billing APIs 分区加载后的页面标题",
+      "llms_txt_href": "顶栏 LLMs.txt 链接的 href 地址"
+    }
+  },
+  "L18": {
+    "goal": "依次访问 https://infron.ai/models/z-ai/glm-5.2、https://infron.ai/collections/discounted-models 与 https://infron.ai/providers 三个公开深层页面，在不点击进入 /login（避免触发登录页反爬挑战）的前提下，读取各页面右上角 Login 链接的 href 属性并解析其中的 redirect 查询参数，验证三个页面是否均精确绑定了当前深层路径。",
+    "output_schema": {
+      "model_detail_redirect": "/models/z-ai/glm-5.2 页面 Login 链接解析出的 redirect 参数值",
+      "collections_redirect": "/collections/discounted-models 页面 Login 链接解析出的 redirect 参数值",
+      "providers_redirect": "/providers 页面 Login 链接解析出的 redirect 参数值"
+    }
+  },
+  "L19": {
+    "goal": "从 https://infron.ai/models?tab=video 点击进入首个视频生成模型详情页（如 Kling 系列），核查非文本视频模型的规格说明、计价展示单位（按次/按秒/按视频 vs 按百万 tokens）、提供方列表以及 Quick Start / API Reference 是否适配异步媒体生成接口。",
+    "output_schema": {
+      "video_model_url": "进入的视频生成模型详情页 URL",
+      "video_model_title": "视频模型详情页主标题",
+      "pricing_summary": "页面展示的视频模型计价摘要文本",
+      "has_api_reference_tab": "布尔值：视频模型详情页是否提供 API Reference 标签页"
+    }
+  },
+  "L20": {
+    "goal": "将浏览器视口调整为移动端尺寸 390×844，依次检查 https://infron.ai/models 与 https://infron.ai/models/z-ai/glm-5.2 是否出现整页水平溢出（documentElement.scrollWidth > innerWidth），并在窄屏下点开一个 Provider Details 合规抽屉，确认抽屉内容不超出屏幕且可通过关闭按钮或 Escape 正常收起。",
+    "output_schema": {
+      "viewport_width": "测试时的移动端视口宽度（整数）",
+      "models_page_overflow_px": "/models 页面整页超出视口宽度的像素数（0 表示无溢出）",
+      "detail_page_overflow_px": "/models/z-ai/glm-5.2 页面整页超出视口宽度的像素数",
+      "mobile_drawer_opened_and_closed": "布尔值：窄视口下提供方抽屉能否正常打开并关闭恢复页面交互"
+    }
+  }
+}

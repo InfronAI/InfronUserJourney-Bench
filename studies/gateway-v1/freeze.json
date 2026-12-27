@@ -1,0 +1,76 @@
+{
+  "revision": "1.0.0",
+  "sha256": "94f19bc5944e4220015e81210533f955f565c92f8bacf85c9038cfc03ff74559",
+  "frozen_at": "2026-12-19T09:43:40.142134+00:00",
+  "products": [
+    "infron",
+    "openrouter",
+    "requesty"
+  ],
+  "first": "infron",
+  "orders": {
+    "G01": [
+      "infron",
+      "openrouter",
+      "requesty"
+    ],
+    "G04": [
+      "openrouter",
+      "requesty",
+      "infron"
+    ],
+    "G07": [
+      "requesty",
+      "infron",
+      "openrouter"
+    ],
+    "G10": [
+      "requesty",
+      "openrouter",
+      "infron"
+    ],
+    "G13": [
+      "openrouter",
+      "infron",
+      "requesty"
+    ],
+    "G16": [
+      "infron",
+      "requesty",
+      "openrouter"
+    ],
+    "G19": [
+      "infron",
+      "openrouter",
+      "requesty"
+    ],
+    "G22": [
+      "openrouter",
+      "requesty",
+      "infron"
+    ],
+    "G25": [
+      "requesty",
+      "infron",
+      "openrouter"
+    ],
+    "G28": [
+      "requesty",
+      "openrouter",
+      "infron"
+    ],
+    "G31": [
+      "openrouter",
+      "infron",
+      "requesty"
+    ],
+    "G34": [
+      "infron",
+      "requesty",
+      "openrouter"
+    ]
+  },
+  "mapping_sha256": "e3f8063e00f82bab47b99d23d82260b046c33d6a47fa9ecb8bf4d0b8109d8497",
+  "routes_sha256": "4939559a3c1f767c50b78f978c7a29ea8252043cf39e9c6f2f4440ffafa3d294",
+  "rules": "锁定当前版本的公开路径与顺序。保留首个合规录像。仅技术中断可沿原路径重录，条件变化或内容变化时单列。"
+}

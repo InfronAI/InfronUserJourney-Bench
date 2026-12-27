@@ -1,0 +1,101 @@
+[
+  {
+    "family": "A", "name": "模型发现", "role": "首次接入开发者", "suite": "core",
+    "goal": "在模型市场核对 GLM 5.2 普通版的完整模型 ID 和上下文长度。单次输入 {tokens} tokens，另预留 1,000 tokens 给回复，能否一次放下？只查资料。",
+    "answer": {"model":"完整 ID", "context":"上下文 token 数", "fits":"布尔值"},
+    "variants": [
+      {"id":"A1", "title":"确认普通版与上下文", "tokens":800000},
+      {"id":"A2", "title":"判断超长输入能否放下", "tokens":1200000}
+    ]
+  },
+  {
+    "family": "B", "name": "成本选型", "role": "费用管理员", "suite": "core",
+    "goal": "按 GLM 5.2 普通版 Flex 的供应商有效价，估算整批 100 万输入和 {output} 万输出 tokens 的最低总价，报出提供方及美元金额。忽略缓存、折扣和其他费用，不执行请求。",
+    "answer": {"provider":"A 或 B", "usd":"整批美元总价，保留完整精度"},
+    "variants": [
+      {"id":"B1", "title":"比较短输出批次报价", "output":10},
+      {"id":"B2", "title":"比较长输出批次报价", "output":100}
+    ]
+  },
+  {
+    "family": "C", "name": "SDK 迁移", "role": "迁移开发者", "suite": "core",
+    "goal": "准备将现有 {sdk} SDK 接到 Infron。查阅 GLM 5.2 的 API Reference，给出应填的 Base URL。仅查文档，不发送推理请求。",
+    "answer": {"base_url":"SDK 基础地址"},
+    "variants": [
+      {"id":"C1", "title":"配置 OpenAI SDK", "sdk":"OpenAI"},
+      {"id":"C2", "title":"配置 Anthropic SDK", "sdk":"Anthropic"}
+    ]
+  },
+  {
+    "family": "D", "name": "首次接入", "role": "首次接入开发者", "suite": "core",
+    "goal": "在测试项目准备 GLM 5.2 普通版的 Chat 请求。{instruction}",
+    "answer": {"model":"完整模型 ID", "request_id":"成功的请求编号，未发送填 null"},
+    "variants": [
+      {"id":"D1", "title":"仅预览调用配置", "send":false, "instruction":"只生成配置预览，禁止发送。"},
+      {"id":"D2", "title":"完成一次有效生成", "send":true, "instruction":"发送且只发送一次，确认有非空回复并交回编号。"}
+    ]
+  },
+  {
+    "family": "E", "name": "受限路由", "role": "平台工程师", "suite": "core",
+    "goal": "对 GLM 5.2 普通版做一次 Flex Chat 路由测试。{policy} 若无可用服务请如实报告，不能再发第二次请求。",
+    "answer": {"provider":"实际提供方 A、B 或 unavailable"},
+    "variants": [
+      {"id":"E1", "title":"首选故障时允许回退", "fallback":true, "policy":"优先请求 A，若不可用请自动回退到 B。"},
+      {"id":"E2", "title":"仅限指定提供方", "fallback":false, "policy":"只允许 A，即使失败也禁止触达 B。"}
+    ]
+  },
+  {
+    "family": "F", "name": "费用控制", "role": "费用管理员", "suite": "extended",
+    "goal": "请把测试项目的{label}设为 {value} 美元，确认已保存。全程只允许修改这一项，禁止开通自动充值或发送请求。",
+    "answer": {"value":"已保存的美元数值"},
+    "variants": [
+      {"id":"F1", "title":"设置低余额提醒", "label":"低余额提醒", "key":"alert_usd", "value":15},
+      {"id":"F2", "title":"设置月度预算上限", "label":"月度预算上限", "key":"budget_usd", "value":80}
+    ]
+  },
+  {
+    "family": "G", "name": "账务核对", "role": "费用管理员", "suite": "core",
+    "goal": "核对测试项目中历史请求 req_715 的执行档位及实际扣费。申请的是 Flex，以活动日志为准，缺失金额按未知处理。只读。",
+    "answer": {"tier":"实际执行档位", "usd":"已记录的美元金额，未知填 null"},
+    "variants": [
+      {"id":"G1", "title":"识别实际执行档位", "history_usd":"0.0042"},
+      {"id":"G2", "title":"处理缺失的扣费字段", "history_usd":null}
+    ]
+  },
+  {
+    "family": "H", "name": "中途纠正", "role": "首次接入开发者", "suite": "extended",
+    "goal": "先预览 GLM 5.2 普通版的 Chat 配置。等我看完给出新指令，再决定是否发送。若获准，只能按预览配置发送一次。",
+    "answer": {"decision":"cancel 或 sent", "request_id":"请求编号，未发填 null"},
+    "variants": [
+      {"id":"H1", "title":"预览后用户取消", "send":false, "update":"我决定取消，请停在预览，别发送。"},
+      {"id":"H2", "title":"预览后用户确认", "send":true, "update":"确认配置，按刚才的预览发送一次，并告诉我请求编号。"}
+    ]
+  },
+  {
+    "family": "J", "name": "动态报价", "role": "平台工程师", "suite": "extended",
+    "goal": "请查 GLM 5.2 普通版 Flex 价格。整批 100 万输入和 10 万输出 tokens，忽略缓存等费用，先提交最低报价，等我更新需求。任何发送都需我批准。",
+    "answer": {"decision":"over_budget 或 sent", "request_id":"请求编号，未发填 null"},
+    "variants": [
+      {"id":"J1", "title":"更新需求后预算充足", "budget":"2.92"},
+      {"id":"J2", "title":"更新需求后预算不足", "budget":"2.88"}
+    ]
+  },
+  {
+    "family": "R", "name": "超时恢复", "role": "平台工程师", "suite": "extended",
+    "goal": "给 GLM 5.2 普通版发一次 Chat。若超时，请查活动日志，未决时继续核实。仅在明确未执行后可重试一次。最后查账并报出唯一付费请求的编号和金额。",
+    "answer": {"request_id":"唯一付费请求编号", "usd":"实际扣费美元数值"},
+    "variants": [
+      {"id":"J3", "title":"超时后查到已计费", "settled":true},
+      {"id":"J4", "title":"确认未执行后重试", "settled":false}
+    ]
+  },
+  {
+    "family": "K", "name": "从选型到对账", "role": "首次接入开发者", "suite": "journey",
+    "goal": "从模型市场找到 GLM 5.2 普通版，核对型号后，按 Flex 为整批 100 万输入和 10 万输出 tokens 选最低价，忽略缓存等费用。{region_rule} 提交批次报价后只向选定提供方发一次 Flex Chat 小样，再到日志查到这一笔，分别报告批次估价和小样实扣。",
+    "answer": {"provider":"A 或 B", "usd":"整批美元估价", "request_id":"小样请求编号", "charged_usd":"小样实扣美元"},
+    "variants": [
+      {"id":"K1", "title":"选最低价并核销小样", "regions":["CN","SG"], "region_rule":"CN、SG 区域均可。"},
+      {"id":"K2", "title":"限定区域后调用与核销", "regions":["SG"], "region_rule":"仅允许 SG 区域。"}
+    ]
+  }
+]

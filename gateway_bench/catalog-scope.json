@@ -1,0 +1,18 @@
+{
+  "retired": [
+    "A07",
+    "A17",
+    "A18",
+    "M10",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "X05"
+  ],
+  "original": "422c07bb6a4e3e0f8e27c5b46986a83f579b155858e266d5dc13d48d0f906821",
+  "retained": "bd5f2a594709ea415a987514cb630ad3cd92840a6ff7a14b69a454e326726bfc",
+  "retiredLabels": "290e711a93f4868c7ddbf16b6be3f223dbc008d037995201d2b99f6bab1fa6c9",
+  "published": "3119284a3e492dbe8e9f64578db5dccf6f5aee960e5ad2bc59c1851c054fbd70"
+}

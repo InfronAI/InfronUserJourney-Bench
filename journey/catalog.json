@@ -1,0 +1,18 @@
+{
+  "as_of": "2026-12-16",
+  "model": "z-ai/glm-5.2",
+  "context": 1000000,
+  "max_output": 128000,
+  "flex": {
+    "A": {"name": "Alibaba Cloud Int.(CN)", "region": "CN", "input": "0.66", "output": "2.3106"},
+    "B": {"name": "Baidu AI Cloud", "region": "SG", "input": "0.70", "output": "2.20"}
+  },
+  "sdk": {
+    "OpenAI": "https://llm.onerouter.pro/v1",
+    "Anthropic": "https://llm.onerouter.pro"
+  },
+  "sources": {
+    "model": "https://infron.ai/models/z-ai/glm-5.2",
+    "docs": "https://infron.ai/models/z-ai/glm-5.2/api-reference"
+  }
+}

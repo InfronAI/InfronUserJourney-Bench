@@ -1,0 +1,756 @@
+{
+  "guides": {
+    "A01": {
+      "title": "Codex CLI · 隔离的 config.toml",
+      "setup": "先让临时配置里的 model_provider 指向同名配置表。将 base_url 换成网关给出的 Responses 基地址，用 env_key 引用仅对本次进程可见的变量。",
+      "sample": "model = \"<可用模型 ID>\"\nmodel_provider = \"bench\"\n[model_providers.bench]\nname = \"Bench\"\nbase_url = \"https://gateway.example/v1\"\nenv_key = \"BENCH_API_KEY\"\nwire_api = \"responses\"",
+      "check": "若返回 404，核对最终路径中版本前缀是否重复。若无工具结果，分别检查模型能力和回传的调用标识。",
+      "links": [
+        "https://learn.chatgpt.com/docs/config-file/config-advanced",
+        "https://learn.chatgpt.com/docs/config-file/config-reference"
+      ]
+    },
+    "A02": {
+      "title": "Claude Code · 网关环境变量",
+      "setup": "仅在单次进程设置 ANTHROPIC_BASE_URL。按网关文档选择鉴权方式，确认支持 Messages 和工具块。",
+      "sample": "ANTHROPIC_BASE_URL → 测试网关的兼容根地址\n只读搜索 → tool_use → tool_result → 最终文本",
+      "check": "若文本可用但工具失效，对照工具块类型、回传 ID 与代理所保留的请求头，先停用写入工具。",
+      "links": [
+        "https://code.claude.com/docs/en/llm-gateway"
+      ]
+    },
+    "A03": {
+      "title": "OpenCode · 自定义提供方",
+      "setup": "检查安装版采用的配置结构。为两个提供方分别记录短名、环境变量名、settings.baseURL 与 models 下的真实标识。",
+      "sample": "提供方一 → 模型 ID 一 → 网关回执一\n提供方二 → 模型 ID 二 → 网关回执二",
+      "check": "重名时改为按提供方与完整 ID 选择。切换后新建一次会话，确认下拉框和实际回执一致。",
+      "links": [
+        "https://opencode.ai/docs/providers/"
+      ]
+    },
+    "A04": {
+      "title": "CLI · 应用层按任务选择模型",
+      "setup": "先在测试运行器显式分配标题与代码两个任务。若客户端没有独立的辅助模型字段，可用两份独立配置验证。",
+      "sample": "title → 文本模型 → 无工具\npatch → 工具模型 → 仅读取和补丁建议",
+      "check": "若小模型也获得文件内容，检查共享对话和工具继承。分别记录两次模型回执，清空演练缓存。",
+      "links": [
+        "https://openai.github.io/openai-agents-python/agents/",
+        "https://openai.github.io/openai-agents-python/handoffs/"
+      ],
+      "reference": "OpenAI Agents SDK 可为不同 Agent 分别设置 model、model_settings 和 tools。交接前检查 input_filter 实际传递了哪些历史，标题模型只接收必要的脱敏摘要。"
+    },
+    "A05": {
+      "title": "Codex CLI · 非交互执行",
+      "setup": "在空白作业中先检查所需变量是否存在，缺项直接停止。只在测试作业注入引用，独立配置沿用 A01。",
+      "sample": "codex exec --ephemeral \"仅列出合成仓库的文件结构\"",
+      "check": "分离最终输出和诊断流，保存退出状态和脱敏后的模型标识。确认工作目录信任状态和本地配置加载情况。",
+      "links": [
+        "https://developers.openai.com/codex/noninteractive/"
+      ]
+    },
+    "A06": {
+      "title": "应用层 · 跨协议迁移对话",
+      "setup": "在本地复制消息并建立映射表。保留指令、角色、调用标识和已经完成的工具结果，按目标协议重新组装。",
+      "sample": "旧历史 → 指令与工具结对 → 新格式副本 → 校验 → 新会话",
+      "check": "遇到无法表示的消息块先提示并停下。使用旧副本回放，确认没有再次执行工具。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/migrate-to-responses/"
+      ]
+    },
+    "A07": {
+      "title": "Cursor · 同一项目对比两种模式",
+      "setup": "先记录安装版名称、版本、套餐、模型选择入口以及自带凭据适用范围。若安装版显示 GROK BUILD，先核对其 API Keys 说明。自带密钥的请求仍可能经过平台后端，未经批准不要填入。",
+      "sample": "同一合成文件 → 聊天说明 → Agent 只读检索 → 对照模型与工具事件",
+      "check": "历史社区答复仅供定位。核对安装版本、当前套餐、工具定义和批准记录。先确认模式是否支持自带凭据，再判断请求消失在哪一层。",
+      "links": [
+        "https://docs.grok.com/build/agents-window/help/models-and-usage/api-keys",
+        "https://forum.cursor.com/t/agent-mode-in-byok/147497"
+      ]
+    },
+    "A08": {
+      "title": "Cline · Plan 与 Act",
+      "setup": "在测试配置中启用分模式模型选择。Plan 选择低成本模型，Act 选择支持工具的模型，切换时复查当前提供方。",
+      "sample": "Plan → 仅列临时目录 → 手动切换 Act → 改动单个说明文件",
+      "check": "除了核对两个阶段的模型，还要读任务终态和工具错误。若退出码为 0 但任务中止，先查文件差异，再判断能否重试。",
+      "links": [
+        "https://docs.cline.bot/core-workflows/plan-and-act"
+      ]
+    },
+    "A09": {
+      "title": "Continue · config.yaml 的 models",
+      "setup": "在两条模型记录中分别设置提供方、模型标识和适用角色。按适配器文档选择连接地址。",
+      "sample": "补全模型  roles: [autocomplete]\n问答模型  roles: [chat]",
+      "check": "检查实际发送路径和前后缀。本地适配器实验中，补全地址末尾少一个斜杠会丢失版本前缀。将两种模型的回执和用量分开。",
+      "links": [
+        "https://docs.continue.dev/reference"
+      ]
+    },
+    "A10": {
+      "title": "Aider · 主要模型与弱模型",
+      "setup": "临时仓库指定主模型和 --weak-model。用后者处理对话摘要。若使用 architect 模式，另外核对 --editor-model 的角色。",
+      "sample": "aider --model \"<主模型>\" --weak-model \"<摘要模型>\" --no-auto-commits",
+      "check": "检查实际是否进入摘要阶段，记录分工和文件差异。未触发摘要就保留未验证状态。",
+      "links": [
+        "https://aider.chat/docs/config/options.html"
+      ]
+    },
+    "A11": {
+      "title": "VS Code · 聊天输入区的模型选择器",
+      "setup": "在模型选择器的齿轮菜单中打开 Manage Language Models。记录提供方、模型与自动选择状态。分别进入两个隔离工作区复核。",
+      "sample": "工作区一 → 手动模型 → 验证回执\n工作区二 → 同样操作 → 核对可选范围",
+      "check": "企业环境下先查看 BYOK 策略及适用账号。若策略允许，重载扩展再检查模型列表和实际路由。若不允许，切回已获准的默认模型。",
+      "links": [
+        "https://code.visualstudio.com/docs/agent-customization/model-providers",
+        "https://code.visualstudio.com/docs/agent-customization/language-models",
+        "https://code.visualstudio.com/api/extension-guides/ai/language-model-chat-provider"
+      ]
+    },
+    "A12": {
+      "title": "编辑器升级 · 离线配置差异",
+      "setup": "将新旧版本放在不同测试目录。按两版的配置定义对照字段名称、类型和默认值，再迁移一份副本。",
+      "sample": "读取旧副本 → 新版校验 → 修正单一字段 → 旧版重开原文件",
+      "check": "若新版静默忽略字段，检查启动日志和生效配置。只比较删除密钥后的摘要，不上传配置文件。",
+      "links": [
+        "https://docs.continue.dev/reference"
+      ]
+    },
+    "A13": {
+      "title": "OpenAI Agents SDK · handoffs",
+      "setup": "分类与查单分别创建 Agent，各自固定模型。只给查询节点绑定只读函数，再把该节点加入入口 Agent 的 handoffs。",
+      "sample": "查询 Agent → tools 仅含 read_order\n分类 Agent → handoffs 指向查询 Agent → 无查单工具",
+      "check": "查看交接前后工具清单、脱敏入参和执行次数。若分类阶段直接读取订单，先核对是否共用了工具注册表。",
+      "links": [
+        "https://openai.github.io/openai-agents-python/handoffs/",
+        "https://openai.github.io/openai-agents-python/models/"
+      ]
+    },
+    "A14": {
+      "title": "LangChain · 独立模型适配器",
+      "setup": "分别用 init_chat_model 初始化两种后端。使用同一段标准消息，通过各自适配器绑定同一只读工具。",
+      "sample": "系统约束 → 用户问题 → 模型工具调用 → 对应工具结果 → 最终消息",
+      "check": "检查系统指令位置和工具调用标识，保留不支持字段的校验反馈，避免直接复制不同厂商的消息体。",
+      "links": [
+        "https://docs.langchain.com/oss/python/langchain/models"
+      ]
+    },
+    "A15": {
+      "title": "LangGraph · checkpointer 与 thread_id",
+      "setup": "配置本地测试检查点。把检索、摘要、输出拆为节点。中断后用原 thread_id 读取进度并从待处理节点恢复。",
+      "sample": "检索计数 1 → 写入检查点 → 中断 → 读取状态 → 摘要与输出",
+      "check": "若检索重复，先检查线程标识、检查点时机和节点副作用。对比中断前后已完成节点与本地消耗。",
+      "links": [
+        "https://docs.langchain.com/oss/python/langgraph/persistence"
+      ]
+    },
+    "A16": {
+      "title": "MCP · 工具权限与模型连接",
+      "setup": "测试客户端分别连接模型和本地 MCP 服务。向模型只暴露可读工具，执行前再以客户端权限表核对名称和参数。",
+      "sample": "服务工具清单 → 本地允许清单 → 模型提议 → 客户端复核 → 合成结果",
+      "check": "工具注解是提示信息。写入工具即使出现在服务清单中，也不得靠自述获得授权。",
+      "links": [
+        "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+      ]
+    },
+    "A17": {
+      "title": "Dify · 知识库与回答节点",
+      "setup": "分别选定嵌入与回答模型，记录向量维度和索引版本。先验召回，再将命中的合成文档传给回答节点。",
+      "sample": "嵌入 → 文档索引 → 检索 → 可选重排 → 回答与引用",
+      "check": "引用错误时先比对原始文档编号、召回顺序与重排结果。单独核对重排模型的费用。",
+      "links": [
+        "https://docs.dify.ai/en/cloud/use-dify/knowledge/create-knowledge/setting-indexing-methods",
+        "https://docs.dify.ai/en/cloud/use-dify/workspace/model-providers"
+      ]
+    },
+    "A18": {
+      "title": "n8n · 错误工作流",
+      "setup": "在隔离副本里将模型输出交给类型校验节点，校验失败要显式进入失败状态。另建从 Error Trigger 开始的错误工作流并选入主流程设置。",
+      "sample": "合成输入 → 分类 → 类型校验 → 模拟工单箱\n失败执行 → Error Trigger → 本地错误记录",
+      "check": "核对运行方式是否会触发错误工作流。分别记录异常分支和重试来源，重复触发不得再次写入第一条工单。",
+      "links": [
+        "https://docs.n8n.io/flow-logic/error-handling/"
+      ]
+    },
+    "M01": {
+      "title": "协议转换 · 旧请求与新输出项",
+      "setup": "为同一模型建立两个测试调用器，固定指令和两轮输入。显式转换历史、工具项与完成状态。",
+      "sample": "messages → instructions 与 input\nchoices → output 中的文本、工具项与状态",
+      "check": "正文为空先检查工具项与未完成原因，日志按一个逻辑操作关联两次测试。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/migrate-to-responses/"
+      ]
+    },
+    "M02": {
+      "title": "推理预算 · 分项核算",
+      "setup": "读取回执的输出总量与其中的内部计算分项。先确认分项确实包含在总量中，再检查截断原因。",
+      "sample": "回执甲  128 − 128 = 0\n回执乙  128 − 96 = 32",
+      "check": "差额是其余输出的上限，仍需解码正文与工具项。重复相加会高估费用。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/reasoning/"
+      ],
+      "reference": "以 Responses 为例，从 usage.output_tokens_details.reasoning_tokens 读取推理分项，对照 usage.output_tokens。再查 status、incomplete_details 和 output 中的消息类型。没有分项就保留未知。"
+    },
+    "M03": {
+      "title": "结构化输出 · 契约不变",
+      "setup": "先按目标平台支持范围编译约束，再在本地用同一校验器验证。",
+      "sample": "数量 → 整数　回访 → 布尔值\n截止日期 → 字符串或 null　额外字段 → 禁止",
+      "check": "加入额外字段、字符串数量及空日期三条对照。单列拒绝、截断和类型不符。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs/"
+      ],
+      "reference": "以 OpenAI 严格结构化输出为例，在目标端检查 strict 与 additionalProperties。允许为空的值和允许漏传字段含义不同。先检查拒绝与截断，再解析结构。"
+    },
+    "M04": {
+      "title": "工具调用 · 按标识组装",
+      "setup": "为每个调用保留独立的参数缓冲，收到完成信号再解析。结果按调用标识回填。",
+      "sample": "报价一段 → 库存完整 → 报价尾段\n库存结果 → 报价结果 → 汇总",
+      "check": "交换返回顺序，核实参数仍对应原工具。同一调用标识只能执行一次。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/function-calling/"
+      ],
+      "reference": "以 Responses 流为例，按 output_index 和 item_id 归并 function_call_arguments.delta。等参数完成后验证结构，返回 function_call_output 时关联原 call_id。先查执行记录再处理重复事件。"
+    },
+    "M05": {
+      "title": "长上下文 · 先预留输出",
+      "setup": "核对窗口定义，按目标分词器计入指令、工具和历史，保留当前问题及不可丢失约束。",
+      "sample": "8,192 − 1,024 = 7,168 可用输入\n7,600 − 7,168 = 432 至少需压缩的令牌数",
+      "check": "若工具定义尚未计入，还需额外腾出空间。缩短历史后重新计数。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/conversation-state/"
+      ],
+      "reference": "以单次调用的上下文窗口为界。核对输入、工具定义、预留输出与推理占用是否共用窗口。不要把回执中已包含的推理用量再加一次。"
+    },
+    "M06": {
+      "title": "模型版本 · 别名漂移",
+      "setup": "冻结同一份短答、严格结构和工具样本。分别记录别名与指定版本的模型回执。",
+      "sample": "别名 → 当前回执 ID → 三个契约结果\n指定旧版 → 原回执 ID → 三个契约结果",
+      "check": "区分模型更新和路由变化。缺少响应版本时说明证据不足，保留回滚入口。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/prompt-engineering/"
+      ],
+      "reference": "当提供方支持锁定具体模型快照时，在独立测试配置记录请求名、返回名和快照日期。若只看得到别名，不把回复变化直接归因于版本。"
+    },
+    "M07": {
+      "title": "向量检索 · 索引维度",
+      "setup": "先读取旧索引维度，再用合成短句核对候选向量长度和距离定义。",
+      "sample": "旧 1,536 维  |  候选 3,072 维\n新模型 → 隔离索引 → 重新嵌入文档和查询",
+      "check": "维度相同也需验证向量空间与召回。不能靠截断或填零混用两种模型。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/embeddings/"
+      ],
+      "reference": "OpenAI v3 嵌入示例可用 dimensions 指定支持的输出维度。先以返回的 embedding 数组长度为准，再校验旧索引的距离函数及模型版本。"
+    },
+    "M08": {
+      "title": "批量嵌入 · 缺项处理",
+      "setup": "用原始序号建映射，完整校验返回索引范围、重复与遗漏后再入库。",
+      "sample": "期望 [0,1,2,3,4]　收到 [4,0,3,1]\n缺失 [2] → 修复过长样本 → 仅重放这一项",
+      "check": "重放前保留其他四项摘要。最终核对五个唯一标识及各自维度。",
+      "links": [
+        "https://developers.openai.com/api/reference/resources/embeddings/methods/create/"
+      ],
+      "reference": "以 OpenAI 嵌入接口为例，将 data 中每项的 index 对回本批的输入位置。单项重放后新批次的位置从 0 开始，须另外带上原业务编号。"
+    },
+    "M09": {
+      "title": "重排 · 稳定文档编号",
+      "setup": "保留送入重排模型的原始顺序，按返回的原索引还原文档，再按排名显示。",
+      "sample": "位置 0 中文档甲 → 同名标题\n位置 2 中文档丙 → 同名标题\n回传索引 2 应定位丙",
+      "check": "索引指向的内容与标题相同但正文不同，检查是否误用排名当索引。",
+      "links": [
+        "https://docs.cohere.com/reference/rerank"
+      ],
+      "reference": "以 Cohere v2 Rerank 为例，用 results 中的 index 还原本次提交的文档，再显示 relevance_score。用 top_n 只取部分结果时，先核对数量上限，勿把正常裁剪报成遗漏。"
+    },
+    "M10": {
+      "title": "视觉输入 · 同一份合成内容",
+      "setup": "先检查支持的媒体类型、大小与输入方式。把过期链接和内嵌图片组成内容不变的对照。",
+      "sample": "过期链接 → 读取失败层\n同图内嵌 → 解码结果 → 金额字段",
+      "check": "先区分取图失败与模型理解失败。证据只留地址类型、内容摘要和字段匹配结果。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/images-vision/"
+      ],
+      "reference": "以 OpenAI 视觉输入为例，对同一张合成图片分别使用获准的完整链接和 Base64 数据地址。记录取图错误、媒体类型及解析字段的差异，证据中不要放原图数据或签名地址。"
+    },
+    "M11": {
+      "title": "PDF · 页面与单位对照",
+      "setup": "准备每页的参考值和单位，分别测试原生文件输入和本地预解析路径。",
+      "sample": "第 1 页 文本 → 第 2 页 扫描件 → 第 3 页 同值异单位",
+      "check": "若扫描页丢失，逐步查文本提取、图像输入和模型能力。输出引证需同时匹配页码、值和单位。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/pdf-files/"
+      ],
+      "reference": "OpenAI PDF 输入会把提取文本与页面图像一并放入上下文。比较本地纯文本解读和文件输入时，单独核对扫描页、页面图像成本与实际用量。"
+    },
+    "M12": {
+      "title": "视频 · 短暂事件覆盖",
+      "setup": "只读核对原生视频入口与帧采样说明，用本地时间线核对可能观测到事件的窗口。",
+      "sample": "事件区间 [4.2,4.4) 秒\n每秒取整秒帧 → 4 与 5 秒都在区间外",
+      "check": "无法确认实际采样点时记录未知。只查文档，避免将跳帧误判成模型理解错误。",
+      "links": [
+        "https://aistudio.google.com/docs/video-understanding"
+      ],
+      "reference": "Google Gemini 静态模式示例按 1 帧／秒采样。12 秒低分辨率、带音轨时，画面约 12 × 66 = 792 个令牌，音频约 12 × 32 = 384 个，另有元数据。动态模式、图片序列与不同网关的计量规则需单查。",
+      "siteNotes": {
+        "infron": {
+          "title": "Gemini 2.5 Flash 的视频内容块",
+          "setup": "用 Chat Completions 的示例核对用户消息。把文字问题和 video_url 内容块并列，示例把 MP4 地址放在 video_url.url 中。",
+          "check": "先核对模型是否接受视频，再查具体线路支持的格式、文件大小和传入方式。自行抽帧时，按图片序列记录采样时刻，并另记音轨去向。",
+          "limit": "这两页未给出统一的取帧时刻或音轨单价。仅凭模型标注支持视频，无法判断会不会读到第 4.2 秒的事件。",
+          "links": [
+            [
+              "内容块示例 §2.7",
+              "https://infron.ai/models/google/gemini-2.5-flash/api-reference"
+            ],
+            [
+              "模型与计价",
+              "https://infron.ai/models/google/gemini-2.5-flash"
+            ]
+          ]
+        },
+        "openrouter": {
+          "title": "按接口和模型核对采样方式",
+          "setup": "Responses 的视频块用 input_video，Chat Completions 用 video_url。Messages 接口不接收视频。先查提供商接受的地址类型，AI Studio 上的 Gemini 直链示例仅支持 YouTube。",
+          "check": "兼容的 Gemini 可用 processing 选择静态采样或动态查找。动态模式按问题取画面、转录或音轨。省略参数会采用上游默认值。",
+          "limit": "先确认模式和模型时长限制。动态模式无法由固定帧率反推是否命中事件，计费还需实际用量与对应单价。",
+          "links": [
+            [
+              "视频输入和处理模式",
+              "https://openrouter.ai/docs/guides/overview/multimodal/videos"
+            ]
+          ]
+        },
+        "requesty": {
+          "title": "区分片段边界与取帧频率",
+          "setup": "在 Chat Completions 的 file 块中选用 file_url 或 file_data。有权公开的素材可用直链，小文件可用 Base64 数据地址。按需声明 mime_type。",
+          "check": "start_offset 和 end_offset 限定片段。按模型的 input_video 单价核算视频令牌。遇到 413 时检查编码后整个请求体是否超过 50 MB。",
+          "limit": "裁剪片段不保证会采到其中每帧。50 MB 是请求体上限，单段时长、默认帧率和音轨计价仍需查具体模型。",
+          "links": [
+            [
+              "片段和计价",
+              "https://docs.requesty.ai/features/video-input"
+            ],
+            [
+              "请求大小与 413",
+              "https://docs.requesty.ai/features/request-size-limits"
+            ]
+          ]
+        }
+      }
+    },
+    "M13": {
+      "title": "语音转写 · 片段时间轴",
+      "setup": "给两段音频设置原始起点，先把局部时间映射回全局，再对齐重叠区间的词与说话人。",
+      "sample": "第一段 0 至 31 秒　第二段 29 至 60 秒\n重叠 2 秒 → 检查去重后的 60 秒时间线",
+      "check": "保留真正的语义重复，只去除重叠引起的重复。检查边界词是否被截断。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/speech-to-text/"
+      ],
+      "reference": "先确认当前转写模型支持词级还是片段级时间戳，再选择响应格式。将时间单位统一为秒。没有词级标注时保留片段边界，不从文本长度倒推精确时间。"
+    },
+    "M14": {
+      "title": "语音合成 · 解码和取消",
+      "setup": "先读取音频格式、声道和采样率。容器交给相应解码器，原始采样按已确认格式播放。",
+      "sample": "第 2 秒取消 → 停止播放 → 清空缓冲 → 核对服务端状态",
+      "check": "区分本地静音与服务停止生成。未知采样格式不能当成可直接播放的数据。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/text-to-speech/"
+      ],
+      "reference": "以 OpenAI 文档列出的原始 PCM 为例，24 kHz、有符号 16 位、小端序，无文件头。核对声道后才能换算时长。收到压缩音频不能照搬该格式。"
+    },
+    "M15": {
+      "title": "实时语音 · 打断后纠正上下文",
+      "setup": "给每轮标记独立回复编号，用户插话时取消旧轮并记录实际播放进度。",
+      "sample": "旧轮有两段在途 → 打断 → 丢弃旧轮尾段 → 使用更正后的门店",
+      "check": "检查未播出的内容是否被误当成用户已听到的上下文，分别核对音频与会话记录。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/realtime-conversations/"
+      ],
+      "reference": "以 OpenAI Realtime 的客户端播放为例，确认旧轮已取消，再用 conversation.item.truncate 关联原 item_id、content_index 与实际播放的 audio_end_ms。不要把已收齐的字节当作已播放。"
+    },
+    "M16": {
+      "title": "图片生成 · 统一计价口径",
+      "setup": "只读查阅两种输出尺寸、质量档、张数、输入和输出的计量单位。",
+      "sample": "逐张计价 → 方形单价 + 横版单价\n按令牌计价 → 输入成本 + 各尺寸输出成本",
+      "check": "尺寸到令牌的映射缺失时不能直接报总价。列出未知量及其文档位置。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/image-generation/",
+        "https://developers.openai.com/api/reference/resources/images/methods/generate/",
+        "https://replicate.com/docs/topics/predictions/output-files"
+      ],
+      "reference": "OpenAI 图像示例的两种推荐尺寸是 1024 × 1024 和 1536 × 1024。分别设置 size、n=1，核对质量和输出格式。GPT Image 返回 Base64 数据。另一个例子中，Replicate API 文件地址一小时后失效，要在有效期内按授权取回。两个平台的规则分开核对。",
+      "siteNotes": {
+        "infron": {
+          "title": "异步任务先查原任务状态",
+          "setup": "GPT Image 2 的文生图示例列出 1024×1024 和 1536×1024。两次各设 n=1，保持 quality 和 output_format 相同。",
+          "check": "受理后用 task_id 查询原任务。到 completed 再核对 data 下的 outputs 张数、usage 和 cost.cost_details.image_cost。超时也先查原任务，避免重复计费。",
+          "limit": "按实际线路核对请求和令牌的收费单位。示例金额不足以推出两种尺寸的单价，示例图片地址的有效期也未注明。",
+          "links": [
+            [
+              "任务和返回结构",
+              "https://infron.ai/models/openai/gpt-image-2/text-to-image/api-reference"
+            ],
+            [
+              "分线路计价",
+              "https://infron.ai/models/openai/gpt-image-2/text-to-image"
+            ]
+          ]
+        },
+        "openrouter": {
+          "title": "同步生成的尺寸与交付方式",
+          "setup": "POST /api/v1/images。GPT Image 支持按像素传 size，两边为 16 的倍数且长短边比不超过 3。n 为 1 至 10 的上限，提供商可能只支持单张，两种尺寸分开请求。",
+          "check": "默认返回 b64_json。需要临时地址可指定 response_format=url，签名链接有效 24 小时，以 expires_at 核对。同步端点开启流式或零数据留存时仍返回 Base64。",
+          "limit": "按实际返回张数核对 usage。可用 X-Generation-Id 定位、X-Provider-Name 核对线路。报告只保留脱敏摘要，不保存签名地址。异步任务另有约束。",
+          "links": [
+            [
+              "图片接口及下载期限",
+              "https://openrouter.ai/docs/guides/overview/multimodal/image-generation"
+            ]
+          ]
+        },
+        "requesty": {
+          "title": "区分文件编码和交付方式",
+          "setup": "POST /v1/images/generations。示例列出 1024×1024 和 1536×1024。每个尺寸各请求一张，n 默认 1。固定 quality 和 output_format，后者可选 PNG、JPEG 或 WebP。",
+          "check": "response_format 默认 url，也可选 b64_json。流式返回的 partial_image 仅供预览，按最终完成事件或非流式 data 数组核对实际交付。",
+          "limit": "按具体模型补查支持的尺寸、张数上限和价格。这份说明未给出统一的下载期限，不沿用其他网关的有效期。",
+          "links": [
+            [
+              "图片生成与流式事件",
+              "https://docs.requesty.ai/features/image-generation"
+            ]
+          ]
+        }
+      }
+    },
+    "M17": {
+      "title": "异步作业 · 提交与取回分离",
+      "setup": "首次接收后登记本地逻辑标识及服务作业引用。按状态查看进度，完成后再取回合成结果。",
+      "sample": "已接收 → 排队 → 执行中 → 完成 → 下载链接失效",
+      "check": "先核实是否支持刷新下载地址。下载过期不能直接视为生成失败或重新提交。",
+      "links": [
+        "https://replicate.com/docs/topics/predictions/lifecycle",
+        "https://replicate.com/docs/topics/predictions/output-files"
+      ],
+      "reference": "以 Replicate 为例，先用原作业标识确认是否已完成，再核对输出文件能否读取。API 输出文件只临时保留，完成状态和链接有效期要分别记录。取回前核对数据保存权限。"
+    },
+    "M18": {
+      "title": "批处理 · 对账后局部恢复",
+      "setup": "所有输入分配唯一业务编号。按编号对齐乱序结果，分别累计完成、失败和取消。",
+      "sample": "四项 → 完成 2 + 失败 1 + 取消 1\n可恢复失败 → 新批次 → 关联原编号",
+      "check": "取消项保持取消。成功项只交付一次，未知状态先查原批次。",
+      "links": [
+        "https://developers.openai.com/api/docs/guides/batch/"
+      ],
+      "reference": "以 OpenAI Batch 为例，按每行唯一的 custom_id 对齐输出和错误清单。允许乱序。批次整体状态与每个输入的结果分别核实，再决定是否重放。"
+    }
+  },
+  "sources": [
+    {
+      "product": "openrouter",
+      "title": "区分单次调试、持久日志和上游尝试",
+      "guidance": "对 Chat Completions 或 Responses 的一条合成流式请求设置 debug.echo_upstream_body，检查转发字段。非流式请求会忽略它。可能回显敏感正文，不要向支持方转发原始事件。复核后移除参数。",
+      "recovery": "先检查 SSE 的 error 和终态。限流时先查 Retry-After 和预算，未开始输出且无重复执行风险时再安排退避。核对上游尝试数量，避免网关回退和客户端重试同时放大流量。",
+      "retention": "Logs 默认显示生成元数据。Settings → Observability 中的 Input & Output Logging 决定是否另存输入输出。上游提供方有独立策略。开启调试前，先排除业务正文和其他工作区。",
+      "evidence": "双站复测时，切到 Personal 下的 JB-20261220-Test-A，在 Logs → Upstream Requests 按请求标识摘要匹配。12 月 20 日北京时间 21:42:35 普通请求返回 429，上游 42 毫秒、客户端 912 毫秒。21:44:10 流式请求返回 400，上游 171 毫秒、客户端 990 毫秒。正文与自定义元数据记录均关闭，Generations 为空。",
+      "gap": "未打开单次回显，无法从空白错误详情确定 400 的根因。当前为个人工作区，成员可见范围未验证。",
+      "round": 2,
+      "case": "G11",
+      "follow": [
+        "T01",
+        "T03",
+        "T07",
+        "F04",
+        "F09",
+        "R01"
+      ],
+      "links": [
+        [
+          "单次请求调试",
+          "https://openrouter.ai/docs/api_reference/debugging"
+        ],
+        [
+          "日志与元数据",
+          "https://openrouter.ai/docs/guides/features/logs"
+        ],
+        [
+          "错误与重试",
+          "https://openrouter.ai/docs/api_reference/errors-and-debugging"
+        ],
+        [
+          "备选模型",
+          "https://openrouter.ai/docs/guides/routing/model-fallbacks"
+        ]
+      ]
+    },
+    {
+      "product": "requesty",
+      "title": "先看错误来源，再核对日志权限",
+      "guidance": "先读 error.origin。router 对应网关，provider 对应上游。用请求时间和响应编号在 Logs 定位详情。Manage logging 指向密钥页。按密钥记录正文受组织限制，未确认单次请求的 Debug 开关。",
+      "recovery": "遇到 429 先区分平台并发限制和上游限流，再按响应头等待。月限额触发 412 时等下一周期或联系管理员核定额度。402 要先查余额。存在备用路径时要先核对实际尝试数和费用。",
+      "retention": "组织管理员在 Compliance 分别控制平台正文零留存、仅向零留存模型路由。两项都不能在控制台自行撤回。普通成员能否改自己的密钥日志取决于组织设置。开启零留存也不等于清除历史内容。",
+      "evidence": "JB-20261220-R2-A 的两条合成请求合计 425 个令牌、0 美元。管理员和成员可核对同样的时间与用量。流式详情显示未记录消息。账单页显示 Standard、Prepaid。管理员查 7 天组织审计仅见临时密钥创建与删除，按 Org members 筛选没有记录。",
+      "gap": "普通成员的名册和切换器另有退出证据。没有用退出后的旧条目重入。仅凭审计页无法判断退出时刻。未验证企业版日志隔离、成员自己的错误请求或外部身份同步。",
+      "round": 2,
+      "case": "G11",
+      "follow": [
+        "T01",
+        "T03",
+        "T05",
+        "T09",
+        "F09",
+        "R03"
+      ],
+      "links": [
+        [
+          "错误索引",
+          "https://docs.requesty.ai/features/error-codes"
+        ],
+        [
+          "日志与追踪",
+          "https://docs.requesty.ai/features/logs"
+        ],
+        [
+          "正文日志与角色权限",
+          "https://docs.requesty.ai/features/data-privacy"
+        ],
+        [
+          "回退策略",
+          "https://docs.requesty.ai/features/fallback-policies"
+        ],
+        [
+          "导出与限制",
+          "https://docs.requesty.ai/features/logs-export"
+        ]
+      ]
+    },
+    {
+      "product": "infron",
+      "title": "从 Logs 确认限额维度",
+      "guidance": "按时间、工作区和请求标识在 Logs 核实错误消息。遇到 429，分开检查请求量、令牌用量与并发。尚未从已查页面确认单次 Debug 回显、可用角色或额外收费。",
+      "recovery": "先区分无正文、等待工具和中途断流。检查 provider.allow_fallbacks 和候选范围，确认回退仍符合授权、地区与成本约束。不要把无内容场景的重试建议直接套到所有 429。",
+      "retention": "provider.zdr 可按请求限定零留存端点。文档分别说明 Infron 和具体端点的数据政策，允许部分内存缓存。仍需单独核实运营日志保留期限与删除权限。",
+      "evidence": "首轮在路由预设草稿预览了零留存与禁止收集设置，取消且未保存。普通成员能打开 Logs，当时列表为空。撤权后独立重新登录只见个人空间。",
+      "gap": "空列表不能证明请求未发送或成员不能查日志。没有该成员所属的成功样本可核对，调试层级和正文可见性仍待验证。",
+      "round": 1,
+      "case": "G23",
+      "follow": [
+        "T01",
+        "T03",
+        "T05",
+        "T07",
+        "F10",
+        "R02"
+      ],
+      "links": [
+        [
+          "错误说明",
+          "https://infron.ai/docs/llm-apis/api-guides/errors-code"
+        ],
+        [
+          "零留存范围",
+          "https://infron.ai/docs/features/zero-data-retention"
+        ],
+        [
+          "上游选择和回退",
+          "https://infron.ai/docs/routing-and-gateway/inference-provider-routing"
+        ]
+      ]
+    }
+  ],
+  "prerequisites": {
+    "A07": "已在断网环境启动 Cursor 3.35.11。登录页提示 AI 功能需要登录。须在获准的账号和套餐中对照聊天与 Agent 的工具事件。",
+    "A11": "已在 VS Code 1.151.1 对照两个本地工作区的模拟规则。实际组织策略仍要在两个获准工作区内单独核验。",
+    "M12": "还需按相同起点查阅三站的视频输入与采样说明，核实短暂事件的漏检风险和计价单位。只查资料，不提交视频。",
+    "M16": "还需从三站模型目录查到可用尺寸、数量、计价单位和结果有效期。只核对公开规格，不生成图片。",
+    "T01": "需要在隔离项目确认 Debug 的入口、权限及影响范围。现有说明和旧测次供对照，尚无本题单次诊断的现场记录。",
+    "T03": "需要核对测试项目的正文与元数据控制、保留期及退出后的状态。若设置不可逆，只记录现值和限制。",
+    "T05": "需要两个独立身份和两个隔离范围。核对成员可见的合成记录、调试权限和撤权结果。普通成员名单无法证明日志权限。"
+  },
+  "mediaReviewed": "2026-12-21",
+  "followupReviewed": "2026-12-21",
+  "followupGuides": [
+    {
+      "task": "G07",
+      "site": "openrouter",
+      "title": "核对免费模型的输入、输出和上限",
+      "fact": "公开模型目录中，prime-intellect/intellect-4:free 的输入与输出均为文本。上下文为 1,048,576 个令牌，最大输出为 131,072 个令牌。输入和输出单价均为 0。",
+      "action": "以 1,000 个输入和 200 个输出令牌计算，两项合计 0 美元。重新使用时按完整 ID 查 input_modalities、output_modalities、max_completion_tokens 和 pricing。",
+      "limit": "这次仅核对公开字段。能容纳样例无法保证免费端点当时可用或长期免费。",
+      "links": [
+        [
+          "模型列表 API",
+          "https://openrouter.ai/api/v1/models"
+        ],
+        [
+          "模型和提供方",
+          "https://openrouter.ai/prime-intellect/intellect-4:free"
+        ]
+      ]
+    },
+    {
+      "task": "X02",
+      "site": "openrouter",
+      "title": "将格式支持和整张图片费用分开核对",
+      "fact": "图片输入说明列出 PNG。google/gemini-helium 可接收图片并输出文字。模型页列出每百万令牌输入 1.50 美元、输出 7.50 美元。",
+      "action": "若 80 个输出单位指 80 个普通输出令牌，该部分费用为 0.0006 美元。另核对文字输入、图像折算和推理令牌，再相加。",
+      "limit": "尚未确认该上游对 1024 × 768 且不超过 1 MB 的图片限制及图像折算。无法以输出部分的费用推算整单上限。未上传图片。",
+      "links": [
+        [
+          "输入格式",
+          "https://openrouter.ai/docs/guides/overview/multimodal/image-understanding"
+        ],
+        [
+          "模型报价",
+          "https://openrouter.ai/google/gemini-helium"
+        ]
+      ]
+    },
+    {
+      "task": "G20",
+      "site": "openrouter",
+      "title": "回退前分别核对区域和单价",
+      "fact": "Business 和 Enterprise 提供区域入口。自带密钥时还需核实部署所在区域。max_price.prompt 与 completion 限制每百万令牌的单价，request 限制按次收费。",
+      "action": "先核实套餐及区域入口，再核实主路径、备用路径和自带密钥所在区域。按每次尝试的计费项目和次数估算最坏支出。",
+      "limit": "不能把单价设为 0 的草稿当成全部尝试合计不超过 0.05 美元的证明。本轮没有制造故障。",
+      "links": [
+        [
+          "区域路由",
+          "https://openrouter.ai/docs/guides/features/in-region-routing"
+        ],
+        [
+          "价格筛选",
+          "https://openrouter.ai/docs/guides/routing/provider-selection"
+        ]
+      ]
+    },
+    {
+      "task": "G20",
+      "site": "requesty",
+      "title": "检查网关和推理提供方的区域",
+      "fact": "以欧盟为例，router.eu.requesty.ai 约束 Requesty 处理的位置。推理还要使用欧盟区域模型。备用链可以逐项调整顺序和重试次数。",
+      "action": "分别核对组织允许的区域、客户端入口和每个候选模型的推理区域。排除不符合范围的全局备用项，把各层重试计入总额。",
+      "limit": "没有验证这份草稿发生故障后的实际路线，也没有实际触发 0.05 美元的合计上限。",
+      "links": [
+        [
+          "欧盟路由",
+          "https://docs.requesty.ai/features/eu-routing"
+        ],
+        [
+          "备用策略",
+          "https://docs.requesty.ai/features/fallback-policies"
+        ]
+      ]
+    },
+    {
+      "task": "G31",
+      "site": "openrouter",
+      "title": "按购买额度的支付方式拆分附加费",
+      "fact": "Standard 购入额度时，银行卡费率为 5.5%，最低 0.80 美元。加密货币支付费率为 5%，无最低额。Business 购入额度的费率为 8%。",
+      "action": "假设购买 100 美元额度，税前预算分别为 105.50、105 和 108 美元。消耗这些额度时，避免重复加计购入费用。",
+      "limit": "这里只按公开费率计算，没有付款。税费、汇兑和支付渠道可能产生的其他费用仍需核对实际结算单。",
+      "links": [
+        [
+          "付款方式与最低费用",
+          "https://openrouter.ai/docs/faq"
+        ],
+        [
+          "方案对照",
+          "https://openrouter.ai/pricing"
+        ],
+        [
+          "Business 方案",
+          "https://openrouter.ai/business"
+        ]
+      ]
+    },
+    {
+      "task": "G31",
+      "site": "requesty",
+      "title": "预付方案中的 5% 只加一次",
+      "fact": "Billing 与 Quickstart 都说明充值时加收 5% 服务费。使用额度时按所选模型的报价核对用量。",
+      "action": "购买 100 美元预付额度，服务费为 5 美元，合计 105 美元。用 Billing history 核对实际支付与入账额度，模型调用另核对 usage.cost。",
+      "limit": "只对照公开预付示例。未提交充值、验证税费或核对其他合约。",
+      "links": [
+        [
+          "账单与充值",
+          "https://docs.requesty.ai/features/billing"
+        ],
+        [
+          "计费口径",
+          "https://docs.requesty.ai/quickstart"
+        ]
+      ]
+    },
+    {
+      "task": "G32",
+      "site": "openrouter",
+      "title": "区分预算上限、重置和提醒",
+      "fact": "密钥级 limit 可以配合 limit_reset，支持日、周和月周期。官方示例明确日限额在 UTC 零点重置。",
+      "action": "先核对预算对象和重置周期，再单独查收件人、提醒阈值和触发时间。不要套用日限额的时间推断所有计划。",
+      "limit": "未确认该表单能否设置 80% 提醒，也没有触发预算或测试在途请求。",
+      "links": [
+        [
+          "团队支出设置",
+          "https://openrouter.ai/blog/tutorials/team-spend-controls-setup/"
+        ],
+        [
+          "成员与密钥上限",
+          "https://learn.openrouter.ai/courses/guardrails/cap-spend"
+        ]
+      ]
+    },
+    {
+      "task": "G32",
+      "site": "requesty",
+      "title": "核对何时恢复调用",
+      "fact": "官方预算周期按 UTC 计算，周从周一开始，月按自然月计算。多个预算同时生效时，先用尽的预算会阻止相应请求。",
+      "action": "按组织和密钥分别查看消费与 spend.resets_at。永久预算不会重置。把 UTC 时间换算为本地时间后再安排恢复检查。",
+      "limit": "本轮没有触发限额。提醒能否送达、在途请求如何处理和能否提前恢复，仍缺现场证据。",
+      "links": [
+        [
+          "预算周期与重置字段",
+          "https://docs.requesty.ai/features/budgets"
+        ]
+      ]
+    },
+    {
+      "task": "G34",
+      "site": "requesty",
+      "title": "分开取得成本汇总和充值凭据",
+      "fact": "Advanced 中的 Data Summary 提供成本 CSV。Billing history 列出入账额度、奖励、服务费、支付金额和状态。官方列出的导出能力暂不包含逐条日志或追踪导出。",
+      "action": "在相同时区和组织范围内核对成本汇总，再按付款状态核对充值、抵扣和手续费。需要逐请求追溯时单独留存获准的脱敏标识。",
+      "limit": "未导出实际账单，没有验证正式发票或跨账期明细。汇总数据无法证明每一条请求分别如何计费。",
+      "links": [
+        [
+          "成本导出",
+          "https://docs.requesty.ai/features/cost-tracking"
+        ],
+        [
+          "可导出的记录",
+          "https://docs.requesty.ai/features/logs-export"
+        ],
+        [
+          "付款历史",
+          "https://docs.requesty.ai/features/billing"
+        ]
+      ]
+    }
+  ],
+  "membershipGuide": [
+    {
+      "title": "先核对套餐，再判断日志范围",
+      "body": "按量付费组织的成员能看全组织日志与分析。企业版按角色区分，普通成员查看自己密钥的数据。密钥列表、账单权限和日志范围要分别核对。",
+      "label": "角色与数据范围",
+      "url": "https://docs.requesty.ai/features/rbac"
+    },
+    {
+      "title": "区分邮箱退出和单点登录",
+      "body": "单点登录可以在首次登录时自动加入组织。使用身份提供商停用账号时，先确认已启用的同步方式，再检查后续会话和成员名单。",
+      "label": "单点登录与同步",
+      "url": "https://docs.requesty.ai/features/sso"
+    },
+    {
+      "title": "按归属核对遗留密钥",
+      "body": "按官方说明，个人密钥会随成员移除而删除。服务账号密钥可以继续工作，需由组织管理员另行核对负责人、用途和到期日。",
+      "label": "个人与服务账号密钥",
+      "url": "https://docs.requesty.ai/features/service-accounts"
+    }
+  ]
+}

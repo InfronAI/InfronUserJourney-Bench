@@ -1,0 +1,945 @@
+{
+  "library": {
+    "mini": {
+      "name": "GPT-4.1 mini",
+      "id": "openai/gpt-4.1-mini"
+    },
+    "gpt": {
+      "name": "GPT-4.1",
+      "id": "openai/gpt-4.1"
+    },
+    "code": {
+      "name": "Qwen3 Coder Flash",
+      "id": "qwen/qwen3-coder-flash"
+    },
+    "coder": {
+      "name": "Qwen3 Coder 480B A35B",
+      "id": "qwen/qwen3-coder-480b-a35b"
+    },
+    "flash": {
+      "name": "Gemini 2.5 Flash",
+      "id": "google/gemini-2.5-flash"
+    },
+    "seed": {
+      "name": "Seedream 4.5",
+      "id": "bytedance/seedream-4.5/image-to-image"
+    },
+    "banana": {
+      "name": "Nano Banana 2",
+      "id": "google/nano-banana-2/image-to-image"
+    },
+    "tts": {
+      "name": "TTS-1",
+      "id": "openai/tts-1/text-to-audio"
+    },
+    "whisper": {
+      "name": "Whisper-1",
+      "id": "openai/whisper-1/audio-to-text"
+    },
+    "veo": {
+      "name": "Veo 3.1",
+      "id": "google/veo3.1/image-to-video"
+    },
+    "small": {
+      "name": "Text Embedding 3 Small",
+      "id": "openai/text-embedding-3-small"
+    },
+    "qembed": {
+      "name": "Qwen3 Embedding 8B",
+      "id": "qwen/qwen3-embedding-8b"
+    },
+    "jina": {
+      "name": "Jina Reranker V2 Multilingual",
+      "id": "jina/jina-reranker-v2-base-multilingual"
+    },
+    "pro": {
+      "name": "Gemini 2.5 Pro",
+      "id": "google/gemini-2.5-pro"
+    },
+    "qrank": {
+      "name": "Qwen3 Reranker 8B",
+      "id": "qwen/qwen3-reranker-8b"
+    },
+    "nano": {
+      "name": "GPT-4.1 nano",
+      "id": "openai/gpt-4.1-nano"
+    },
+    "reason": {
+      "name": "GPT-5 nano",
+      "id": "openai/gpt-5-nano"
+    },
+    "claude": {
+      "name": "Claude Sonnet 4.6",
+      "id": "anthropic/claude-sonnet-4.6"
+    },
+    "lite": {
+      "name": "Gemini 2.5 Flash Lite",
+      "id": "google/gemini-2.5-flash-lite"
+    },
+    "rank06": {
+      "name": "Qwen3 Reranker 0.6B",
+      "id": "qwen/qwen3-reranker-0.6b"
+    },
+    "voyage": {
+      "name": "Voyage Rerank 2.5",
+      "id": "voyage/voyage-rerank-2.5"
+    },
+    "voyagelite": {
+      "name": "Voyage Rerank 2.5 Lite",
+      "id": "voyage/voyage-rerank-2.5-lite"
+    },
+    "realtime": {
+      "name": "GPT Realtime 2.1 Mini",
+      "id": "openai/gpt-realtime-2.1-mini"
+    },
+    "kling": {
+      "name": "Kling 4.0 Flash",
+      "id": "kling/kling-4.0-flash/image-to-video"
+    },
+    "large": {
+      "name": "Text Embedding 3 Large",
+      "id": "openai/text-embedding-3-large"
+    },
+    "qtts": {
+      "name": "Qwen3 TTS Flash",
+      "id": "qwen/qwen3-tts-flash/text-to-audio"
+    },
+    "qembed4": {
+      "name": "Qwen3 Embedding 4B",
+      "id": "qwen/qwen3-embedding-4b"
+    },
+    "qfree": {
+      "name": "Qwen3.8 27B Free",
+      "id": "qwen/qwen3.8-27b:free"
+    },
+    "dfree": {
+      "name": "DeepSeek V4.1 Flash 1017 Free",
+      "id": "deepseek/deepseek-v4.1-flash-1017:free"
+    },
+    "emb06": {
+      "name": "Qwen3 Embeddings 0.6B",
+      "id": "qwen/qwen3-embedding-0.6b"
+    }
+  },
+  "groups": [
+    {
+      "cases": ["G01", "G04", "G05", "G06"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "首次接入",
+      "models": ["mini", "nano"],
+      "minimum": 1,
+      "check": "固定一条短问答，核对请求中的完整型号、首个有效回答与用量，切换配置后不得误走其他模型。"
+    },
+    {
+      "cases": ["G02"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "接入权限",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "限定测试项目与单一模型，确认获准的最小请求能在该项目查到，记录归属和费用。"
+    },
+    {
+      "cases": ["G03"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "工单理解",
+      "models": ["nano", "mini"],
+      "minimum": 1,
+      "check": "复用相同的改期工单。日期和状态都要准确，正文为空、被截断或只有推理用量均不合格。"
+    },
+    {
+      "cases": ["M01"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "协议迁移",
+      "models": ["mini", "gpt"],
+      "minimum": 1,
+      "check": "选同一型号分别执行 Chat Completions 和 Responses。两轮后仍能复述首轮约束，保留协议与实际型号。"
+    },
+    {
+      "cases": ["G10", "G11", "G12"],
+      "mode": "调用",
+      "kind": "流式输出",
+      "stage": "首段与结束",
+      "models": ["mini", "flash"],
+      "minimum": 1,
+      "check": "记录首字节、首段可读文字和终止事件。断开与正常结束必须可区分，已交付文字和计费不重复。"
+    },
+    {
+      "cases": ["ZDR11"],
+      "mode": "目录",
+      "kind": "实时语音",
+      "stage": "按节点辨认资格",
+      "models": ["realtime"],
+      "minimum": 1,
+      "check": "固定语音型号及 WebSocket 协议，逐个核对供应商和地区，对照模型页、目录 API 与端点详情。标记冲突不得认定合格。"
+    },
+    {
+      "cases": ["ZDR12"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "仅限合格端点",
+      "models": ["mini", "nano"],
+      "minimum": 1,
+      "check": "先核对同型号各端点的资格，再比较合格、无合格与资格未知三组请求。候选名称本身不能证明零留存。"
+    },
+    {
+      "cases": ["G22", "CMP02"],
+      "mode": "目录",
+      "kind": "文本对话",
+      "stage": "输入与输出保留政策",
+      "models": ["mini", "claude"],
+      "minimum": 2,
+      "check": "逐型号区分平台与供应商的保留、训练和例外。不能以界面无正文或另一型号的条款推断。"
+    },
+    {
+      "cases": ["G23", "CMP09"],
+      "mode": "目录",
+      "kind": "实时语音",
+      "stage": "地区和部署范围",
+      "models": ["realtime"],
+      "minimum": 1,
+      "check": "按目标端点核对处理地、跨区回退与存储地点，不能把供应商标签直接当作部署证明。"
+    },
+    {
+      "cases": ["ZDR01"],
+      "mode": "调用",
+      "kind": "实时语音",
+      "stage": "WebSocket 实时会话",
+      "models": ["realtime"],
+      "minimum": 1,
+      "check": "核对握手、就绪、首段音频、结束事件和预设落点。批量 TTS 无法替代本次会话。"
+    },
+    {
+      "cases": ["ZDR02", "ZDR03", "ZDR04", "ZDR05", "ZDR06"],
+      "mode": "调用",
+      "kind": "实时语音",
+      "stage": "实时语音严格路由",
+      "models": ["realtime"],
+      "minimum": 1,
+      "check": "固定客户指定型号与合成输入，每次只改一个条件，记录端点、过滤原因、回退和费用。其他语音型号的成功不计入。"
+    },
+    {
+      "cases": ["ZDR07", "ZDR08"],
+      "mode": "目录",
+      "kind": "实时语音",
+      "stage": "音频与文本处理",
+      "models": ["realtime"],
+      "minimum": 1,
+      "check": "核对该型号与具体项目下的音频、输入输出、训练、审计及删除期限。平台说明不能代替上游资格。"
+    },
+    {
+      "cases": ["ZDR09", "ZDR10"],
+      "mode": "目录",
+      "kind": "实时语音",
+      "stage": "申请与对外承诺",
+      "models": ["realtime"],
+      "minimum": 1,
+      "check": "按同一型号与线路核对批准范围、替代方案、附加费用、最低消费和回退条件，记录公开出处。"
+    },
+    {
+      "cases": ["CMP03"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "跨供应商选择",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "同一型号固定输入，对照主备节点在退出训练后的可选资格。未出现切换时不得认定备用也合规。"
+    },
+    {
+      "cases": ["CMP04", "CMP06"],
+      "mode": "目录",
+      "kind": "文本对话",
+      "stage": "正文与日志保护",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "仅使用合成文字，按当次模型、端点与记录设置核对公开承诺及可见证据。无法验证的内部行为不作推断。"
+    },
+    {
+      "cases": ["CMP05", "X03"],
+      "mode": "调用",
+      "kind": "长上下文与缓存",
+      "stage": "前缀复用",
+      "models": ["nano", "lite"],
+      "minimum": 2,
+      "check": "各候选分别重复同一前缀再改单个字段，记录缓存读写量、计费单价与留存例外。没有命中数据就不估算节省。"
+    },
+    {
+      "cases": ["CMP12"],
+      "mode": "目录",
+      "kind": "文本对话",
+      "stage": "输出使用权",
+      "models": ["gpt", "claude"],
+      "minimum": 2,
+      "check": "以同一商业用途逐一核对两个模型的使用权、训练限制和例外，注明适用主体与生效日期。"
+    },
+    {
+      "cases": ["B01", "B02"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "价格与折扣",
+      "models": ["mini", "nano"],
+      "minimum": 2,
+      "check": "分别保存型号、实际供应商和对应时点的费率，按输入、输出及折扣逐笔复算，差额必须能解释。"
+    },
+    {
+      "cases": ["G07"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "客服摘要",
+      "models": ["nano", "mini"],
+      "minimum": 2,
+      "check": "同一批工单比较关键信息保留、实际输入输出和单条成本。按合格摘要数计算单价。"
+    },
+    {
+      "cases": ["X02"],
+      "mode": "调用",
+      "kind": "图文理解",
+      "stage": "图片计价",
+      "models": ["mini", "flash"],
+      "minimum": 1,
+      "check": "同一原图只改变分辨率，记录图像与文字用量变化，核对最终收费单位与型号。"
+    },
+    {
+      "cases": ["F18", "G30", "G33", "G34", "G35", "G36"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "费用归集",
+      "models": ["mini", "nano", "lite"],
+      "minimum": 1,
+      "check": "以账单中的实际型号为准，按项目、计费单位和时间窗拆分后去重。列出无法归属的费用，不补造交易。"
+    },
+    {
+      "cases": ["API01"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "参数透传",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "固定型号和供应商，逐项改变 temperature、top_p、stop。对照 debug_request 返回的转换预览，完整透传仍需上游逐字段证据。"
+    },
+    {
+      "cases": ["API02"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "预设选路",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "同型号分别测试指定供应商、继承、覆盖与取消回退，记录配置保存到首次稳定命中的时间。仅操作临时测试预设。"
+    },
+    {
+      "cases": ["X01", "M03"],
+      "mode": "调用",
+      "kind": "结构化输出",
+      "stage": "JSON Schema",
+      "models": ["mini", "lite"],
+      "minimum": 2,
+      "check": "同一 Schema 逐型号校验必填字段、类型与额外字段。另测不支持的组合，不能悄悄退回普通文本。"
+    },
+    {
+      "cases": ["M02"],
+      "mode": "调用",
+      "kind": "推理",
+      "stage": "输出预算",
+      "models": ["reason"],
+      "minimum": 1,
+      "check": "固定问题，在两档输出上限下对比推理 token、可见正文与结束原因，区分预算耗尽和正常回答。"
+    },
+    {
+      "cases": ["M04", "F14"],
+      "mode": "调用",
+      "kind": "工具调用",
+      "stage": "工具往返",
+      "models": ["mini", "lite"],
+      "minimum": 2,
+      "check": "按工具编号回传结果，分别检查空正文、并行乱序与最终回答，工具回填不得串行错配。"
+    },
+    {
+      "cases": ["M05"],
+      "mode": "调用",
+      "kind": "长上下文与缓存",
+      "stage": "上下文边界",
+      "models": ["nano", "lite"],
+      "minimum": 2,
+      "check": "核实两款模型当时的上下文窗口。对比首尾标记和系统约束，记录超限时拒绝或截断的位置。"
+    },
+    {
+      "cases": ["F15"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "拒答来源",
+      "models": ["mini", "claude"],
+      "minimum": 1,
+      "check": "按真实拒答记录核对返回模型、终止原因、交付与费用，未观察到的策略来源不作猜测。"
+    },
+    {
+      "cases": ["F17", "G09", "M06"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "别名与版本变化",
+      "models": ["mini", "nano"],
+      "minimum": 1,
+      "check": "以实际请求别名和返回版本为准，对比生效时间、价格及能力。独立调用其他型号不能证明原别名变更。"
+    },
+    {
+      "cases": ["G08"],
+      "mode": "目录",
+      "kind": "文本对话",
+      "stage": "版本辨认",
+      "models": ["mini", "nano"],
+      "minimum": 2,
+      "check": "从同一搜索词找到两个版本，核对各自完整 ID、上下文、计价单位和端点，返回后仍能复选原型号。"
+    },
+    {
+      "cases": ["G19", "G20", "G21", "X04"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "同型号多条线路",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "固定模型，按同一请求对齐供应商、凭据类型、回退顺序和最终费用。分别成功的两笔调用不能证明切换。"
+    },
+    {
+      "cases": ["G25"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "开发角色",
+      "models": ["mini", "nano"],
+      "minimum": 1,
+      "check": "核对同一开发成员可用的型号、成功请求回执和付款管理权限。只看得到模型目录不足以证明能调用。"
+    },
+    {
+      "cases": ["G26", "G27", "G29"],
+      "mode": "无需模型",
+      "kind": "无需指定模型",
+      "stage": "成员与设置",
+      "models": [],
+      "minimum": 0,
+      "check": "核对角色、菜单、授权与设置回读。测试团队不触发计费调用，不用模型响应替代权限证据。"
+    },
+    {
+      "cases": ["G28"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "分项目归属",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "固定同一模型和输入，按两个项目标签分别查用量。每一笔都只能归属一个项目。"
+    },
+    {
+      "cases": ["G32", "F08"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "预算约束",
+      "models": ["nano"],
+      "minimum": 1,
+      "check": "按已存在的型号、费用和预算周期核对阈值两侧的可见结果，不用生产流量耗尽额度。"
+    },
+    {
+      "cases": ["A01"],
+      "mode": "调用",
+      "kind": "工具调用",
+      "stage": "Responses 编码助手",
+      "models": ["gpt", "mini"],
+      "minimum": 1,
+      "check": "核对 Responses、工具回填和多轮上下文。一次读改撤销流程后，用工具编号验证对话没有丢失。"
+    },
+    {
+      "cases": ["A02"],
+      "mode": "调用",
+      "kind": "工具调用",
+      "stage": "Messages 编码助手",
+      "models": ["claude"],
+      "minimum": 1,
+      "check": "逐轮保存 Messages 的工具使用与返回编号，要求回答中的版本和位置均来自实际文件。"
+    },
+    {
+      "cases": ["A03", "A05", "A11", "A12"],
+      "mode": "调用",
+      "kind": "代码",
+      "stage": "编辑器与 CLI 选型",
+      "models": ["nano", "mini", "code"],
+      "minimum": 1,
+      "check": "核对编辑器或 CI 选中的完整模型 ID 与实际响应，重启后重查，未授权的隐式换模不合格。"
+    },
+    {
+      "cases": ["A04", "A06", "A08", "A10"],
+      "mode": "调用",
+      "kind": "代码",
+      "stage": "规划或代码修改",
+      "models": ["mini", "coder"],
+      "minimum": 1,
+      "check": "主模型须保留工具状态并只修改指定范围，记录代码测试通过情况。"
+    },
+    {
+      "cases": ["A04", "A06", "A08", "A10"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "轻量任务交接",
+      "models": ["nano", "code"],
+      "minimum": 1,
+      "check": "交给不同型号做简短问答或摘要，检查输入约束、上下文和两段用量，不能沿用同一型号冒充切换。"
+    },
+    {
+      "cases": ["A09"],
+      "mode": "调用",
+      "kind": "代码",
+      "stage": "前后缀补全",
+      "models": ["code", "coder"],
+      "minimum": 1,
+      "check": "核验补全协议和后缀支持，补全后代码可编译且没有重复后缀。不支持该协议时记为不满足。"
+    },
+    {
+      "cases": ["A09"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "代码解释",
+      "models": ["mini", "claude"],
+      "minimum": 1,
+      "check": "通过对话入口解释同一函数，对齐补全与对话的模型 ID、两类请求地址及用量。"
+    },
+    {
+      "cases": ["A13", "A14", "A15", "A16", "F16"],
+      "mode": "调用",
+      "kind": "工具调用",
+      "stage": "多步工作流",
+      "models": ["mini", "nano"],
+      "minimum": 1,
+      "check": "固定工具约束，在交接、暂停或恢复后核对调用 ID、参数和副作用。重复写入或无证据声称成功均不合格。"
+    },
+    {
+      "cases": ["M07"],
+      "mode": "调用",
+      "kind": "嵌入",
+      "stage": "索引兼容",
+      "models": ["small", "large", "emb06"],
+      "minimum": 2,
+      "check": "固定语料，比较两款及以上模型的维度、距离度量和召回变化。维度相同也要验证向量空间兼容性。"
+    },
+    {
+      "cases": ["M08"],
+      "mode": "调用",
+      "kind": "嵌入",
+      "stage": "批次补算",
+      "models": ["small"],
+      "minimum": 1,
+      "check": "逐条对照输入 ID、返回索引和向量长度。只补缺项，成功条目不可重复计费。"
+    },
+    {
+      "cases": ["M09"],
+      "mode": "调用",
+      "kind": "重排",
+      "stage": "文档重排",
+      "models": ["jina", "rank06", "voyage", "voyagelite"],
+      "minimum": 2,
+      "check": "同一查询和原文逐项核对 top_n、返回索引、分数方向和去重。拒绝的型号单独记录，不能以其他型号代替。"
+    },
+    {
+      "cases": ["M11"],
+      "mode": "调用",
+      "kind": "图文理解",
+      "stage": "原始 PDF 输入",
+      "models": ["lite", "pro"],
+      "minimum": 1,
+      "check": "提交原文件和去图文本，对照只有图里才有的信息、页码及实际接收格式。"
+    },
+    {
+      "cases": ["M12"],
+      "mode": "调用",
+      "kind": "视频理解",
+      "stage": "视频输入",
+      "models": ["lite", "flash"],
+      "minimum": 1,
+      "check": "同一片段对照原生视频与抽帧输入，检查短事件、时间戳和音轨，区分两类用量。"
+    },
+    {
+      "cases": ["M13"],
+      "mode": "调用",
+      "kind": "语音识别",
+      "stage": "长音频转写",
+      "models": ["whisper"],
+      "minimum": 1,
+      "check": "比对整段和分段转写的时间轴。拼接处不得漏词、重词，按实际音频时长复核费用。"
+    },
+    {
+      "cases": ["F01", "F02", "F03", "F05", "F07"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "相同型号排错",
+      "models": ["mini", "nano"],
+      "minimum": 1,
+      "check": "从原回执提取真实型号与接口，保持其他变量不变，逐项核对路径、权限、余额或请求格式。故障未发生不能推定已恢复。"
+    },
+    {
+      "cases": ["F04", "F13"],
+      "mode": "回执",
+      "kind": "流式输出",
+      "stage": "流式错误定位",
+      "models": ["mini", "flash"],
+      "minimum": 1,
+      "check": "必须匹配原请求的流标记、接口、错误内容和交付片段。非流式错误不能作证。"
+    },
+    {
+      "cases": ["F06"],
+      "mode": "调用",
+      "kind": "工具调用",
+      "stage": "工具 Schema",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "用同一型号对比错误工具定义和单字段修复后的请求，错误必须能定位到嵌套字段。"
+    },
+    {
+      "cases": ["F11"],
+      "mode": "回执",
+      "kind": "图文理解",
+      "stage": "文件或上下文超限",
+      "models": ["mini", "flash"],
+      "minimum": 1,
+      "check": "分别量出编码后的请求体字节数、模型 token 窗口和超限响应，不能用本地阈值代替端点限制。"
+    },
+    {
+      "cases": ["F12", "G13", "F10", "G15"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "容量与恢复",
+      "models": ["mini", "nano"],
+      "minimum": 1,
+      "check": "按实际模型和供应商区分并发、限流窗口、等待信号和服务故障。没有当前端点证据时不推算容量。"
+    },
+    {
+      "cases": ["F09"],
+      "mode": "回执",
+      "kind": "免费模型",
+      "stage": "免费线路",
+      "models": ["qfree", "dfree"],
+      "minimum": 1,
+      "check": "先核对错误发生时该线路是否免费，再看限流来源和重置时间。不得自动调用付费替代。"
+    },
+    {
+      "cases": ["G16", "G17", "G18", "G14", "X06", "T01", "T02", "T03", "T05", "T06", "T07", "T09", "T11"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "请求关联",
+      "models": ["mini", "nano"],
+      "minimum": 1,
+      "check": "以原请求记录为准，核对型号、最终供应商、时间及请求号。列表里的同名模型不能代替目标请求。"
+    },
+    {
+      "cases": ["T08", "T12"],
+      "mode": "回执",
+      "kind": "重排",
+      "stage": "错误信息复核",
+      "models": ["voyage", "voyagelite"],
+      "minimum": 1,
+      "check": "核对报错的接口与具体型号，保留错误字段和公开文档位置，复现材料不得含客户正文。"
+    },
+    {
+      "cases": ["T10"],
+      "mode": "调用",
+      "kind": "流式输出",
+      "stage": "首段延迟",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "将联网耗时、响应头、首个可见片段和结束时刻分开计时。不能使用首个空事件代替文字。"
+    },
+    {
+      "cases": ["G24", "CMP01", "CMP07", "CMP08", "CMP10", "CMP11", "G31"],
+      "mode": "无需模型",
+      "kind": "无需指定模型",
+      "stage": "条款与账户",
+      "models": [],
+      "minimum": 0,
+      "check": "依据任务中的条款版本、账户操作和正式凭证验收。选用某个模型不会证明这些条件。"
+    },
+    {
+      "cases": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R12", "T04"],
+      "mode": "回放",
+      "kind": "本地样本",
+      "stage": "本地策略",
+      "models": [],
+      "minimum": 0,
+      "check": "使用题内固定的模拟线路与响应，对照重试、选择或采样轨迹。回放不产生线上模型可用性结论。"
+    },
+    {
+      "cases": ["COM01"],
+      "mode": "调用",
+      "kind": "结构化输出",
+      "stage": "剧本拆镜",
+      "models": ["mini", "flash"],
+      "minimum": 2,
+      "check": "同一剧本各拆 6 镜，比较 JSON 可导入性、角色与总时长，局部改词后仅第 4 镜变化。"
+    },
+    {
+      "cases": ["COM02"],
+      "mode": "调用",
+      "kind": "图像编辑",
+      "stage": "角色一致性",
+      "models": ["seed", "banana"],
+      "minimum": 2,
+      "check": "各出三张不同场景图。盲评红围巾、圆眼镜、蓝背包共九个细节，另核对局部修图结果。"
+    },
+    {
+      "cases": ["COM02"],
+      "mode": "调用",
+      "kind": "图文理解",
+      "stage": "画面复核",
+      "models": ["flash"],
+      "minimum": 1,
+      "check": "将场景和图片打乱交给视觉模型识别角色属性，与人工逐项比对，不能由生成模型自行判分。"
+    },
+    {
+      "cases": ["COM03"],
+      "mode": "调用",
+      "kind": "语音合成",
+      "stage": "双角色配音",
+      "models": ["tts", "qtts"],
+      "minimum": 1,
+      "check": "五段台词使用两种授权音色，核对说话人、语速和停顿。改词后仅替换指定段落。"
+    },
+    {
+      "cases": ["COM03"],
+      "mode": "调用",
+      "kind": "语音识别",
+      "stage": "字幕对齐",
+      "models": ["whisper"],
+      "minimum": 1,
+      "check": "分段回听并转写，按音轨起点还原绝对时间。每段首尾误差不超过 200 毫秒。"
+    },
+    {
+      "cases": ["COM04"],
+      "mode": "回执",
+      "kind": "文本对话",
+      "stage": "脚本成本",
+      "models": ["mini"],
+      "minimum": 1,
+      "check": "按单集归集输入和输出 token，排除重复导入的请求。"
+    },
+    {
+      "cases": ["COM04"],
+      "mode": "回执",
+      "kind": "图像编辑",
+      "stage": "画面成本",
+      "models": ["seed"],
+      "minimum": 1,
+      "check": "按成功张数、分辨率和失败记录还原单镜支出。"
+    },
+    {
+      "cases": ["COM04"],
+      "mode": "回执",
+      "kind": "图生视频",
+      "stage": "视频成本",
+      "models": ["veo", "kling"],
+      "minimum": 1,
+      "check": "核对片段秒数、分辨率和实际扣款，单列第 4 镜返工增量。"
+    },
+    {
+      "cases": ["COM04"],
+      "mode": "回执",
+      "kind": "语音合成",
+      "stage": "配音成本",
+      "models": ["tts"],
+      "minimum": 1,
+      "check": "按实际字符或时长单位对账，核对全片费用等于各工序加总。"
+    },
+    {
+      "cases": ["COM05"],
+      "mode": "调用",
+      "kind": "图像编辑",
+      "stage": "分镜参考图",
+      "models": ["seed", "banana"],
+      "minimum": 1,
+      "check": "使用自有角色表生成三个场景，逐镜保留外观和道具标记，能取回供下一步使用的图片。"
+    },
+    {
+      "cases": ["COM05"],
+      "mode": "调用",
+      "kind": "图生视频",
+      "stage": "镜头转动画",
+      "models": ["veo", "kling"],
+      "minimum": 2,
+      "check": "用同一参考图和镜头描述比较两款候选，逐项核对时长、画幅和人物连续性，记录可下载的视频与任务编号。"
+    },
+    {
+      "cases": ["COM05"],
+      "mode": "调用",
+      "kind": "语音合成",
+      "stage": "独立对白",
+      "models": ["tts", "qtts"],
+      "minimum": 1,
+      "check": "生成两句授权音色的对白，核对是否能单句重做和单独下载。"
+    },
+    {
+      "cases": ["COM05"],
+      "mode": "调用",
+      "kind": "语音识别",
+      "stage": "台词回检",
+      "models": ["whisper"],
+      "minimum": 1,
+      "check": "两句对白均能转写，人物名称与原文一致，时间码可映射到对应镜头。"
+    },
+    {
+      "cases": ["DEV01"],
+      "mode": "调用",
+      "kind": "代码",
+      "stage": "行内补全",
+      "models": ["code", "coder"],
+      "minimum": 1,
+      "check": "核对模型是否接受前后缀和编辑器协议。五处补全至少四次在两秒内出现，后缀重复为零。"
+    },
+    {
+      "cases": ["DEV01"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "解释代码",
+      "models": ["mini", "claude"],
+      "minimum": 1,
+      "check": "用独立对话端点解释相同函数的空输入行为，输出须与单测一致，两类调用分别可查。"
+    },
+    {
+      "cases": ["DEV02"],
+      "mode": "调用",
+      "kind": "工具调用",
+      "stage": "并行读写工具",
+      "models": ["coder", "gpt"],
+      "minimum": 2,
+      "check": "每款模型都测试两种返回顺序。工具编号不能串用，补丁只改指定文件且通过原单测。"
+    },
+    {
+      "cases": ["DEV03"],
+      "mode": "调用",
+      "kind": "代码",
+      "stage": "跨文件审查",
+      "models": ["coder", "pro"],
+      "minimum": 2,
+      "check": "每个候选分别正序、乱序审查，全部命中两个逻辑错误并定位到原行，格式变化误报为零。"
+    },
+    {
+      "cases": ["DEV04"],
+      "mode": "调用",
+      "kind": "流式输出",
+      "stage": "原模型与备用模型",
+      "models": ["code", "gpt"],
+      "minimum": 2,
+      "check": "控制相同断点，分别由原模型和另一型号继续。按逻辑任务核对写入一次、补丁一致和费用可解释。"
+    },
+    {
+      "cases": ["DEV05"],
+      "mode": "调用",
+      "kind": "代码",
+      "stage": "低延迟补全",
+      "models": ["code", "coder"],
+      "minimum": 1,
+      "check": "从编辑器发起前后缀补全，核对可用协议和实际返回上下文，通过编译和边界测试。"
+    },
+    {
+      "cases": ["DEV05"],
+      "mode": "调用",
+      "kind": "工具调用",
+      "stage": "Responses 助手",
+      "models": ["gpt", "mini"],
+      "minimum": 1,
+      "check": "同一仓库通过 Responses 读取指定文件并生成最小差异，工具调用与结果能一一对应。"
+    },
+    {
+      "cases": ["DEV05"],
+      "mode": "调用",
+      "kind": "工具调用",
+      "stage": "Messages 助手",
+      "models": ["claude"],
+      "minimum": 1,
+      "check": "通过 Messages 完成同一读取和补丁任务，核对工具结果回填、结束原因与实际使用的型号。"
+    },
+    {
+      "cases": ["DEV05"],
+      "mode": "调用",
+      "kind": "推理",
+      "stage": "独立代码审查",
+      "models": ["pro", "reason"],
+      "minimum": 1,
+      "check": "审查补丁并指出一处预置回归风险，运行相应单测验证。只返回推理消耗不算交付。"
+    },
+    {
+      "cases": ["RES01"],
+      "mode": "调用",
+      "kind": "嵌入",
+      "stage": "双语召回",
+      "models": ["small", "qembed"],
+      "minimum": 2,
+      "check": "两款模型分别建索引，使用三条固定双语问题比较各自的前十召回，不混用向量空间。"
+    },
+    {
+      "cases": ["RES01"],
+      "mode": "调用",
+      "kind": "重排",
+      "stage": "证据排序",
+      "models": ["jina", "qrank"],
+      "minimum": 1,
+      "check": "对两套索引的前十结果做相同重排，六个必读匹配均应进入各自前五，比较开关重排的效果。"
+    },
+    {
+      "cases": ["RES02"],
+      "mode": "调用",
+      "kind": "图文理解",
+      "stage": "跨页表格",
+      "models": ["flash", "pro"],
+      "minimum": 2,
+      "check": "两款模型均对照 PDF 和渲染页，核准八个值、单位和页码，缺页对照不得补写数值。"
+    },
+    {
+      "cases": ["RES03"],
+      "mode": "调用",
+      "kind": "推理",
+      "stage": "计算与复算",
+      "models": ["pro", "gpt"],
+      "minimum": 2,
+      "check": "两款模型都要调用同一只读工具，输出各组样本量与独立基准一致，均值绝对误差不超过 0.001。"
+    },
+    {
+      "cases": ["RES04"],
+      "mode": "调用",
+      "kind": "文本对话",
+      "stage": "版本可复现性",
+      "models": ["mini", "flash"],
+      "minimum": 1,
+      "check": "跨时间窗固定同一可识别版本。六条基线和一条参数对照均要能复查型号、参数与账单。"
+    },
+    {
+      "cases": ["RES05"],
+      "mode": "调用",
+      "kind": "图文理解",
+      "stage": "解析与页码",
+      "models": ["flash", "pro"],
+      "minimum": 1,
+      "check": "从三份合成 PDF 取出带页码的证据，至少有一个答案来自表格，保留文献与原页编号。"
+    },
+    {
+      "cases": ["RES05"],
+      "mode": "调用",
+      "kind": "嵌入",
+      "stage": "中英文检索",
+      "models": ["small", "qembed4"],
+      "minimum": 1,
+      "check": "独立建索引，用中英文各检索一次。两种语言都能召回基准来源。"
+    },
+    {
+      "cases": ["RES05"],
+      "mode": "调用",
+      "kind": "重排",
+      "stage": "相关性排序",
+      "models": ["jina", "qrank"],
+      "minimum": 2,
+      "check": "固定候选内容，分别重排两组查询。正确证据进入前二，保留文献 ID 与原索引。"
+    },
+    {
+      "cases": ["RES05"],
+      "mode": "调用",
+      "kind": "长上下文与缓存",
+      "stage": "有据回答",
+      "models": ["gpt", "pro"],
+      "minimum": 1,
+      "check": "仅根据检索到的证据生成带页码的回答。撤去关键来源后，明确说明依据不足。"
+    }
+  ]
+}

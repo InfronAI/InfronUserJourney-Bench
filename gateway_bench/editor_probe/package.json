@@ -1,0 +1,36 @@
+{
+  "name": "journeybench-model-probe",
+  "publisher": "journeybench",
+  "version": "1.0.0",
+  "main": "./provider.js",
+  "description": "Controlled VS Code language model selection and fallback test.",
+  "engines": {
+    "vscode": "^1.115.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "JourneyBench local model test",
+      "properties": {
+        "journeybench.allowExternalFixture": {
+          "scope": "window",
+          "type": "boolean",
+          "default": false,
+          "description": "Synthetic workspace rule for the local test provider only."
+        }
+      }
+    },
+    "languageModelChatProviders": [
+      {
+        "vendor": "jb-native",
+        "displayName": "JourneyBench default"
+      },
+      {
+        "vendor": "jb-external",
+        "displayName": "JourneyBench external fixture"
+      }
+    ]
+  }
+}

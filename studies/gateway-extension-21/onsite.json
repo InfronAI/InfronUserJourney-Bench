@@ -1,0 +1,316 @@
+{
+  "scope": "isolated-observations",
+  "revision": "2.1",
+  "sha256": "e6171e8e7c8cd061011f3395c2503ac2aa29a9e55dd4dafc446707f8d3ff20d7",
+  "run": "gateway-20261220-r2-xhigh",
+  "cases": {
+    "T01": {
+      "id": "T01",
+      "site": "requesty",
+      "workspace": "JB-20261220-R2-A",
+      "marks": "+~+",
+      "checks": [
+        "检查两条合成请求的 Logs 详情，沿 Manage logging 到 API Keys。新建表单与 Security 页没有出现单次 Debug 控件。错误索引提供了按状态码排查的入口。",
+        "按密钥记录正文受组织设置制约。组织级零留存涉及所有密钥，和只对一次请求生效的开关范围不同。未找到单次开启的权限或价格说明。",
+        "退出空白密钥表单，列表仍为空。只预览了组织选项，取消后刷新再查，两个留存开关均关闭。"
+      ],
+      "summary": "从两条成功日志都能跳到密钥页。沿这条路径未找到只给一次请求开启 Debug 的入口。",
+      "limits": "没有提交另一条故障请求。两次合成请求共用一个已撤销的密钥，未复现题设的单条报错。不能据此断定全站没有单次诊断能力。",
+      "related": [
+        "G03",
+        "G11",
+        "T08",
+        "T03"
+      ],
+      "receipts": [
+        {
+          "name": "requesty-A-logs-status",
+          "at": "2026-12-21T00:17:25.234Z",
+          "sha256": "8f775ea1b7e1b5893618a99de1d1af1d7b366a99ee60c84af65cddf68a51f089"
+        },
+        {
+          "name": "requesty-A-logs",
+          "at": "2026-12-21T00:17:25.523Z",
+          "sha256": "1fc08c6605aade36b9b4df3795552f134393696c851b7a87a7924c5cd9d89861"
+        },
+        {
+          "name": "requesty-G11-detail",
+          "at": "2026-12-21T00:18:00.702Z",
+          "sha256": "531aafac3a4e5f4502c43cc9224869d86693cf397373d03622468834c41a7176"
+        },
+        {
+          "name": "requesty-G03-detail",
+          "at": "2026-12-21T00:18:06.064Z",
+          "sha256": "7bc1db4200efa41602d4a4d3893fee75408a14d549696d20a642ede760a75ea0"
+        },
+        {
+          "name": "requesty-T01-key-preview",
+          "at": "2026-12-21T00:19:02.248Z",
+          "sha256": "b26fddb23088be138edbeb9477f595fc6f13e38437d20eaf45b23b9f0c824cd2"
+        },
+        {
+          "name": "requesty-T01-security",
+          "at": "2026-12-21T00:19:09.790Z",
+          "sha256": "93bf14d7f23cd5633c14a5585ab1e5f7547ea49d42bc97bef91b58566073aca5"
+        },
+        {
+          "name": "requesty-T03-preview",
+          "at": "2026-12-21T00:20:06.854Z",
+          "sha256": "68d7f333df7761e49ce2206956d1467e88f14b02b0135bcb2d708ab71a9a6278"
+        },
+        {
+          "name": "requesty-T03-cancel",
+          "at": "2026-12-21T00:20:16.656Z",
+          "sha256": "1277d1554851da3c8dd270df8a56764853c08824be1902fbe4bb594f6e87063f"
+        },
+        {
+          "name": "requesty-T03-restored",
+          "at": "2026-12-21T00:20:19.924Z",
+          "sha256": "5a94f65f1547cd736160e834d42e33b8fc02565cf062919a58d875acb4a37aed"
+        }
+      ],
+      "at": "2026-12-21T00:20:19.924Z"
+    },
+    "T03": {
+      "id": "T03",
+      "site": "requesty",
+      "workspace": "JB-20261220-R2-A",
+      "marks": "+++",
+      "checks": [
+        "Compliance 把平台正文零留存和仅允许零留存模型分为两项。组织默认规则未强制执行，允许调用保留数据的上游。两条日志都显示这两次请求没有记录正文。",
+        "在 Logs 核对到两条成功记录，平台时延分别为 6.01 秒和 5.84 秒，输入输出 token 及费用均可读。界面将这些字段与提示词、回复正文分开。",
+        "预览时只切换第一项。页面提示保存后无法自行撤销。取消并重载页面，两个选项都保持关闭，保存按钮不可用。"
+      ],
+      "summary": "关闭正文日志的两次请求仍能查看状态、时间、时延、用量和路由。上游是否留存需要另查。",
+      "limits": "三个标记针对界面和两次合成请求的查验。没有启用全组织策略，没有验证历史内容删除、上游实际留存或元数据保留天数。",
+      "related": [
+        "G23",
+        "G03",
+        "G11",
+        "T01"
+      ],
+      "receipts": [
+        {
+          "name": "requesty-A-logs-status",
+          "at": "2026-12-21T00:17:25.234Z",
+          "sha256": "8f775ea1b7e1b5893618a99de1d1af1d7b366a99ee60c84af65cddf68a51f089"
+        },
+        {
+          "name": "requesty-A-logs",
+          "at": "2026-12-21T00:17:25.523Z",
+          "sha256": "1fc08c6605aade36b9b4df3795552f134393696c851b7a87a7924c5cd9d89861"
+        },
+        {
+          "name": "requesty-G11-detail",
+          "at": "2026-12-21T00:18:00.702Z",
+          "sha256": "531aafac3a4e5f4502c43cc9224869d86693cf397373d03622468834c41a7176"
+        },
+        {
+          "name": "requesty-G03-detail",
+          "at": "2026-12-21T00:18:06.064Z",
+          "sha256": "7bc1db4200efa41602d4a4d3893fee75408a14d549696d20a642ede760a75ea0"
+        },
+        {
+          "name": "requesty-A-policy",
+          "at": "2026-12-21T00:19:35.545Z",
+          "sha256": "9775a35e7731605314a7b8877738dea58e765edb32878061e5860f2eb18b40fa"
+        },
+        {
+          "name": "requesty-T03-preview",
+          "at": "2026-12-21T00:20:06.854Z",
+          "sha256": "68d7f333df7761e49ce2206956d1467e88f14b02b0135bcb2d708ab71a9a6278"
+        },
+        {
+          "name": "requesty-T03-cancel",
+          "at": "2026-12-21T00:20:16.656Z",
+          "sha256": "1277d1554851da3c8dd270df8a56764853c08824be1902fbe4bb594f6e87063f"
+        },
+        {
+          "name": "requesty-A-policy-reloaded",
+          "at": "2026-12-21T00:20:19.596Z",
+          "sha256": "ccf0091f3225994c2bb11592075088618838ea5a843e12c627470672460d5200"
+        },
+        {
+          "name": "requesty-T03-restored",
+          "at": "2026-12-21T00:20:19.924Z",
+          "sha256": "5a94f65f1547cd736160e834d42e33b8fc02565cf062919a58d875acb4a37aed"
+        }
+      ],
+      "at": "2026-12-21T00:20:19.924Z"
+    },
+    "T05": {
+      "id": "T05",
+      "site": "requesty",
+      "workspace": "JB-20261220-R2-A",
+      "marks": "+~+",
+      "checks": [
+        "主账号只邀请普通成员进入 A。10:30:17 成员在 Logs 查到主账号发出的两条合成请求，输入输出合计 425 个令牌。流式详情保留首个令牌时延并说明未记录消息。",
+        "成员在本轮组织里只看到 A，侧栏没有账单和管理员入口。Manage logging 进入空的密钥页。管理员能从 Compliance 进入两类留存设置。未测试受限地址，也未保存策略。",
+        "10:31:59 名册显示两人。10:32:54 确认退出成功，切换器仍一度列出 A，10:34:09 刷新后不再显示。10:58:18 管理员刷新确认只剩本人，待处理邀请为零。"
+      ],
+      "summary": "两个身份都能对上合成调用的时间、用量和费用。成员在 A 看得到主账号的两次成功记录，未见 B。管理员和成员分别核对了退出结果。",
+      "limits": "仅验证可见控件和两次成功调用，未模拟成员自己的故障或验证接口层强制拒绝。账单页标为 Standard、Prepaid。7 天组织审计只查到密钥的创建和删除，按组织成员筛选为空。",
+      "related": [
+        "G26",
+        "G27",
+        "X05",
+        "T03",
+        "T07",
+        "T01"
+      ],
+      "receipts": [
+        {
+          "name": "requesty-pair-before",
+          "at": "2026-12-21T00:27:18.570Z",
+          "sha256": "2ae1cf8827f8b8a737484d7b1f1b1e81b1fe0461921719193ce4508829b50288"
+        },
+        {
+          "name": "requesty-member-invite",
+          "at": "2026-12-21T00:28:58.302Z",
+          "sha256": "8851381ab1f441489b1746bb8cedef6854d571f0cb4fd324f2eaec8e1f6ba9b1"
+        },
+        {
+          "name": "requesty-member-sent",
+          "at": "2026-12-21T00:29:18.343Z",
+          "sha256": "86776f3d2d286d0ae57f60fdbdab3daba9e0e5f15078c2b1bda6b16d384ba5d8"
+        },
+        {
+          "name": "requesty-member-inbox",
+          "at": "2026-12-21T00:31:10.479Z",
+          "sha256": "bb0d8f0e856bdc87b14839c2703a9ed20665f8ca9403bb7389a85b71b7f24b82"
+        },
+        {
+          "name": "requesty-member-identity",
+          "at": "2026-12-21T02:28:56.505Z",
+          "sha256": "fdbb95627ffff1e54c45643825fdc8913877e921fab9e8fa8250ea9b02929bac"
+        },
+        {
+          "name": "requesty-member-scope",
+          "at": "2026-12-21T02:29:43.414Z",
+          "sha256": "cdacd7f02de8676ac811ba4e945f025d64e4ef1e26f0c9e0acef1d91801a3285"
+        },
+        {
+          "name": "requesty-member-access",
+          "at": "2026-12-21T02:29:43.948Z",
+          "sha256": "37de27669928d3c5586bdc9a63b7e3f4a672641de02a61221afe3af7d576306e"
+        },
+        {
+          "name": "requesty-member-logs",
+          "at": "2026-12-21T02:30:17.777Z",
+          "sha256": "4bb244649cd839fe4deea72d9e7526d2124af49aa2d21dedad5b1cc94d107e7a"
+        },
+        {
+          "name": "requesty-member-G11-detail",
+          "at": "2026-12-21T02:31:08.137Z",
+          "sha256": "37fb17a854617e3ef4803b0a564e5f7a46e96869c88e2e4fe2ba4865e4bb1f34"
+        },
+        {
+          "name": "requesty-member-keys",
+          "at": "2026-12-21T02:31:21.518Z",
+          "sha256": "c37de68b52553b40fab59c378e4331c1c555d283be30e8d97c7e5f7eca96e0ff"
+        },
+        {
+          "name": "requesty-member-roster",
+          "at": "2026-12-21T02:31:59.575Z",
+          "sha256": "28ed03e6db8e58efe5bfb5b6b5a08b046b7196cbda1b540a64db0d31e63693b4"
+        },
+        {
+          "name": "requesty-member-left",
+          "at": "2026-12-21T02:32:54.049Z",
+          "sha256": "b85f03fa9ac84d2f1834b721736a166e09b39497f8d69be0a6f1ce1ed6fddd42"
+        },
+        {
+          "name": "requesty-member-before-refresh",
+          "at": "2026-12-21T02:33:58.367Z",
+          "sha256": "6614407d35d8b057650459f53caa0db12c30c3f8bf2676c8669e25e4d8a43acd"
+        },
+        {
+          "name": "requesty-member-exit",
+          "at": "2026-12-21T02:34:09.350Z",
+          "sha256": "090de0dd823944028151c2d15d54b96a694bf407ec7e37338c69e5c278f33e16"
+        },
+        {
+          "name": "requesty-member-after-reload",
+          "at": "2026-12-21T02:35:28.569Z",
+          "sha256": "9e4ed2168ea178003ef452dee827bfdf6e000a3f4783e48dc692e02cc8333393"
+        },
+        {
+          "name": "requesty-member-out",
+          "at": "2026-12-21T02:35:36.814Z",
+          "sha256": "7e6be19a4b06e0307b31194ab2085a0191ae2305dcd4d7006ab88a8429deb519"
+        },
+        {
+          "name": "requesty-primary-return-identity",
+          "at": "2026-12-21T02:57:25.689Z",
+          "sha256": "6409040f6a1515d174c2024e08ae0dab3a9571ad6bb5fc0928137cbc17b70c68"
+        },
+        {
+          "name": "requesty-pair-owner-reload",
+          "at": "2026-12-21T02:58:17.135Z",
+          "sha256": "e18232a699afd8bf11b4afa8ad1b6b96e65739817440354261b7af6e3a2dab6f"
+        },
+        {
+          "name": "requesty-pair-cleanup",
+          "at": "2026-12-21T02:58:18.939Z",
+          "sha256": "4b248c7d9e6317dfa939fc78f5a56a994a540b2ec9ddcc294116550671920ae5"
+        },
+        {
+          "name": "requesty-pair-admin-plan",
+          "at": "2026-12-21T02:59:10.869Z",
+          "sha256": "19dc530facaba9a43db6931288e7b125ae64991da7e17d74883ef3882ba68b5b"
+        },
+        {
+          "name": "requesty-pair-logs-after",
+          "at": "2026-12-21T02:59:12.347Z",
+          "sha256": "75eb236d820cf6b8e675fa2b34f7da176664a11d18026fdf84cfe64edbaa98fb"
+        },
+        {
+          "name": "requesty-pair-keys-after",
+          "at": "2026-12-21T02:59:25.763Z",
+          "sha256": "4d5013d2a53c790cf6da2231f9842f67cc83afff7fd5d2bc6b0d7a308edb123b"
+        },
+        {
+          "name": "requesty-pair-compliance",
+          "at": "2026-12-21T02:59:48.088Z",
+          "sha256": "5a82fbeefd1fda67c8b098e363ae4995d45432e598d020c04ac6bc60775c539c"
+        },
+        {
+          "name": "requesty-pair-audit",
+          "at": "2026-12-21T03:00:15.093Z",
+          "sha256": "3f0f983cf584b5b578b9992a726461df4945abc2283e457d9ba2b2841c7350a1"
+        },
+        {
+          "name": "requesty-pair-audit-window",
+          "at": "2026-12-21T03:01:02.982Z",
+          "sha256": "d9f6f425d5f7d57c84f214dd9d129bf853a371ae90e9dc18f674a70a65c63c73"
+        },
+        {
+          "name": "requesty-pair-audit-options",
+          "at": "2026-12-21T03:01:20.588Z",
+          "sha256": "8fb8980b4bd6f8060dc33163643a6e9ae1634a18214d1b03143d3380e18d8f90"
+        },
+        {
+          "name": "requesty-pair-audit-filter",
+          "at": "2026-12-21T03:01:41.923Z",
+          "sha256": "28d454f32de5a2bd2f98beebad365999af7d69b63f0aebee95d4fb4c8ac197df"
+        },
+        {
+          "name": "requesty-pair-audit-restored",
+          "at": "2026-12-21T03:01:55.445Z",
+          "sha256": "55616c0e60ac0afe529cf34c140e7da82e900baed437ae5917afa4e9151063c8"
+        },
+        {
+          "name": "requesty-pair-admin-users",
+          "at": "2026-12-21T03:02:05.650Z",
+          "sha256": "08d9077ac02009600e1c2e4840103ef8473c5403490acb83ddf8f43d49356932"
+        },
+        {
+          "name": "requesty-pair-services",
+          "at": "2026-12-21T03:02:20.499Z",
+          "sha256": "cdebba046d94278ac8af971c207528c137fdba9b5da094a5a291ab9ce62619cc"
+        }
+      ],
+      "at": "2026-12-21T03:02:20.499Z"
+    }
+  }
+}

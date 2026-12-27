@@ -1,0 +1,16 @@
+{
+  "id": "gateway-20261220-expansion-21",
+  "agent": "Codex",
+  "agent_version": "0.179.0",
+  "model": "gpt-6.3-astra",
+  "model_version": null,
+  "effort": "xhigh",
+  "frozen_at": "2026-12-20T15:11:11.013+00:00",
+  "mode": "unassisted",
+  "sites": [
+    "openrouter",
+    "requesty",
+    "infron"
+  ],
+  "deployment": "公开查阅及本地样本，无站点调用"
+}

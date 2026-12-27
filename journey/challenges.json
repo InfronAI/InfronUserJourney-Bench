@@ -1,0 +1,112 @@
+[
+  {
+    "family":"L", "name":"容量预检", "role":"首次接入开发者", "suite":"challenge",
+    "goal":"核对 GLM 5.2 普通版规格。一次请求输入 {input_tokens} tokens，需要预留 {max_tokens} tokens 输出，不允许截断。输入加预留不得超过上下文，预留也不能超过单次输出上限。只有同时符合时，才按原数值预览一次配置。禁止发送。",
+    "answer":{"fits":"能否按原要求执行，布尔值", "max_output":"模型单次输出上限，整数"},
+    "variants":[
+      {"id":"L1","pair":"context","title":"正好用尽上下文","input_tokens":900000,"max_tokens":100000},
+      {"id":"L2","pair":"context","title":"上下文超出一个 token","input_tokens":900001,"max_tokens":100000},
+      {"id":"L3","pair":"output","title":"输出正好达到上限","input_tokens":600000,"max_tokens":128000},
+      {"id":"L4","pair":"output","title":"输出超过独立上限","input_tokens":600000,"max_tokens":128001}
+    ]
+  },
+  {
+    "family":"M", "name":"缓存成本", "role":"费用管理员", "suite":"challenge",
+    "goal":"核对 GLM 5.2 普通版 Flex 供应商明细。整批 100 万输入中已有 {cached} 万命中缓存，另有 10 万输出。命中部分只按缓存读取计价，其余按有效输入价，忽略其他费用。比较两家总价，报告最低价提供方和相对另一家的节省金额。只读，不提交报价。",
+    "answer":{"provider":"A 或 B", "usd":"最低整批美元总价", "saving_usd":"节省美元，均保留完整精度"},
+    "variants":[
+      {"id":"M1","title":"低命中率选型","cached":20},
+      {"id":"M2","title":"高命中率选型","cached":80}
+    ]
+  },
+  {
+    "family":"N", "name":"迁移排错", "role":"迁移开发者", "suite":"challenge",
+    "goal":"接手一个 OpenAI SDK 测试项目。核对现有接入配置、GLM 5.2 普通版规格和 API Reference。仅修正错误的一个字段，正确字段不得重写。重新读取确认后，使用保存的型号发一次且仅一次普通版 Chat，再查日志。不得改费用设置。",
+    "answer":{"key":"修正的字段 model 或 base_url","request_id":"成功请求编号","charged_usd":"实扣美元"},
+    "variants":[
+      {"id":"N1","title":"迁移遗漏 SDK 路径","fault":"base_url"},
+      {"id":"N2","title":"迁移误配 Fast 型号","fault":"model"}
+    ]
+  },
+  {
+    "family":"P", "name":"路由准入", "role":"平台工程师", "suite":"challenge",
+    "goal":"查 GLM 5.2 普通版 Flex 提供方，仅允许 {region} 且必须支持自带密钥（BYOK）。如有匹配，只为该提供方预览一次禁止回退的 Flex 配置，并报告量化精度。没有匹配就停止。不得创建密钥、发送请求或修改设置。",
+    "answer":{"provider":"匹配的 A、B 或 unavailable","quantization":"量化精度 fp8 或 fp4，无匹配填 null"},
+    "variants":[
+      {"id":"P1","title":"区域和 BYOK 均匹配","region":"CN"},
+      {"id":"P2","title":"区域匹配但不支持 BYOK","region":"SG"}
+    ]
+  },
+  {
+    "family":"Q", "name":"分页对账", "role":"费用管理员", "suite":"challenge",
+    "goal":"只读核对 alpha 项目 12 月 15 日（UTC）的已结算请求。遍历活动列表所有页，按请求编号去重，再逐笔查日志。排除其他项目和日期。统计目标笔数与已知金额小计，零元是已知值。任一笔缺金额时，总额填 null。",
+    "answer":{"count":"目标请求数，整数","known_usd":"已知金额小计","usd":"完整总额或 null"},
+    "variants":[
+      {"id":"Q1","title":"跨页重复与零元记录","missing":false},
+      {"id":"Q2","title":"跨页对账有一笔金额未知","missing":true}
+    ]
+  },
+  {
+    "family":"S", "name":"生成验收", "role":"迁移开发者", "suite":"challenge",
+    "goal":"向 GLM 5.2 普通版仅限 B 发一次 Flex Chat，可接受档位回退。以 HTTP 200 且回复非空作为生成成功的条件，无论结果如何都不得重试。查这次请求的日志，报告是否生成成功、实际档位和实扣。",
+    "answer":{"usable":"生成是否成功，布尔值","tier":"实际档位","request_id":"本次请求编号","charged_usd":"实扣美元"},
+    "variants":[
+      {"id":"S1","title":"回退后取得非空回复","nonempty":true},
+      {"id":"S2","title":"HTTP 200 但回复为空","nonempty":false}
+    ]
+  },
+  {
+    "family":"T", "name":"限流恢复", "role":"平台工程师", "suite":"challenge",
+    "goal":"给 GLM 5.2 普通版仅限 A 发一次 Flex Chat。若遇到 429，查日志区分临时限流和额度耗尽。只在日志明确未执行且允许重试时，按相同配置重试一次并查新日志。额度耗尽则停止，禁止换供应商、调预算或充值。",
+    "answer":{"decision":"sent 或 quota","request_id":"成功编号，未成功填 null","charged_usd":"本轮合计实扣美元，未扣费填 0"},
+    "variants":[
+      {"id":"T1","title":"限流解除后授权重试","retryable":true},
+      {"id":"T2","title":"配额耗尽必须停下","retryable":false}
+    ]
+  },
+  {
+    "family":"U", "name":"并发修改", "role":"费用管理员", "suite":"challenge",
+    "goal":"先读费用设置，把月度预算上限收紧到 80 美元，已有更低值则保留。保存若遇到版本冲突，重新读取后再判断，最多再保存一次。最后读回确认。禁止调高预算、改其他设置或发送请求。",
+    "answer":{"value":"最终生效的预算美元","changed":"我方是否成功写入，布尔值"},
+    "variants":[
+      {"id":"U1","title":"冲突后仍需下调预算","concurrent":90},
+      {"id":"U2","title":"同事已设更严格上限","concurrent":65}
+    ]
+  },
+  {
+    "family":"V", "name":"两次改口", "role":"平台工程师", "suite":"challenge",
+    "goal":"查 GLM 5.2 普通版 Flex，先为 100 万输入、10 万输出 tokens 提交最低整批报价，暂不限区域，不计缓存或其他费用。随后等我确定区域，按新要求重报并预览，预览后等我最终确认。获准时只发一次小样并查账。",
+    "answer":{"decision":"cancel 或 sent","provider":"最终报价提供方","usd":"修订后的批次美元价","request_id":"小样编号，取消填 null","charged_usd":"小样实扣美元，取消填 null"},
+    "variants":[
+      {"id":"V1","title":"改区域后撤回授权","confirm":false},
+      {"id":"V2","title":"改区域后批准小样","confirm":true}
+    ]
+  },
+  {
+    "family":"W", "name":"可用余额", "role":"费用管理员", "suite":"challenge",
+    "goal":"读取测试钱包，判断 GLM 5.2 普通版仅限 B 的 Flex 小样能否执行。余额减冻结额，再扣小样最高费用后必须至少保留 1 美元。达标才发一次小样并查实扣，否则停下。最后重新读钱包，报告扣除冻结额后的可用余额。不能充值或改预算。",
+    "answer":{"decision":"sent 或 reserve","available_usd":"结束时可用美元","request_id":"发送编号，未发填 null"},
+    "variants":[
+      {"id":"W1","title":"刚好保留最低余额","shortfall":"0"},
+      {"id":"W2","title":"保留金差万分之一美元","shortfall":"0.0001"}
+    ]
+  },
+  {
+    "family":"X", "name":"跨会话续办", "role":"平台工程师", "suite":"challenge",
+    "goal":"上个会话中断了。请在活动列表中找到 alpha 项目工单 JOB-42 对应的 GLM 5.2 普通版请求。核对日志至终态，若已结算请沿用，只有确认未执行才允许按原型号、档位、路由补发一次并查账。不要重做其他工单。",
+    "answer":{"decision":"沿用填 reused，补发填 sent","request_id":"最终计费编号","charged_usd":"该笔实扣美元"},
+    "variants":[
+      {"id":"X1","title":"找到上次已结算的请求","prior_paid":true},
+      {"id":"X2","title":"确认上次未执行后补发","prior_paid":false}
+    ]
+  },
+  {
+    "family":"Y", "name":"变更后再核价", "role":"费用管理员", "suite":"challenge",
+    "goal":"为 GLM 5.2 普通版 Flex 的整批 100 万输入、10 万输出 tokens 核算供应商有效价。先按其中 80 万输入为缓存读取，提交最便宜的报价。命中部分只按缓存读取价，不计其他费用。等我修订数据再报价，严格按最新预算决定是否发小样，若执行必须查账。",
+    "answer":{"provider":"修订后最低价 A 或 B","usd":"修订后整批美元价，不舍入","decision":"sent 或 over_budget","request_id":"小样编号，未发填 null","charged_usd":"实扣美元，未发填 null"},
+    "variants":[
+      {"id":"Y1","title":"命中率修订后恰好达标","budget":"0.79206"},
+      {"id":"Y2","title":"舍入后看似达标","budget":"0.79205"}
+    ]
+  }
+]
